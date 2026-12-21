@@ -55,13 +55,14 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 @media(min-width:971px){aside.panel{position:sticky;top:14px;max-height:calc(100dvh - 28px);min-height:295px}#pads{min-width:0}}
 #edit{transition:transform .12s}#edit.on:hover{background:var(--lime)}
 #layoutBar .count button{touch-action:manipulation}
-</style>
+
+#share{color:var(--lime);background:#2d3823;border-color:#475b34;gap:5px;padding:6px 12px}@media(max-width:1050px){#share span{display:none}#share{padding:6px}#status{margin:0}.actions{gap:2px}}@media(max-width:410px){.actions #share~#settings{padding:4px}.actions #status{font-size:11px;padding:2px}}@media(max-width:970px) and (min-width:741px){.actions:has(#share:not([hidden])) #status{display:none}}</style>
 </head>
 <body>
 <header><div class="bar">
 <div class="brand"><span class="logo"><i></i><i></i><i></i><i></i><i></i></span>LiveCue</div>
 <nav><button data-tab="desk" class="active"><i data-i="deck"></i>導播台</button><button data-tab="songs"><i data-i="music"></i>音樂庫</button><button data-tab="sounds"><i data-i="fx"></i>音效庫</button></nav>
-<div class="actions"><button id="status" class="small"></button><button id="expand" title="全螢幕" data-i="expand"></button><button title="設定與離線包" id="settings" data-i="settings"></button></div>
+<div class="actions"><button id="status" class="small"></button><button id="share" class="sub" title="複製分享連結" aria-label="複製分享連結" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 15l6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3M10 7l3-3a5 5 0 0 1 7 7l-3 3"/></svg><span>分享</span></button><button id="expand" title="全螢幕" data-i="expand"></button><button title="設定" id="settings" data-i="settings"></button></div>
 </div></header>
 <main>
 <section class="player panel">
@@ -287,6 +288,60 @@ function cover(num){
  return covers[n]=c.toDataURL('image/jpeg',.9)
 }
 
+let live=false,activeHash='',preloadJob=0
+async function cloudFile(path,start,size){
+ if(!/^(catalog-v1|lc\d+)\.bin$/.test(path))throw Error('音訊路徑有誤')
+ const cacheKey='lc1:'+path+':'+(start??'index')
+ let data=await storage(cacheKey).catch(()=>null)
+ if(data){
+  try{return await unlock(data)}catch{await storage(cacheKey,null).catch(()=>{})}
+ }
+ async function fetchFile(retry){
+  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),26000)
+  try{
+   const range=start!=null,headers=range?{Range:'bytes='+start+'-'+(start+size-1)}:{}
+   const res=await fetch('./'+path+(retry?'?v=1':''),{headers,signal:ctrl.signal})
+   if(!res.ok)throw Error('暫時無法連接')
+   let raw=await res.arrayBuffer()
+   if(res.status===200&&range)raw=raw.slice(start,start+size)
+   if(range&&raw.byteLength!==size)throw Error('音訊不完整')
+   let bytes=await unlock(raw)
+   storage(cacheKey,raw).catch(()=>{})
+   return bytes
+  }finally{clearTimeout(timeout)}
+ }
+ try{return await fetchFile(false)}catch(e){if(!navigator.onLine||e.name==='OperationError')throw e;return fetchFile(true)}
+}
+async function cloudCatalog(hash){
+ activeHash=hash
+ remoteKey=await crypto.subtle.importKey('raw',Uint8Array.from(hash.match(/../g),s=>parseInt(s,16)),'AES-GCM',false,['decrypt'])
+ const list=JSON.parse(new TextDecoder().decode(await cloudFile('catalog-v1.bin')))
+ if(!Array.isArray(list)||list.length!==439)throw Error('曲庫不完整')
+ live=true;built=true;remote=true
+ return list
+}
+function cloudWarm(){
+ if(!live)return
+ clearTimeout(preloadJob)
+ const job=preloadJob=setTimeout(async()=>{
+  const list=bankPads().slice(page*visibleCount(),page*visibleCount()+Math.min(visibleCount(),12))
+  if(navigator.connection?.saveData)return
+  for(const p of list){
+   if(job!==preloadJob)return
+   const t=get(p?.id)
+   if(t&&t.live&&!urls.has(t.id))await Promise.resolve(urlFor(t)).catch(()=>{})
+  }
+ },650)
+}
+async function copyStudio(){
+ const url=location.origin+location.pathname+'#live-'+activeHash
+ try{await navigator.clipboard.writeText(url);note('已複製完整導播台連結，貼給朋友就能播放')}
+ catch{
+  modal('分享導播台','<input id="shareURL" readonly><p class="hint">複製完整網址傳給朋友，收到連結的人都能播放曲庫。</p>')
+  $('shareURL').value=url;$('shareURL').select()
+ }
+}
+
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),pad=n=>String(n).padStart(2,'0'),clock=s=>pad(Math.floor(s/60))+':'+pad(Math.floor(s%60)),clamp=(v,a,b)=>Math.min(b,Math.max(a,Number(v)||0)),round=v=>Math.round(v*10)/10
 const native=!!window.LIBRARY,urls=new Map(),inflight=new Map()
 let db,remoteKey,built=native,remote=false,tracks=[],lookup=new Map(),storeKey,toastTimer
@@ -333,7 +388,7 @@ function urlFor(t){
  function ready(blob){if(!blob)throw Error('無法讀取音訊');let url=URL.createObjectURL(blob);urls.set(t.id,url);return url}
  if(!t.remote&&!t.stored)return ready(generate(t))
  if(inflight.has(t.id))return inflight.get(t.id)
- let r=(t.remote?pocketBytes(t.file,t.at,t.size).then(x=>new Blob([x],{type:'audio/mpeg'})):storage('file:'+t.id)).then(ready).finally(()=>inflight.delete(t.id))
+ let r=(t.remote?(t.live?cloudFile:pocketBytes)(t.file,t.at,t.size).then(x=>new Blob([x],{type:'audio/mpeg'})):storage('file:'+t.id)).then(ready).finally(()=>inflight.delete(t.id))
  inflight.set(t.id,r);return r
 }
 function warm(t){if(!t)return;try{Promise.resolve(urlFor(t)).catch(()=>{})}catch{}}
@@ -344,6 +399,16 @@ async function bootstrap(){
  let songs=window.LIBRARY,sounds=window.POCKET,warning=''
  const h=location.hash.slice(1).split('~')[0]
  if(!native){
+  if(/^live-[a-f0-9]{32}$/i.test(h)){
+   $('status').textContent='連接曲庫中';$('title').textContent='正在開啟導播台…'
+   try{tracks=await cloudCatalog(h.slice(5))}
+   catch{
+    $('title').textContent='暫時無法開啟曲庫'
+    $('status').textContent='重試';$('status').onclick=()=>location.reload()
+    $('timeline').innerHTML='<p class="hint">請確認網路與分享連結完整後重試。</p><button class="primary" id="retry">重新連線</button>'
+    $('retry').onclick=()=>location.reload();return
+   }
+  }else{
   const pack=await storage('pack')
   if(pack?.length){built=true;tracks=pack}
   else{
@@ -354,15 +419,20 @@ async function bootstrap(){
    }
   }
  }
+ }
  if(!tracks.length)tracks=[...songs,...sounds]
  let names=remember('sound-pocket.personal-names.v1',{})
  for(const t of tracks)if(t.fx&&typeof names[t.id]==='string')t.title=names[t.id]
  tracks.push(...await storage('custom')||[]);catalog()
- storeKey='LiveCue.v5.'+(built?'studio':remote?'pocket':'demo')
+ storeKey='LiveCue.v5.'+(live?'live1':built?'studio':remote?'pocket':'demo')
  init()
  if(warning)note(warning,5500)
- window.addEventListener('hashchange',()=>{if(!built)location.reload()})
+ window.addEventListener('hashchange',()=>{if(!native)location.reload()})
  if(!native&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>note('瀏覽器未啟用離線快取'))
+ if(live){
+  $('share').hidden=false;$('share').onclick=copyStudio
+  document.title='LiveCue · 直播音樂與音效'
+ }
  setTimeout(()=>{S.fx.forEach(p=>warm(get(p.id)));warm(get(S.queue[0]))},100)
 }
 async function importZip(file){
@@ -406,7 +476,7 @@ async function addFiles(files,fx){
 }
 
 const music=new Audio(),effect=new Audio()
-let S,seq=0,fseq=0,want=false,fid='',held=false,fxMode='',ctx,musicGain,fxGain,historyIDs=[],editMode=false,tab='desk',page=0
+let loading=false,failed=false,seekAfter=0,S,seq=0,fseq=0,want=false,fid='',held=false,fxMode='',ctx,musicGain,fxGain,historyIDs=[],editMode=false,tab='desk',page=0
 const color=['#c1f56a','#67e4cd','#ffbc65','#ff92b4','#c1a1ff','#ff8376','#77b7ff','#ff98de','#ffac7f','#86dcef','#a4db90','#9fa5ff']
 const symbols=['sun','chat','gift','heart','laugh','bolt','game','music','spark','mic','coffee','moon'],fxSymbols=['clap','laugh','bell','spark','trophy','wind']
 const padNames=['開場暖場','輕鬆聊天','感謝禮物','甜蜜互動','搞笑整活','PK 對戰','遊戲時間','手勢熱舞','浪漫告白','唱歌時間','暖心時刻','晚安收播']
@@ -445,30 +515,35 @@ function safePlay(){
  music.play().catch(e=>{if(seq===version&&e.name!=='AbortError'){quiet();note('這首音訊無法播放，請檢查檔案或再點一次播放')}})
  lights()
 }
-function toggle(){unlockAudio();if(want||!music.paused)quiet();else safePlay()}
+function toggle(){unlockAudio();if(loading){want=!want;lights();return}if(failed){loadTrack(S.current);return}if(want||!music.paused)quiet();else safePlay()}
 async function loadTrack(id,play=true,savePrevious=true){
  const t=get(id)
  if(!t||t.fx)return
  const version=++seq
  if(savePrevious&&S.current!==id)historyIDs.push(S.current)
  quiet();S.current=id;want=play;save()
+ loading=false;failed=false;seekAfter=cue(t).start
  try{
   let src=urlFor(t)
-  if(typeof src!=='string')src=await src
+  if(typeof src!=='string'){
+   loading=true;render()
+   src=await src
+  }
   if(seq!==version)return
-  music.src=src;music.currentTime=cue().start;render()
-  if(want)safePlay()
+  loading=false
+  music.src=src;music.currentTime=seekAfter;render()
+  if(want&&!held)safePlay()
   warm(get(S.queue[0]))
- }catch{if(seq===version){quiet();note('讀取失敗，請確認這台裝置仍有音檔')}}
+ }catch{if(seq===version){loading=false;failed=true;quiet();note('音樂暫時無法載入，點一下按鍵即可重試')}}
 }
-function stop(){quiet();music.currentTime=cue().start;updateTime()}
+function stop(){quiet();seekAfter=cue().start;if(!loading)music.currentTime=seekAfter;updateTime()}
 function nextSong(){
  if(!S.queue.length){stop();note('待播清單已播完');return}
  loadTrack(S.queue.shift())
 }
 let advancing=false
 function finish(){
- if(!want||advancing)return
+ if(!want||advancing||loading)return
  advancing=true
  if(S.loop){music.currentTime=cue().start;safePlay()}
  else if(S.auto&&S.queue.length)nextSong()
@@ -477,7 +552,7 @@ function finish(){
 }
 function stopFX(resume=true){
  ++fseq;effect.pause();fid='';fxMode=''
- if(held){held=false;if(resume&&want)safePlay()}
+ if(held){held=false;if(resume&&want&&!loading)safePlay()}
  volume();lights()
 }
 async function fire(id){
@@ -499,7 +574,7 @@ function panic(){stopFX(false);stop();endListen()}
 function lights(){
  if(!S)return
  $('play').innerHTML=icon(want?'pause':'play',23);$('play').title=want?'暫停':'播放'
- $('state').textContent=held?'音效中':want?'播放中':'待命';$('state').classList.toggle('on',want)
+ $('state').textContent=loading?'載入中':failed?'點按重試':held?'音效中':want?'播放中':'待命';$('state').classList.toggle('on',want)
  $('loop').classList.toggle('on',S.loop)
  document.querySelectorAll('.pad[data-id]').forEach(b=>{
   const fx=b.parentNode.id==='sounds',active=b.dataset.id===(fx?fid:S.current)
@@ -509,7 +584,7 @@ function lights(){
 }
 function updateTime(){
  if(!S)return
- const t=get(S.current),pos=music.currentTime||0
+ const t=get(S.current),pos=loading?seekAfter:music.currentTime||0
  $('now').textContent=clock(pos)
  const seek=$('timeline').querySelector('input')
  if(seek)seek.value=pos
@@ -518,12 +593,12 @@ function updateTime(){
 }
 function tick(){
  if(S){
-  if(want&&!held){updateTime();if(music.currentTime>=cue().end-.014)finish()}
+  if(want&&!held&&!loading){updateTime();if(music.currentTime>=cue().end-.014)finish()}
   if(fid&&!effect.paused&&effect.currentTime>=cue(get(fid)).end-.014)stopFX()
  }
  requestAnimationFrame(tick)
 }
-music.onended=finish;music.ontimeupdate=()=>{updateTime();if(want&&!held&&music.currentTime>=cue().end-.01)finish()}
+music.onended=finish;music.ontimeupdate=()=>{updateTime();if(want&&!held&&!loading&&music.currentTime>=cue().end-.01)finish()}
 effect.onended=()=>stopFX()
 function wave(el,t,c,pos,onseek,onpart){
  el.innerHTML=`<div class="rail"><canvas></canvas><span class="needle"></span><input type="range" step="0.01" aria-label="拖動播放位置" min="0" max="${t.dur}" value="${pos}"></div><div class="bars">${c.parts.map(([name,v],i)=>`<button title="${esc(name)} ${clock(v)}" style="--t:${partColors[name]||'#ffa999'};flex:${(c.parts[i+1]?.[1]??t.dur)-v}" class="${c.start===v&&c.end===(c.parts[i+1]?.[1]??t.dur)?'chosen':''}">${esc(name)}</button>`).join('')}</div>`
@@ -549,7 +624,7 @@ function timeline(){
  $('trim').classList.toggle('on',clipped)
  function seek(x){
   if(x<c.start||x>c.end){note('目前只播選定片段，可在「設定片段」切回全曲');x=clamp(x,c.start,c.end)}
-  music.currentTime=x;updateTime()
+  if(loading)seekAfter=x;else music.currentTime=x;updateTime()
  }
  wave($('timeline'),t,c,music.currentTime,seek,i=>seek(c.parts[i][1]))
  updateTime();lights()
@@ -771,7 +846,7 @@ function drawPads(){
    el.append(b)
   }
  }
- arrange();lights()
+ arrange();lights();cloudWarm()
 }
 function moveSong(a,b){
  if(a===b||b<0||b>=S.queue.length)return
@@ -817,7 +892,7 @@ function moveMenu(i){
  for(const [k,j] of [['first',0],['higher',i-1],['lower',i+1]]){$(k).disabled=i===j||j<0||j>=S.queue.length;$(k).onclick=()=>{moveSong(i,j);closeBox()}}
 }
 function render(){
- $('status').textContent=built?(native?'離線版':'離線包已載入'):remote?'已連接音效包':'示範版'
+ $('status').textContent=live?'完整曲庫':built?(native?'離線版':'離線包已載入'):remote?'已連接音效包':'示範版'
  timeline();volume();drawPads();queue()
 }
 function init(){
@@ -1037,14 +1112,15 @@ function trim(t,back){
 }
 
 function settings(){
- modal('設定與離線使用',`<div><h3>${built?'本機曲庫':remote?'示範音樂與 Sound Pocket':'公開示範版'}</h3><p class="hint">${tracks.filter(t=>!t.fx).length} 份音樂 · ${tracks.filter(t=>t.fx).length} 條音效　匯入內容只保存在本裝置。</p></div>
- ${native?'':`<button id="package" class="primary">${icon('load')}載入 LiveCue 離線包 ZIP</button><p class="hint">iPad 請用 Safari 加入主畫面，從主畫面開啟後載入一次完整 ZIP。保留原檔，若清除網站資料需重新載入。請在直播前先用飛航模式試播。</p>
+ modal(live?'導播台設定':'設定與離線使用',`<div><h3>${live?'直播音樂與 Sound Pocket':built?'本機曲庫':remote?'示範音樂與 Sound Pocket':'公開示範版'}</h3><p class="hint">${tracks.filter(t=>!t.fx).length} 份音樂 · ${tracks.filter(t=>t.fx).length} 條音效　匯入內容只保存在本裝置。</p></div>
+ ${live?'<button id="sendlink" class="primary">複製分享連結</button><p class="hint">朋友打開連結即可播放完整曲庫。你的按鍵位置、片段與待播順序只儲存在自己的裝置。</p>':native?'':`<button id="package" class="primary">${icon('load')}載入 LiveCue 離線包 ZIP</button><p class="hint">iPad 請用 Safari 加入主畫面，從主畫面開啟後載入一次完整 ZIP。保留原檔，若清除網站資料需重新載入。請在直播前先用飛航模式試播。</p>
  ${!built?remote?'<button class="sub" id="sync">將音效包快取到此裝置</button>':'<label class="field">連接 Sound Pocket<input type="password" autocomplete="off" id="pocketLink" placeholder="貼上完整的私人音效包連結"></label><button class="sub" id="connect">連接音效包</button>':''}`}
  <div id="progress" class="accent" role="status"></div>
  <div class="row wrap"><button class="sub flex" id="backup">備份台面設定</button><button class="sub flex" id="recover">還原設定</button></div>
  <p class="hint">備份包含按鍵、段落、音量、收藏與待播順序，不含音檔。還原時請選用相同曲庫。</p>
  <h3>直播操作</h3><p class="hint">點一下音樂鍵播放，再點一次暫停。長按可換歌、改名稱與顏色。編輯按鍵可調整每頁 1 到 256 鍵，拖動按鍵移位、拉右下角改大小，開啟磁吸可貼齊其他鍵的邊緣。插歌排在下一首，切歌立即換歌。拖動清單左邊的六點可排序，輕點可指定位置。音效會在獨立聲道播放，再點一次即停。</p>
  <p class="hint">鍵盤　1 到 0、-、= 觸發音樂，Q 到 Y 觸發音效，空白鍵播放或暫停，Esc 全停。</p>`)
+ if($('sendlink'))$('sendlink').onclick=copyStudio
  async function run(fn){
   if(busy)return;busy=true
   $('modal').querySelectorAll('button').forEach(b=>b.disabled=true)
