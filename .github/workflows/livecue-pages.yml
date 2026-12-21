@@ -24,11 +24,17 @@ jobs:
           cp index.html sw.js icon.svg manifest.webmanifest public/
           cd parts
           export SOURCE="https://github.com/$GITHUB_REPOSITORY/releases/download/media-v1"
-          seq -w 1 16 | xargs -P 4 -I '{}' sh -ec 'curl -fsSL --retry 5 --retry-all-errors --max-time 150 "$SOURCE/media-{}.zip" -o "media-{}.zip"'
+          count=$(grep -cE '^[0-9a-f]{64}  media-[0-9]{2}\.zip$' ../media.sha256)
+          test "$count" -ge 16
+          seq -w 1 "$count" | xargs -P 4 -I '{}' sh -ec 'curl -fsSL --retry 5 --retry-all-errors --max-time 150 "$SOURCE/media-{}.zip" -o "media-{}.zip"'
           sha256sum -c ../media.sha256
           for f in media-*.zip; do unzip -qo "$f" '*.bin' -d ../public; done
           test -s ../public/catalog-v1.bin
           for i in $(seq -w 1 46); do test -s "../public/lc$i.bin"; done
+          if [ "$count" -ge 18 ]; then
+            test -s ../public/catalog-v2.bin
+            for i in $(seq 47 52); do test -s "../public/lc$i.bin"; done
+          fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
