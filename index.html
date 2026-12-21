@@ -256,6 +256,31 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
  #listPanel #playlistSearch{min-height:34px;height:34px}
  #listPanel #playlistList{margin-top:4px}
 }
+.deskTransfer{display:grid;gap:12px;border:1px solid #465538;background:linear-gradient(112deg,#272f22,#202523 75%);border-radius:14px;padding:16px}
+.deskTransfer h3{display:flex;align-items:center;gap:9px;color:var(--lime);font-size:17px}
+.deskTransfer .hint{color:#c3c9bf}
+.deskTransfer .row{gap:10px}
+.deskTransfer button,.deskButtons button,#sendFile,#pickDesk,#readLink{min-height:44px}
+.deskTransfer .row button{flex:1;padding:9px}
+.deskTransfer .sub{background:#ffffff09;border-color:#ffffff29}
+.deskStats{display:grid;grid-template-columns:repeat(4,1fr);padding:15px 0;background:#232820;border:1px solid #414936;border-radius:13px}
+.deskStats div{display:grid;gap:3px;justify-items:center}
+.deskStats div+div{border-left:1px solid #41493c}
+.deskStats b{font-size:23px;color:var(--lime);font-variant-numeric:tabular-nums}
+.deskStats small{color:#c4cabb}
+.deskButtons,.deskGroups{display:grid;gap:10px}
+.deskGroups>div{display:flex;gap:10px;align-items:center}
+.deskGroups span{color:var(--soft);font-size:14px;white-space:nowrap}
+.deskGroups b{margin-left:auto;text-align:right}
+.deskGroups b,.deskNames{overflow-wrap:anywhere}
+.deskDivider{display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px}
+.deskDivider:before,.deskDivider:after{content:'';background:var(--line);height:1px;flex:1}
+.deskPrivacy{color:#e6c189;font-size:13px;line-height:1.6}
+.keepStars{display:flex;gap:9px;align-items:center;cursor:pointer;font-size:14px}
+.keepStars input[type=checkbox]{margin:0;flex:none;min-height:19px;max-width:19px;height:19px}
+#undoDesk{color:var(--lime);font-size:14px}
+@media(max-width:400px){.deskTransfer{padding:13px;gap:10px}.deskTransfer .row button{font-size:14px;padding:6px}.deskStats small{font-size:12px}.deskStats b{font-size:20px}}
+@media(max-width:350px){.deskTransfer .row{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
@@ -685,7 +710,10 @@ const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,
 const native=!!window.LIBRARY,urls=new Map(),inflight=new Map()
 let db,remoteKey,built=native,remote=false,tracks=[],lookup=new Map(),storeKey,toastTimer
 function remember(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
-function save(){try{localStorage.setItem(storeKey,JSON.stringify(S))}catch{note('裝置無法儲存變更，請先備份設定')}}
+function save(){
+ if(deskChangedElsewhere)return note('另一分頁已更新台面。請重新整理本頁再編輯。')
+ try{S.musicPage=page;localStorage.setItem(storeKey,JSON.stringify(S))}catch{note('裝置無法儲存變更，請先備份設定')}
+}
 function note(msg,time=2400){
  clearTimeout(toastTimer);let t=$('toast');if($('modal').open)$('modal').append(t);else document.body.append(t)
  t.className='';t.textContent=msg;t.hidden=false;toastTimer=setTimeout(()=>t.hidden=true,time)
@@ -766,13 +794,14 @@ async function bootstrap(){
  storeKey='LiveCue.v5.'+(live?'live1':built?'studio':remote?'pocket':'demo')
  await init()
  if(warning)note(warning,5500)
- window.addEventListener('hashchange',()=>{if(!native)location.reload()})
+ window.addEventListener('hashchange',()=>{if(live&&location.href.startsWith(deskLink()+'~desk'))incomingDesk();else if(!native)location.reload()})
  if(!native&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>note('瀏覽器未啟用離線快取'))
  if(live){
   $('share').hidden=false;$('share').onclick=copyStudio
   document.title='LiveCue · 直播音樂與音效'
  }
  setTimeout(()=>{warm(nextAudio())},100)
+ initDeskTransfer()
 }
 async function importZip(file){
  if(!file)return
@@ -1829,6 +1858,7 @@ function render(){
 }
 async function init(){
  S=Object.assign(defaults(),remember(storeKey,{}))
+ page=Number.isInteger(S.musicPage)?Math.max(0,S.musicPage):0
  initSoundBanks();await initStars()
  if(!get(S.current))S.current=defaults().current
  S.queue=S.queue.filter(id=>get(id)&&!get(id).fx)
@@ -1842,7 +1872,7 @@ async function init(){
   S.bank=name;page=0;save();drawPads()
  }
  $('edit').onclick=()=>setEdit(false)
- $('pgNext').onclick=()=>{page++;drawPads()};$('pgPrev').onclick=()=>{page--;drawPads()}
+ $('pgNext').onclick=()=>{page++;drawPads();save()};$('pgPrev').onclick=()=>{page--;drawPads();save()}
  $('mix').onchange=()=>{stopFX();S.mix=$('mix').value;save();drawPads()}
  $('play').onclick=toggle;$('stop').onclick=()=>S.rotation?endRotation():stop();$('panic').onclick=panic;$('fxstop').onclick=()=>stopFX()
  $('prev').onclick=()=>{unlockAudio();if(S.rotation)return rotate(-1);if(historyIDs.length){S.queue.unshift(S.current);loadTrack(historyIDs.pop(),true,false)}else{music.currentTime=cue().start;updateTime()}}
@@ -2085,9 +2115,294 @@ function trim(t,back){
  markers();paint()
 }
 
+// Per-device settings. Only an explicit transfer includes preferences in the URL fragment.
+const deskFormat='livecue-desk-v1',deskLimit=2*1024*1024
+const undoKey=()=>storeKey+'.beforeTransfer'
+const deskLink=()=>location.origin+location.pathname+'#live-'+activeHash
+function snapshotDesk(){
+ const state=JSON.parse(JSON.stringify({...S,musicPage:page}))
+ const ids=new Set([state.current,...state.queue,...state.favorites,...Object.keys(state.clips)])
+ for(const pads of [...Object.values(state.banks),...Object.values(state.fxBanks)])for(const p of pads)if(p)ids.add(p.id)
+ for(const list of Object.values(state.savedLists||{}))for(const id of list)ids.add(id)
+ const imports=[]
+ for(const id of ids){
+  const t=get(id)
+  if(t?.stored&&/^u\d+$/.test(id))imports.push({id,title:t.title,fx:!!t.fx,dur:t.dur})
+ }
+ return {format:deskFormat,storeKey,S:state,imports}
+}
+function deskStats(s){
+ const count=banks=>Object.values(banks).reduce((n,pads)=>n+pads.filter(Boolean).length,0)
+ const items=[[count(s.banks),'音樂鍵'],[count(s.fxBanks||{old:s.fx}),'音效鍵'],[s.favorites.length,'收藏'],[Object.keys(s.savedLists||{}).length,'自訂歌單']]
+ return '<div class="deskStats">'+items.map(([n,label])=>'<div><b>'+n+'</b><small>'+label+'</small></div>').join('')+'</div>'
+}
+// Accept previous JSON backups too. Do not trust labels, geometry, audio IDs or types from a link.
+function checkedDesk(packet){
+ function check(ok){if(!ok)throw Error('invalid')}
+ const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)
+ const str=(v,n=300)=>typeof v==='string'&&v.length<=n
+ const name=v=>str(v)&&v.trim()&&!(v in Object.prototype)
+ const num=(v,max=1e7)=>Number.isFinite(v)&&v>=0&&v<=max
+ const int=(v,max=1e6)=>Number.isInteger(v)&&num(v,max)
+ const isBool=v=>typeof v==='boolean'
+ const entries=v=>{check(obj(v));return Object.entries(v)}
+ const list=(v,n=20000)=>{check(Array.isArray(v)&&v.length<=n);return v}
+ check(obj(packet)&&(!packet.format||packet.format===deskFormat)&&packet.storeKey===storeKey&&obj(packet.S))
+ const s=packet.S,missing=new Set(),aliases=new Map(),localIDs=new Set()
+ for(const m of list(packet.imports||[])){
+  check(/^u\d+$/.test(m.id)&&validID(m.id)&&str(m.title,1024)&&num(m.dur)&&isBool(m.fx))
+  localIDs.add(m.id)
+  const candidates=tracks.filter(t=>t.stored&&t.title===m.title&&!!t.fx===m.fx&&Math.abs(t.dur-m.dur)<.1)
+  const matched=candidates.find(t=>t.id===m.id)||(candidates.length===1?candidates[0]:null)
+  if(matched)aliases.set(m.id,matched.id)
+  else missing.add(m.title)
+ }
+ const resolve=(id,fx)=>{
+  check(validID(id))
+  id=aliases.get(id)||id
+  const t=get(id)
+  if(!t&&/^u\d+$/.test(id)){if(!localIDs.has(id))missing.add('本機匯入的音檔');return id}
+  check(t&&(fx===undefined||!!t.fx===fx));return id
+ }
+ const songs=ids=>list(ids).map(id=>resolve(id,false))
+ const pads=(a,fx)=>list(a).map(p=>{
+  if(p===null)return null
+  check(obj(p)&&str(p.label,1024)&&int(p.color,11)&&str(p.symbol)&&Object.hasOwn(paths,p.symbol))
+  return {id:resolve(p.id,fx),label:p.label,symbol:p.symbol,color:p.color}
+ })
+ const banks=(all,fx)=>Object.fromEntries(entries(all).map(([key,a])=>{check(name(key));return [key,pads(a,fx)]}))
+ const result={current:resolve(s.current,false),queue:songs(s.queue),bank:s.bank,banks:banks(s.banks,false),clips:{},savedLists:{}}
+ check(name(s.bank)&&Object.hasOwn(result.banks,s.bank))
+ if(s.fxBanks){
+  check(name(s.fxBank))
+  result.fxBanks=banks(s.fxBanks,true);result.fxBank=s.fxBank
+  check(Object.hasOwn(result.fxBanks,s.fxBank)||[commonFX,allFX,...tracks.filter(t=>t.fx).map(groupLabel)].includes(s.fxBank))
+ }else result.fx=pads(s.fx,true)
+ for(const key of ['musicPage','fxPage']){check(int(s[key]??0));result[key]=s[key]??0}
+ for(const [key,v] of entries(s.savedLists||{})){check(name(key));result.savedLists[key]=songs(v)}
+ for(const [k,c] of entries(s.clips)){
+  const id=resolve(k)
+  check(obj(c)&&num(c.start)&&num(c.end)&&c.end>c.start&&str(c.tag??'')&&list(c.parts,5000).length)
+  let last=-1
+  for(const p of c.parts){check(Array.isArray(p)&&p.length===2&&str(p[0])&&num(p[1])&&p[1]>last);last=p[1]}
+  result.clips[id]={start:c.start,end:c.end,tag:c.tag||'',parts:c.parts,manual:!!c.manual}
+  if(str(c.edition))result.clips[id].edition=c.edition
+ }
+ for(const key of ['level','fxlevel']){check(num(s[key],100));result[key]=s[key]}
+ check(['mix','duck','hold'].includes(s.mix)&&isBool(s.auto)&&isBool(s.loop))
+ Object.assign(result,{mix:s.mix,auto:s.auto,loop:s.loop})
+ result.favorites=list(s.favorites).map(id=>{check(validID(id));return aliases.get(id)||id})
+ if(s.playlistPins){
+  check(list(s.playlistPins,4).every(key=>key===null||str(key,350)))
+  result.playlistPins=s.playlistPins;result.fixedPlaylists=!!s.fixedPlaylists
+ }
+ const r=s.rotation
+ if(r){
+  check(str(r.key,350)&&str(r.name)&&int(r.index)&&r.index<list(r.ids).length)
+  result.rotation={key:r.key,name:r.name,index:r.index,ids:songs(r.ids)}
+ }
+ for(const key of ['layouts','fxLayouts']){
+  const layouts=result[key]={}
+  for(const [k,v] of entries(s[key]||{})){
+   check(name(k)&&obj(v)&&int(v.count,256)&&v.count>0&&isBool(v.magnet))
+   const layout=layouts[k]={count:v.count,magnet:v.magnet}
+   for(const mode of ['phone','desktop']){
+    const a=v[mode]
+    check(obj(a)&&int(a.columns,12))
+    const view=layout[mode]={columns:a.columns,pages:{}}
+    for(const [i,rects] of entries(a.pages)){
+     check(/^\d{1,6}$/.test(i))
+     view.pages[i]=list(rects,256).map(b=>{
+      if(b===null)return null
+      check(obj(b)&&num(b.x,unit)&&num(b.y,unit*300)&&num(b.w,unit)&&b.w>0&&num(b.h,unit*4)&&b.h>0)
+      return {x:b.x,y:b.y,w:b.w,h:b.h}
+     })
+    }
+   }
+  }
+ }
+ return {state:result,missing:[...missing]}
+}
+async function readDeskStream(stream){
+ const reader=stream.getReader(),chunks=[]
+ let size=0
+ try{
+  for(;;){
+   const {done,value}=await reader.read()
+   if(done)break
+   size+=value.length
+   if(size>deskLimit){await reader.cancel();throw Error('large')}
+   chunks.push(value)
+  }
+ }finally{reader.releaseLock()}
+ return new Uint8Array(await new Blob(chunks).arrayBuffer())
+}
+async function makeDeskLink(packet){
+ const blob=new Blob([JSON.stringify(packet)])
+ if(blob.size>deskLimit)throw Error('large')
+ const bytes=await readDeskStream(blob.stream().pipeThrough(new CompressionStream('deflate')))
+ if(bytes.length>45000)throw Error('large')
+ let data=''
+ for(let i=0;i<bytes.length;i+=8192)data+=String.fromCharCode(...bytes.subarray(i,i+8192))
+ return deskLink()+'~desk1-'+btoa(data).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')+'-end'
+}
+async function decodeDesk(token){
+ if(token.length>61000||!/^desk1-[a-zA-Z\d_-]+-end$/.test(token))throw Error('invalid')
+ const text=atob(token.slice(6,-4).replaceAll('-','+').replaceAll('_','/'))
+ const compressed=Uint8Array.from(text,c=>c.charCodeAt(0))
+ const data=await readDeskStream(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate')))
+ const packet=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(data))
+ if(packet?.format!==deskFormat)throw Error('invalid')
+ return packet
+}
+function deskError(text='這份設定不完整或曲庫不同。請重新複製整條連結，或改用設定檔。'){
+ modal('尚未套用台面','<p class="hint">'+esc(text)+'</p><p>原本的設定已保留。</p><button class="sub" id="retryDesk">重新接收</button>')
+ $('retryDesk').onclick=receiveDesk
+}
+async function openDeskToken(token){
+ try{const packet=await decodeDesk(token);reviewDesk(packet)}
+ catch{deskError()}
+}
+function incomingDesk(){
+ if(!live||!location.hash.includes('~desk'))return
+ const token=location.hash.slice(location.hash.indexOf('~')+1)
+ // Avoid leaving preferences in the address bar, history, or ordinary share links.
+ history.replaceState(history.state,'',deskLink())
+ openDeskToken(token)
+}
+let deskChangedElsewhere=false
+function restoreDesk(state,undo,merge){
+ if(busy)return
+ const rawKeys=[storeKey,personalKey,undoKey()]
+ let old
+ try{
+  old=rawKeys.map(k=>localStorage.getItem(k))
+  if(merge)state.favorites=[...new Set([...state.favorites,...S.favorites])]
+  const current=snapshotDesk()
+  const stars={updated:Math.max(Date.now(),favoritesRevision+1),ids:state.favorites,entries:state.favorites.map(favoriteInfo)}
+  localStorage.setItem(undoKey(),JSON.stringify(current))
+  localStorage.setItem(storeKey,JSON.stringify(state))
+  localStorage.setItem(personalKey,JSON.stringify(stars))
+ }catch{
+  if(old)for(const [i,k] of rawKeys.entries())try{if(old[i]===null)localStorage.removeItem(k);else localStorage.setItem(k,old[i])}catch{}
+  return note('空間不足或無法儲存。請允許網站儲存資料，原台面已保留。',4600)
+ }
+ busy=true;$('confirm').disabled=true
+ S=state;page=state.musicPage
+ try{sessionStorage.setItem(storeKey+'.notice',undo?'已還原先前的台面':'已套用台面。需要復原時，請到「設定」還原。')}catch{}
+ persistStars().finally(()=>{
+  try{localStorage.setItem(storeKey+'.transferred',String(Date.now()))}catch{}
+  location.reload()
+ })
+}
+function reviewDesk(packet,undo=false){
+ const {state:s,missing}=checkedDesk(packet)
+ if(missing.length){
+  modal('需要本機音檔',deskStats(s)+'<p class="hint">這份設定使用了 '+missing.length+' 份本機匯入的音檔。轉移連結和設定檔只包含設定。請先在此裝置的音樂庫或音效庫匯入同名原檔，再重新開啟連結。</p><p class="deskNames">'+missing.slice(0,10).map(esc).join('、')+(missing.length>10?'…':'')+'</p><p class="hint">原台面未變更。</p>')
+  return
+ }
+ const different=S.favorites.filter(id=>!s.favorites.includes(id)).length
+ const adjusted=v=>v.columns||Object.values(v.pages).some(a=>a.length)
+ const fromPhone=!undo&&innerWidth>=630?[...Object.values(s.layouts),...Object.values(s.fxLayouts)].filter(l=>adjusted(l.phone)&&!adjusted(l.desktop)):[]
+ const title=undo?'還原先前台面':'收到台面設定'
+ const content=deskStats(s)+'<div class="deskGroups"><div>'+icon('music',17)+'<span>音樂鍵組</span><b>'+esc(s.bank)+'</b></div><div>'+icon('fx',17)+'<span>音效鍵組</span><b>'+esc(s.fxBank||commonFX)+'</b></div></div>'+
+ '<p class="hint">會套用按鍵、頁面、常用歌單、片段、音量與待播順序。此裝置原本的台面會先備份，可到「設定」還原上一次的台面。</p>'+
+ (fromPhone.length?'<label class="keepStars"><input id="usePhoneLayout" type="checkbox" checked>沿用手機上手動調整的按鍵位置</label>':'')+
+ (!undo&&different?'<label class="keepStars"><input id="keepStars" type="checkbox" checked>一併保留這台裝置多出的 '+different+' 筆收藏</label>':'')+
+ '<p class="hint">'+(want||fid?'套用將停止目前播放。':'')+'只套用來自自己或信任對象的設定。</p>'
+ modal(title,content,undo?'還原台面':'套用台面',()=>{
+  const state=JSON.parse(JSON.stringify(s))
+  if($('usePhoneLayout')?.checked)for(const key of ['layouts','fxLayouts']){
+   for(const [bank,l] of Object.entries(s[key]))if(fromPhone.includes(l)){
+    state[key][bank].desktop={columns:l.phone.columns||3,pages:l.phone.pages}
+   }
+  }
+  restoreDesk(state,undo,!!$('keepStars')?.checked)
+ })
+}
+function receiveDesk(){
+ modal('接收台面',`${live?'<label class="field">貼上個人轉移連結<input type="url" id="incomingLink" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://…"></label><button id="readLink" class="primary">預覽台面</button><div class="deskDivider">或</div>':''}
+ <button class="sub" id="pickDesk">${icon('folder')} 選取設定檔</button>
+ <p class="hint">開啟連結或選擇 LiveCue 設定檔後，先預覽再決定是否套用。已經有舊版備份也能直接使用。</p>`)
+ if(live)$('readLink').onclick=()=>{
+  const text=$('incomingLink').value.trim(),start=deskLink()+'~'
+  if(!text.startsWith(start))return note('請貼上相同曲庫的完整個人轉移連結')
+  openDeskToken(text.slice(start.length))
+ }
+ $('pickDesk').onclick=chooseDeskFile
+}
+function chooseDeskFile(){$('restore').value='';$('restore').click()}
+function exportDesk(){downloadJSON(snapshotDesk(),'LiveCue-設定')}
+async function sendDesk(){
+ const packet=snapshotDesk()
+ modal('傳送我的台面',deskStats(packet.S)+`
+  <p class="hint">把連結傳給自己，在另一台裝置的常用瀏覽器打開，按「套用台面」。之後兩邊各自儲存，修改後可再傳一次。</p>
+  <div id="deskSendActions" role="status" class="deskButtons">正在準備轉移連結…</div>
+  <p class="deskPrivacy">連結包含完整曲庫的存取權與個人設定，請只傳給自己。</p>
+  ${packet.imports.length?'<p class="hint">使用了 '+packet.imports.length+' 份裝置匯入音檔。請先在另一台裝置匯入同名原檔。</p>':''}
+  <div class="deskDivider">或</div>
+  <button class="sub" id="sendFile">${icon('load',17)} 下載設定檔</button><p class="hint">如果訊息會截斷連結，請傳設定檔，然後在另一台裝置選「設定 → 接收台面」。設定檔不含音檔。</p>`)
+ $('sendFile').onclick=exportDesk
+ const box=$('deskSendActions')
+ let link
+ try{link=await makeDeskLink(packet)}
+ catch{box.textContent='無法產生連結，請改用下方的設定檔。';return}
+ if(!box.isConnected)return
+ const share=!!navigator.share
+ box.innerHTML=(share?'<button id="shareDesk" class="primary">傳給自己</button>':'')+'<button class="'+(share?'sub':'primary')+'" id="copyDesk">複製轉移連結</button>'
+ if(link.length>3500)box.insertAdjacentHTML('afterend','<small>連結較長，建議使用下方的設定檔。</small>')
+ function manual(){
+  if(!box.querySelector('input'))box.insertAdjacentHTML('beforeend','<label class="field">請長按複製完整連結<input readonly spellcheck="false"></label>')
+  const input=box.querySelector('input')
+  input.value=link;input.focus();input.select();input.setSelectionRange(0,link.length)
+ }
+ if(share)$('shareDesk').onclick=async()=>{
+  try{await navigator.share({title:'我的 LiveCue 台面',url:link})}
+  catch(e){if(e.name!=='AbortError')note('請改用「複製轉移連結」或設定檔')}
+ }
+ const btn=$('copyDesk')
+ btn.onclick=async()=>{
+  try{await navigator.clipboard.writeText(link);btn.textContent='已複製，傳給自己即可';note('請在另一台裝置開啟連結，按「套用台面」',3800)}
+  catch{manual()}
+ }
+}
+function deskTools(){
+ $('backup').onclick=exportDesk
+ $('recover').onclick=chooseDeskFile
+ $('restore').onchange=async()=>{
+  const f=$('restore').files[0];if(!f)return
+  try{
+   if(f.size>deskLimit)return deskError('設定檔過大，請確認已選擇 LiveCue 設定檔。')
+   reviewDesk(JSON.parse(await f.text()))
+  }catch{deskError('設定檔和目前曲庫不相符或檔案不完整，請選擇相同曲庫的台面備份。')}
+ }
+ if($('sendDesk'))$('sendDesk').onclick=sendDesk
+ if($('receiveDesk'))$('receiveDesk').onclick=receiveDesk
+ const prior=remember(undoKey(),null)
+ if(prior){
+  $('undoDesk').hidden=false
+  $('undoDesk').onclick=()=>{try{reviewDesk(prior,true)}catch{deskError('先前台面的資料不完整。')}}
+ }
+}
+function initDeskTransfer(){
+ window.addEventListener('storage',e=>{
+  if(e.key!==storeKey+'.transferred'||!e.newValue)return
+  if(!want&&!fid&&!editMode&&!soundEdit&&!$('modal').open){location.reload();return}
+  deskChangedElsewhere=true
+  note('另一個分頁已套用新台面。為保留該設定，本頁已暫停儲存，請在播放結束後重新整理。',12000)
+ })
+ try{
+  const key=storeKey+'.notice',msg=sessionStorage.getItem(key)
+  if(msg){sessionStorage.removeItem(key);note(msg,4500)}
+ }catch{}
+ incomingDesk()
+}
+
 function settings(){
- modal(live?'導播台設定':'設定與離線使用',`<div><h3>${live?'直播音樂與 Sound Pocket':built?'本機曲庫':remote?'示範音樂與 Sound Pocket':'公開示範版'}</h3><p class="hint">${tracks.filter(t=>!t.fx).length} 份音樂 · ${tracks.filter(t=>t.fx).length} 條音效　匯入內容只保存在本裝置。</p></div>
- ${live?'<button id="sendlink" class="primary">複製分享連結</button><p class="hint">朋友打開連結即可播放完整曲庫。你的按鍵位置、片段與待播順序只儲存在自己的裝置。</p>':native?'':`<button id="package" class="primary">${icon('load')}載入 LiveCue 離線包 ZIP</button><p class="hint">iPad 請用 Safari 加入主畫面，從主畫面開啟後載入一次完整 ZIP。保留原檔，若清除網站資料需重新載入。請在直播前先用飛航模式試播。</p>
+ modal(live?'導播台設定':'設定與離線使用',`${live?'<section class="deskTransfer"><h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="8" height="15" rx="2"/><path d="M6 18.5h.1M6 4V2h16v14h-9m-1 4h7m-3-4v4M13 9h5m-2-2 2 2-2 2"/></svg>跨裝置轉移</h3><p class="hint">把音樂鍵、音效鍵、收藏和歌單帶到另一台裝置，免重新選歌。</p><div class="row"><button class="primary" id="sendDesk">傳送我的台面</button><button class="sub" id="receiveDesk">接收台面</button></div></section>':''}
+ <button class="sub" id="undoDesk" hidden>還原上一次的台面</button>
+ <div><h3>${live?'直播音樂與 Sound Pocket':built?'本機曲庫':remote?'示範音樂與 Sound Pocket':'公開示範版'}</h3><p class="hint">${tracks.filter(t=>!t.fx).length} 份音樂 · ${tracks.filter(t=>t.fx).length} 條音效　匯入內容只保存在本裝置。</p></div>
+ ${live?'<button id="sendlink" class="sub">複製一般分享連結</button><p class="hint">分享完整曲庫給朋友，不會包含你的個人設定。</p>':native?'':`<button id="package" class="primary">${icon('load')}載入 LiveCue 離線包 ZIP</button><p class="hint">iPad 請用 Safari 加入主畫面，從主畫面開啟後載入一次完整 ZIP。保留原檔，若清除網站資料需重新載入。請在直播前先用飛航模式試播。</p>
  ${!built?remote?'<button class="sub" id="sync">將音效包快取到此裝置</button>':'<label class="field">連接 Sound Pocket<input type="password" autocomplete="off" id="pocketLink" placeholder="貼上完整的私人音效包連結"></label><button class="sub" id="connect">連接音效包</button>':''}`}
  <div class="starBackup"><div class="row"><strong>我的收藏</strong><span class="flex"></span><small id="starCount"></small></div><p class="hint">收藏會在此瀏覽器自動保存，網站更新時會沿用。換裝置或清除網站資料前，先備份收藏。</p><div class="row"><button class="sub flex" id="exportStars">備份收藏</button><button class="sub flex" id="importStars">匯入收藏</button></div></div>
  <div id="progress" class="accent" role="status"></div>
@@ -2095,7 +2410,7 @@ function settings(){
  <p class="hint">備份包含四格常用歌單、自訂歌單、按鍵、段落、音量、收藏與待播順序，不含音檔。還原時請選用相同曲庫。</p>
  <h3>直播操作</h3><p class="hint">點「排列」後，拖曳歌單左邊的六點到四個常用位置。可互拖交換，或拖到移出區暫時收起歌單。點一下音樂鍵播放，再點一次暫停。長按可換歌、改名稱與顏色。音樂鍵和音效鍵可分別編輯、新增頁面，並調整每頁 1 到 256 鍵，拖動按鍵移位、拉右下角改大小，開啟磁吸可貼齊其他鍵的邊緣。音效鍵旁的星號可打開常用收藏。按住波形左右拖曳即可定位。插歌排在下一首，切歌立即換歌。拖動清單左邊的六點可排序，輕點可指定位置。音效會在獨立聲道播放，再點一次即停。</p>
  <p class="hint">鍵盤　1 到 0、-、= 觸發音樂，Q 到 Y 觸發音效，空白鍵播放或暫停，Esc 全停。</p>`)
- personalTools()
+ personalTools();deskTools()
  if($('sendlink'))$('sendlink').onclick=copyStudio
  async function run(fn){
   if(busy)return;busy=true
@@ -2115,23 +2430,6 @@ function settings(){
   for(const t of fx){await urlFor(t);if(!await storage('sound:'+t.file+':'+t.at))throw Error('快取空間不足');$('progress').textContent='正在快取音效　'+(++n)+' / '+fx.length}
   $('progress').textContent='音效快取完成，離線時請使用同一個私人連結。'
  })
- $('backup').onclick=()=>{
-  const a=document.createElement('a');a.download='LiveCue-設定.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({storeKey,S})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
- }
- $('recover').onclick=()=>{$('restore').value='';$('restore').click()}
- $('restore').onchange=async()=>{
-  const f=$('restore').files[0];if(!f)return
-  try{
-   const o=JSON.parse(await f.text()),s=o.S
-   if(o.storeKey!==storeKey||!get(s.current)||(!Object.hasOwn(s.banks,s.bank)&&!bankNames().includes(s.bank))||(!Array.isArray(s.fx)&&!s.fxBanks)||!s.queue.every(get)||!Array.isArray(s.favorites))throw Error()
-   for(const c of Object.values(s.clips)){
-    if(!Number.isFinite(c.start)||!Number.isFinite(c.end)||!Array.isArray(c.parts)||!c.parts.every(p=>typeof p[0]==='string'&&Number.isFinite(p[1])))throw Error()
-   }
-   for(const a of [...Object.values(s.banks),...Object.values(s.fxBanks||{}),s.fx||[]])if(!Array.isArray(a)||a.some(p=>p&&(!get(p.id)||!Number.isInteger(p.color)||!Object.hasOwn(paths,p.symbol))))throw Error()
-   if(!['mix','duck','hold'].includes(s.mix)||![s.level,s.fxlevel].every(x=>Number.isFinite(x)&&x>=0&&x<=100))throw Error()
-   modal('還原設定？','<p>將取代目前的按鍵、片段及待播清單。收藏會合併，原有收藏會保留。</p>','還原',async()=>{s.favorites=idsFrom([...S.favorites,...s.favorites]);S=s;await persistStars();save();location.reload()})
-  }catch{note('設定檔和目前曲庫不相符')}
- }
 }
 bootstrap().catch(()=>note('載入失敗，請重新開啟導播台',7000))
 
