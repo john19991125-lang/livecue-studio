@@ -1,0 +1,47 @@
+name: Publish LiveCue
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: livecue-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Assemble and verify encrypted media
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p public parts
+          cp index.html sw.js icon.svg manifest.webmanifest public/
+          cd parts
+          export SOURCE="https://github.com/$GITHUB_REPOSITORY/releases/download/media-v1"
+          seq -w 1 16 | xargs -P 4 -I '{}' sh -ec 'curl -fsSL --retry 5 --retry-all-errors --max-time 150 "$SOURCE/media-{}.zip" -o "media-{}.zip"'
+          sha256sum -c ../media.sha256
+          for f in media-*.zip; do unzip -qo "$f" '*.bin' -d ../public; done
+          test -s ../public/catalog-v1.bin
+          for i in $(seq -w 1 46); do test -s "../public/lc$i.bin"; done
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v4
