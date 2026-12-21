@@ -32,31 +32,89 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 @media(max-width:970px){:root{--x:14px}#desk{grid-template-columns:minmax(0,1fr)}aside{max-height:425px}#queue{flex:auto}.bar,.actions,nav{gap:5px}.bar{justify-content:space-between}.actions{margin-left:0}nav button{padding:0 9px}#cover{width:124px}.volume small{display:none}.player{grid-template-areas:"art info" "art wave" "transport transport";padding:16px}.transport{gap:13px}#keys .pad{aspect-ratio:1.09}.effects #pack{max-width:170px}}
 @media(max-width:740px){.bar{height:99px;display:grid;grid-template-columns:1fr auto;grid-template-rows:52px 42px;gap:4px}.brand{font-size:22px}nav{grid-column:span 2;grid-row:2;justify-content:space-around}nav button{flex:1;font-size:14px}#status{font-size:12px;margin:0}.logo{transform:scale(.83) skew(-8deg)}#cover{height:67px;width:67px}.player{grid-template-areas:"art info" "wave wave" "transport transport";padding:12px;gap:12px}.info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px}h1,#artist{max-width:100%}#artist{font-size:12px}.timer{font-size:12px}.timer strong{font-size:14px}.info h1{font-size:19px}#trim{grid-column:2;grid-row:2;min-height:28px;padding:3px 7px;font-size:11px}.keygrid{grid-template-columns:repeat(3,minmax(0,1fr))}#keys .pad{aspect-ratio:1.13}.pad b{font-size:16px}.transport{gap:2px;flex-wrap:wrap;justify-content:space-between}.transport .sep{display:none}.transport button{font-size:13px;gap:4px;padding:3px;min-width:28px}.transport .volume{order:10;width:100%;margin-top:3px}.transport .volume button{height:27px;min-height:0}.volume small{display:inline}.volume input{flex:1}#panic{padding:4px 7px;margin:0;font-size:13px;min-width:42px}#panic svg,.heading #edit span,#fxstop span,#pack,.heading h2 i{display:none!important}.heading{gap:3px}.select span{max-width:88px}.select{font-size:12px;padding:4px 7px}.heading #edit,#fxstop{padding:4px;margin-left:3px}.effects .volume{flex:1;margin:0}.effects .volume input{width:38px;min-width:20px}.effects .volume button{min-width:22px}.heading h2{font-size:16px}.heading #pages{font-size:12px}.tools{flex-wrap:wrap}.tools input{min-width:100%}#library,.body,.head,.foot{padding:13px}.collection .track button{padding:5px}.collection .track{gap:4px}.collection .track b{font-size:13px}.collection .track small{max-width:42vw}.collection .track img,.thumb{width:32px;height:32px}.collection .track button.sub{font-size:12px}.collection .track .sub svg{display:none}#library .tools select{max-width:60%}.partrow{gap:3px}.partrow button{min-width:28px;padding:2px}.partrow input{width:67px}.partrow .sub{padding:4px}.body .row{gap:5px}.body .sub{padding:5px 7px}.body{gap:12px}.bar #expand{display:none}.head h2{font-size:16px}}
 @media(max-width:400px){:root{--x:9px;--g:8px}.pad{padding:9px}.pad b{font-size:14px}.transport svg{width:16px}.transport button{font-size:12px}#play svg{width:22px}.select{gap:3px}.heading #pgNext,.heading #pgPrev{min-width:25px}}
-#layoutBar{margin:-1px 0 14px;background:#1c1e24;border:1px solid #373b43;border-radius:13px;padding:11px 13px;display:flex;align-items:center;flex-wrap:wrap;gap:11px 16px;font-size:13px;color:#d0d4dd}
-#layoutBar .row{gap:6px}#layoutBar .count{gap:1px;background:#111216;border-radius:8px;box-shadow:0 0 0 1px #383c44;margin-left:4px}
-#layoutBar button{min-height:34px;min-width:32px;padding:4px 7px;font-size:13px}#layoutBar #numberKeys{appearance:textfield;-moz-appearance:textfield;min-height:32px;width:42px;padding:3px 0;text-align:center;font:600 16px ui-monospace,monospace;border:none;color:#fff}#numberKeys::-webkit-inner-spin-button,#numberKeys::-webkit-outer-spin-button{-webkit-appearance:none}#bigger{width:clamp(80px,8vw,128px);margin:0;cursor:ew-resize}#columns{color:var(--lime);min-width:35px;text-align:center}
-#layoutBar .last{margin-left:auto}#layoutBar .tip{font-size:12px;color:#a8aebc;flex-basis:100%;line-height:1.5}
-#magnet.on{border-color:#70884c;background:#2e3924;color:var(--lime)}#keysFrame{position:relative;min-width:0;isolation:isolate}#keys.free{display:block;position:relative;min-width:0}
-#keys.free .pad{position:absolute;min-height:0;aspect-ratio:auto;min-width:0;transition:box-shadow .1s,background .1s,transform .12s}
-#keys.free .pad.compact{padding:9px;border-radius:11px}#keys.free .pad.compact .symbol svg{width:21px}#keys.free .compact b{font-size:14px;letter-spacing:0}#keys.free .compact .name{font-size:11px}#keys.free .compact .num{right:8px;top:8px;font-size:11px}
-#keys.free .pad.tiny{padding:7px;gap:1px}#keys.free .pad.tiny b{font-size:12px}#keys.free .pad.tiny .name{display:none}#keys.free .pad.tiny .symbol svg{width:18px}#keys.free .pad.big b{font-size:22px}#keys.free .pad.big .symbol svg{width:36px}
-#keys.free.arranging{background:radial-gradient(circle at 1px 1px,#6467747a 1px,transparent 1.5px) 0 0/var(--gx) var(--gy);border-radius:8px}
-#keys.free.arranging:not(.magnetic){background-image:none;outline:1px dashed #3b4149}
-#keys.free.arranging .pad{touch-action:none;cursor:grab;transform:none;-webkit-touch-callout:none}
-#keys.free.arranging .pad .name{padding-right:13px}
-#keys.free.arranging .pad.moving{cursor:grabbing;z-index:10;outline:2px solid var(--lime);box-shadow:0 12px 23px #0007;opacity:.9}
-#keys.free .handle{position:absolute;display:flex;align-items:flex-end;justify-content:flex-end;bottom:0;right:0;padding:5px;width:38px;height:38px;color:var(--t);cursor:nwse-resize;opacity:.92;touch-action:none}#keys.free .pad.playing .handle{color:#141d14}
-#keys.free.arranging .pad.tiny .handle{width:28px;height:28px;padding:3px}#keys.free.arranging .pad.tiny .handle svg{width:13px}
-#lineX,#lineY{display:block;position:absolute;pointer-events:none;z-index:12;background:var(--lime);opacity:.85}#lineX{top:0;bottom:0;width:1px}#lineY{left:0;right:0;height:1px}
-#edit.on{background:#c1f56a;color:#1b2410;border-color:#b8dc65}
-@media(max-width:740px){#layoutBar{gap:9px 12px;padding:10px}#layoutBar .last{margin-left:0}#bigger{width:70px}#layoutBar .row{gap:3px}#layoutBar .count{gap:0}#layoutBar .tip{font-size:11px}#layoutBar #numberKeys{width:32px}#edit.on span{display:inline;font-size:0}#edit.on span:after{content:'完成';font-size:12px}#edit.on i{display:none}}
+:is(#layoutBar,#fxLayoutBar){margin:-1px 0 14px;background:#1c1e24;border:1px solid #373b43;border-radius:13px;padding:11px 13px;display:flex;align-items:center;flex-wrap:wrap;gap:11px 16px;font-size:13px;color:#d0d4dd}
+:is(#layoutBar,#fxLayoutBar) .row{gap:6px}:is(#layoutBar,#fxLayoutBar) .count{gap:1px;background:#111216;border-radius:8px;box-shadow:0 0 0 1px #383c44;margin-left:4px}
+:is(#layoutBar,#fxLayoutBar) button{min-height:34px;min-width:32px;padding:4px 7px;font-size:13px}:is(#layoutBar,#fxLayoutBar) :is(#numberKeys,#fxNumberKeys){appearance:textfield;-moz-appearance:textfield;min-height:32px;width:42px;padding:3px 0;text-align:center;font:600 16px ui-monospace,monospace;border:none;color:#fff}:is(#numberKeys,#fxNumberKeys)::-webkit-inner-spin-button,:is(#numberKeys,#fxNumberKeys)::-webkit-outer-spin-button{-webkit-appearance:none}:is(#bigger,#fxBigger){width:clamp(80px,8vw,128px);margin:0;cursor:ew-resize}:is(#columns,#fxColumns){color:var(--lime);min-width:35px;text-align:center}
+:is(#layoutBar,#fxLayoutBar) .last{margin-left:auto}:is(#layoutBar,#fxLayoutBar) .tip{font-size:12px;color:#a8aebc;flex-basis:100%;line-height:1.5}
+:is(#magnet,#fxMagnet).on{border-color:#70884c;background:#2e3924;color:var(--lime)}:is(#keysFrame,#fxKeysFrame){position:relative;min-width:0;isolation:isolate}:is(#keys,#sounds).free{display:block;position:relative;min-width:0}
+:is(#keys,#sounds).free .pad{position:absolute;min-height:0;aspect-ratio:auto;min-width:0;transition:box-shadow .1s,background .1s,transform .12s}
+:is(#keys,#sounds).free .pad.compact{padding:9px;border-radius:11px}:is(#keys,#sounds).free .pad.compact .symbol svg{width:21px}:is(#keys,#sounds).free .compact b{font-size:14px;letter-spacing:0}:is(#keys,#sounds).free .compact .name{font-size:11px}:is(#keys,#sounds).free .compact .num{right:8px;top:8px;font-size:11px}
+:is(#keys,#sounds).free .pad.tiny{padding:7px;gap:1px}:is(#keys,#sounds).free .pad.tiny b{font-size:12px}:is(#keys,#sounds).free .pad.tiny .name{display:none}:is(#keys,#sounds).free .pad.tiny .symbol svg{width:18px}:is(#keys,#sounds).free .pad.big b{font-size:22px}:is(#keys,#sounds).free .pad.big .symbol svg{width:36px}
+:is(#keys,#sounds).free.arranging{background:radial-gradient(circle at 1px 1px,#6467747a 1px,transparent 1.5px) 0 0/var(--gx) var(--gy);border-radius:8px}
+:is(#keys,#sounds).free.arranging:not(.magnetic){background-image:none;outline:1px dashed #3b4149}
+:is(#keys,#sounds).free.arranging .pad{touch-action:none;cursor:grab;transform:none;-webkit-touch-callout:none}
+:is(#keys,#sounds).free.arranging .pad .name{padding-right:13px}
+:is(#keys,#sounds).free.arranging .pad.moving{cursor:grabbing;z-index:10;outline:2px solid var(--lime);box-shadow:0 12px 23px #0007;opacity:.9}
+:is(#keys,#sounds).free .handle{position:absolute;display:flex;align-items:flex-end;justify-content:flex-end;bottom:0;right:0;padding:5px;width:38px;height:38px;color:var(--t);cursor:nwse-resize;opacity:.92;touch-action:none}:is(#keys,#sounds).free .pad.playing .handle{color:#141d14}
+:is(#keys,#sounds).free.arranging .pad.tiny .handle{width:28px;height:28px;padding:3px}:is(#keys,#sounds).free.arranging .pad.tiny .handle svg{width:13px}
+:is(#lineX,#fxLineX),:is(#lineY,#fxLineY){display:block;position:absolute;pointer-events:none;z-index:12;background:var(--lime);opacity:.85}:is(#lineX,#fxLineX){top:0;bottom:0;width:1px}:is(#lineY,#fxLineY){left:0;right:0;height:1px}
+:is(#edit,#fxEdit).on{background:#c1f56a;color:#1b2410;border-color:#b8dc65}
+@media(max-width:740px){:is(#layoutBar,#fxLayoutBar){gap:9px 12px;padding:10px}:is(#layoutBar,#fxLayoutBar) .last{margin-left:0}:is(#bigger,#fxBigger){width:70px}:is(#layoutBar,#fxLayoutBar) .row{gap:3px}:is(#layoutBar,#fxLayoutBar) .count{gap:0}:is(#layoutBar,#fxLayoutBar) .tip{font-size:11px}:is(#layoutBar,#fxLayoutBar) :is(#numberKeys,#fxNumberKeys){width:32px}:is(#edit,#fxEdit).on span{display:inline;font-size:0}:is(#edit,#fxEdit).on span:after{content:'完成';font-size:12px}:is(#edit,#fxEdit).on i{display:none}}
 @media(max-height:700px) and (min-width:970px){.bar{height:50px}.player{padding:11px;row-gap:6px}.rail{height:34px}.effects{margin-top:14px}#desk{margin-top:13px}}
 
 @media(min-width:971px){aside.panel{position:sticky;top:14px;max-height:calc(100dvh - 28px);min-height:295px}#pads{min-width:0}}
-#edit{transition:transform .12s}#edit.on:hover{background:var(--lime)}
-#layoutBar .count button{touch-action:manipulation}
+:is(#edit,#fxEdit){transition:transform .12s}:is(#edit,#fxEdit).on:hover{background:var(--lime)}
+:is(#layoutBar,#fxLayoutBar) .count button{touch-action:manipulation}
 
-#share{color:var(--lime);background:#2d3823;border-color:#475b34;gap:5px;padding:6px 12px}@media(max-width:1050px){#share span{display:none}#share{padding:6px}#status{margin:0}.actions{gap:2px}}@media(max-width:410px){.actions #share~#settings{padding:4px}.actions #status{font-size:11px;padding:2px}}@media(max-width:970px) and (min-width:741px){.actions:has(#share:not([hidden])) #status{display:none}}</style>
+#share{color:var(--lime);background:#2d3823;border-color:#475b34;gap:5px;padding:6px 12px}@media(max-width:1050px){#share span{display:none}#share{padding:6px}#status{margin:0}.actions{gap:2px}}@media(max-width:410px){.actions #share~#settings{padding:4px}.actions #status{font-size:11px;padding:2px}}@media(max-width:970px) and (min-width:741px){.actions:has(#share:not([hidden])) #status{display:none}}#pads{container-type:inline-size}
+.effects{gap:7px}.effects .select span{max-width:128px}.fxMix{gap:6px;flex:1;justify-content:flex-end}.fxMix #pack{margin-right:auto;font-size:12px;white-space:nowrap}.fxMix .volume input{width:clamp(60px,7.5cqw,118px)}.fxMix .volume{gap:1px;margin:0 4px}.fxPager{gap:4px;margin-left:6px}
+.fxPager #fxPages{min-width:40px;text-align:center;color:#d2d5df;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fxPager #fxEdit{margin-left:6px}#fxStars{color:#b7bbc7;gap:4px;font-size:12px;min-width:32px}#fxStars.starred,.starred,.collection .track button.starred{color:#ffd076}.favOnly.starred{border-color:#846837;background:#413723}
+#sounds.free .pad{background:linear-gradient(150deg,color-mix(in srgb,var(--t) 8%,#22242b),#22252b 86%);border-color:color-mix(in srgb,var(--t) 17%,#292b31);gap:6px}
+#sounds.free .pad.playing{background:var(--t);color:#11161c}
+#sounds.free .pad.playing .symbol{color:inherit}
+#sounds.free .pad.empty{border:1px dashed #545862;color:#b1b5c1}
+#sounds.free .pad.compact{padding:7px}#sounds.free .pad .symbol{margin:0}#sounds.free .pad .num{font-size:10px;top:7px;right:8px}
+#sounds.free .pad.compact .symbol svg{width:22px}#sounds.free .pad.big b{font-size:19px}#sounds.free .pad.big .symbol svg{width:32px}
+#sounds.free.arranging .pad b{padding:0 9px}#sounds.free .handle{height:31px;width:31px;right:0;bottom:0}
+#sounds.free .handle svg{width:15px;height:15px}
+.layoutTools{flex-basis:100%;font-size:12px;gap:10px}#layoutBar .layoutTools .tip,#fxLayoutBar .layoutTools .tip{flex:1}
+.layoutTools .sub{min-width:fit-content!important}.layoutTools svg{width:15px}#fxEdit.on:hover{background:var(--lime)}
+.resultCount{font-size:12px;color:#a8aeba;margin:6px 0 3px}
+[data-catalog] .tools{flex-wrap:wrap;margin:0 0 9px}
+#library [data-catalog] .tools{margin-top:16px}
+[data-catalog] .tools input{min-width:145px}
+[data-catalog] .tools select{font-size:14px}
+[data-catalog] .tools button{min-height:40px}
+.collection .track [data-a=star]{min-width:36px;min-height:40px}
+.collection .track [data-a=choose]{color:var(--lime)}
+.collection .track [data-a=listen]{min-width:52px}
+.collection .track .pin{color:#d5eac5;gap:4px}
+.collection .blank button{margin:13px auto}
+.starBackup{border:1px solid #41444d;border-radius:12px;background:#202229;display:grid;gap:10px;padding:14px}
+.starBackup strong{color:#ffd076}
+.rail,.rail *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.rail canvas,.rail input{pointer-events:none}.rail:focus-within{outline:1px solid #ffffff66}
+.rail{min-height:44px}.rail .needle{height:calc(100% + 4px);width:2px}
+.rail .needle:before{width:13px;height:13px;left:-5.5px;top:-4px}
+.rail.scrubbing .needle:before{box-shadow:0 0 0 6px #ffffff35}
+.rail.scrubbing .needle{background:var(--lime);width:3px}
+.seekBubble{display:none;position:absolute;top:-35px;transform:translateX(-50%);padding:5px 9px;border-radius:7px;background:var(--lime);color:#142010;font-size:13px;font-weight:650;pointer-events:none;white-space:nowrap;z-index:3;box-shadow:0 3px 14px #0007;font-variant-numeric:tabular-nums;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.scrubbing .seekBubble{display:block}
+@container (max-width:1010px){.fxMix #pack{display:none}.fxMix{justify-content:center}.fxMix .volume{margin:0}.effects .select span{max-width:108px}}
+@container (max-width:840px){.effects{gap:4px}.fxMix #fxstop span{display:none}.fxMix #fxstop{padding:6px}.fxMix .volume input{width:60px}.fxPager{gap:1px;margin-left:0}.effects .select{padding:5px 8px}.fxPager #fxEdit{margin-left:2px}.fxPager button{min-width:28px}.effects .select span{max-width:96px}.effects h2{margin-right:3px}}
+@container (max-width:726px){.effects{flex-wrap:wrap;row-gap:9px}.fxMix{order:3;flex:1 0 100%;justify-content:flex-start}.fxPager{margin-left:auto}.fxMix #pack{display:block;max-width:150px}.fxMix .volume{flex:1;max-width:175px}.fxMix .volume input{flex:1}.fxMix #fxstop span{display:inline!important}.fxMix #fxstop{margin-left:auto;padding:5px 10px}.effects .select span{max-width:138px}}
+@container (max-width:490px){.effects .select span{max-width:92px}.fxMix #pack{display:none}.fxPager #fxEdit{padding:5px;min-width:32px}.fxPager #fxEdit span{display:none}.fxPager #fxEdit.on span{display:inline}.fxPager #fxEdit.on i{display:none}.fxPager #fxEdit.on span{font-size:0}.fxPager #fxEdit.on span:after{content:'完成';font-size:12px}.fxPager #fxPages{font-size:12px;min-width:34px}.fxMix{gap:6px}.fxMix .volume{max-width:none}.fxMix .volume input{min-width:52px}}
+@container (max-width:365px){.effects h2{font-size:14px}.effects .select span{max-width:70px}.effects #fxStars span{display:none}.fxPager button{min-width:24px}.effects .select{padding:5px}.effects{gap:2px}}
+@media(max-width:740px){
+ .collection .track{gap:5px}.collection .track button{flex-shrink:0}.collection .track .btitle{min-width:0;flex:1}.collection .track small{max-width:100%}
+ .collection .track .thumb{display:none}.collection .track button.sub{padding:6px 8px}
+ [data-catalog] .tools input{min-width:100%}.collection .track .rowTime{font-size:11px}.collection .track [data-a=star]{min-width:32px}
+ [data-catalog] .tools select{max-width:56%;flex:1}.tools .favOnly{padding:5px 10px}.tools .appendAll{flex:1}
+ .rail{min-height:55px;margin:6px 1px 7px}.rail .needle:before{width:15px;height:15px;left:-6.5px}
+ #layoutBar .layoutTools,#fxLayoutBar .layoutTools{align-items:center}
+}
+@media(max-width:465px){.collection .track .rowTime{display:none}.collection .track .sub{min-width:39px}.collection .track [data-a=listen]{min-width:42px}.layoutTools{flex-wrap:wrap}.layoutTools .tip{min-width:138px}#library .tools .appendAll{flex-basis:100%}}
+
+@media(max-width:740px){
+ [data-catalog] .tools input{font-size:16px}
+ .collection .track button.pin{padding:5px 6px;font-size:12px}
+ .heading #edit:not(.on) i,.fxPager #fxEdit:not(.on) i{display:none}
+ .heading #edit:not(.on) span,.fxPager #fxEdit:not(.on) span{display:inline!important;font-size:0}
+ .heading #edit:not(.on) span:after,.fxPager #fxEdit:not(.on) span:after{content:'編輯';font-size:12px}
+ .heading #edit,.fxPager #fxEdit{min-width:40px}
+}
+</style>
 </head>
 <body>
 <header><div class="bar">
@@ -87,16 +145,29 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 <div class="row">每頁鍵數<div class="row count"><button id="subtractKey" title="減少一鍵"><i data-i="minus"></i></button><input type="number" id="numberKeys" inputmode="numeric" aria-label="每頁音樂鍵數量" min="1" max="256" value="12"><button id="addKey" title="增加一鍵"><i data-i="plus"></i></button></div></div>
 <label class="row">大小<input type="range" id="bigger" aria-label="整組按鍵大小" min="1" max="10"><span id="columns"></span></label>
 <div class="row last"><button class="sub" id="magnet"><svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-width="2"><path d="M4 4v9a8 8 0 0 0 16 0V4h-5v9a3 3 0 0 1-6 0V4H4ZM4 8h5m6 0h5"/></svg><span id="magnetState">磁吸開</span></button><button id="align" class="sub"><i data-i="deck"></i>排整齊</button><button id="undo" class="sub" title="復原上一次排版"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h10a6 6 0 0 1 0 12m-4-6-6-6 6-6"/></svg>復原</button></div>
-<div class="tip">點一下配歌，拖曳移動，拉右下角縮放。減少鍵數會將多出的歌曲移到下一頁，調整整組大小會重新排列。</div>
+<div class="row layoutTools"><button id="newPage" class="sub"><i data-i="plus"></i>新增一頁</button><div class="tip">點一下配歌，拖曳移動，拉右下角縮放。減少鍵數會將多出的歌曲移到下一頁，調整整組大小會重新排列。</div></div>
 </div>
 <div id="keysFrame"><div class="keygrid" id="keys"></div><i id="lineX" hidden></i><i id="lineY" hidden></i></div>
 
-<div class="row heading effects"><h2><i data-i="fx"></i>音效鍵</h2><button id="pack" title="開啟音效庫"></button>
-<span class="flex"></span><label class="select"><span id="fxMode"></span><i data-i="down"></i><select aria-label="音效播放模式" id="mix"><option value="mix">疊加播放</option><option value="duck">壓低音樂</option><option value="hold">暫停接回</option></select></label>
+<div class="row heading effects">
+<h2><i data-i="fx"></i>音效鍵</h2>
+<label class="select" id="fxBankbox"><span id="fxBankName">常用音效</span><i data-i="down"></i><select id="fxBank" aria-label="音效按鍵組"></select></label>
+<button id="fxStars" title="快速開啟收藏音效" aria-label="收藏音效"><i data-i="star"></i></button>
+<div class="row fxMix">
+<button id="pack" title="開啟音效庫"></button><label class="select"><span id="fxMode"></span><i data-i="down"></i><select aria-label="音效播放模式" id="mix"><option value="mix">疊加播放</option><option value="duck">壓低音樂</option><option value="hold">暫停接回</option></select></label>
 <div class="volume"><button id="muteFX" title="音效靜音" data-i="vol"></button><input type="range" aria-label="音效音量" id="fxlevel"></div>
 <button class="sub" id="fxstop" title="停止音效"><i data-i="stop"></i><span>停音效</span></button>
 </div>
-<div class="keygrid" id="sounds"></div>
+<div class="row fxPager"><button id="fxPrev" title="音效上一頁" data-i="left"></button><small id="fxPages"></small><button id="fxNext" title="音效下一頁" data-i="right"></button>
+<button class="sub" id="fxEdit" aria-label="編輯音效按鍵"><i data-i="edit"></i><span>編輯按鍵</span></button></div></div>
+<div id="fxLayoutBar" hidden>
+<div class="row">每頁鍵數<div class="row count"><button id="fxSubtractKey" title="減少一鍵"><i data-i="minus"></i></button><input type="number" id="fxNumberKeys" inputmode="numeric" aria-label="每頁音效鍵數量" min="1" max="256" value="12"><button id="fxAddKey" title="增加一鍵"><i data-i="plus"></i></button></div></div>
+<label class="row">大小<input type="range" id="fxBigger" aria-label="整組音效鍵大小" min="1" max="10"><span id="fxColumns"></span></label>
+<div class="row last"><button class="sub" id="fxMagnet"><svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-width="2"><path d="M4 4v9a8 8 0 0 0 16 0V4h-5v9a3 3 0 0 1-6 0V4H4ZM4 8h5m6 0h5"/></svg><span id="fxMagnetState">磁吸開</span></button><button id="fxAlign" class="sub"><i data-i="deck"></i>排整齊</button><button id="fxUndo" class="sub" title="復原上一次排版"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h10a6 6 0 0 1 0 12m-4-6-6-6 6-6"/></svg>復原</button></div>
+<div class="row layoutTools"><button id="fxNewPage" class="sub"><i data-i="plus"></i>新增一頁</button><div class="tip">點一下選音效，拖曳移動，拉右下角縮放。減少鍵數會將多出的音效移到下一頁，調整整組大小會重新排列。</div></div>
+</div>
+<div id="fxKeysFrame"><div class="keygrid" id="sounds"></div><i id="fxLineX" hidden></i><i id="fxLineY" hidden></i></div>
+
 </div>
 <aside class="panel">
 <div class="row"><h2><i data-i="list"></i>待播清單</h2><small id="qcount"></small><span class="flex"></span><button id="manage" title="清單選項" class="muted">•••</button></div>
@@ -342,6 +413,110 @@ async function copyStudio(){
  }
 }
 
+// Preferences belong to the listener, never to a deployment or a shared URL.
+const personalKey='LiveCue.personal.favorites'
+let favoritesRevision=0,starInfo=new Map()
+const validID=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{1,90}$/.test(s)
+function validStars(v){return v&&Array.isArray(v.ids)&&v.ids.every(validID)&&Number.isSafeInteger(v.updated)}
+function favoriteInfo(id){
+ const t=get(id)
+ return t?{id,title:t.title,artist:t.artist,fx:!!t.fx}:starInfo.get(id)||{id}
+}
+function idsFrom(items){
+ const ids=[]
+ for(const entry of items){
+  const x=typeof entry==='string'?{id:entry}:entry
+  if(!x||!validID(x.id))continue
+  let id=x.id
+  if(!get(id)&&typeof x.title==='string'){
+   const matching=tracks.filter(t=>t.title===x.title&&t.artist===x.artist&&!!t.fx===!!x.fx)
+   if(matching.length===1)id=matching[0].id
+   else starInfo.set(id,{id,title:x.title.slice(0,240),artist:String(x.artist||'').slice(0,160),fx:!!x.fx})
+  }
+  ids.push(id)
+ }
+ return Array.from(new Set(ids))
+}
+function applyStars(v){
+ favoritesRevision=v.updated
+ const entries=new Map((Array.isArray(v.entries)?v.entries:[]).filter(e=>validID(e?.id)).map(e=>[e.id,e]))
+ S.favorites=idsFrom(v.ids.map(id=>entries.get(id)||id))
+}
+async function persistStars(changed=true){
+ if(changed)favoritesRevision=Math.max(Date.now(),favoritesRevision+1)
+ const v={updated:favoritesRevision,ids:S.favorites.slice(),entries:S.favorites.map(favoriteInfo)}
+ let ok=false
+ try{localStorage.setItem(personalKey,JSON.stringify(v));ok=true}catch{}
+ try{await storage(personalKey,v);ok=true}catch{}
+ if(!ok)note('無法長期保存，請在設定中備份收藏',4600)
+}
+async function initStars(){
+ const copies=[remember(personalKey,null),await storage(personalKey).catch(()=>null)].filter(validStars).sort((a,b)=>b.updated-a.updated)
+ if(copies.length)applyStars(copies[0])
+ else{
+  const legacy=new Set(['LiveCue.v5.live1','LiveCue.v5.studio','LiveCue.v5.pocket','LiveCue.v5.demo',storeKey])
+  let ids=Array.isArray(S.favorites)?S.favorites:[]
+  for(const key of legacy){const l=remember(key,null);if(Array.isArray(l?.favorites))ids=ids.concat(l.favorites)}
+  S.favorites=idsFrom(ids)
+ }
+ await persistStars(!copies.length)
+ window.addEventListener('storage',e=>{
+  if(e.key!==personalKey||!e.newValue)return
+  try{
+   const v=JSON.parse(e.newValue)
+   if(!validStars(v)||v.updated<favoritesRevision)return
+   applyStars(v);updateFavorites()
+   document.querySelectorAll('[data-catalog]').forEach(el=>el.refreshStars?.())
+  }catch{}
+ })
+}
+function updateFavorites(){
+ const n=S.favorites.filter(id=>get(id)?.fx).length
+ $('fxStars').title='收藏音效 · '+n
+ $('fxStars').classList.toggle('starred',n>0)
+ $('fxStars').innerHTML=icon('star',17,!!n)+(n?' <span>'+n+'</span>':'')
+ document.querySelectorAll('[data-star-id]').forEach(b=>{
+  const yes=S.favorites.includes(b.dataset.starId)
+  b.innerHTML=icon('star',18,yes);b.classList.toggle('starred',yes)
+  b.title=yes?'取消收藏':'收藏';b.setAttribute('aria-pressed',String(yes));b.setAttribute('aria-label',b.title+' '+get(b.dataset.starId)?.title)
+ })
+}
+function toggleStar(id){
+ S.favorites=S.favorites.includes(id)?S.favorites.filter(x=>x!==id):[id,...S.favorites]
+ persistStars();save();updateFavorites()
+}
+function downloadJSON(value,name){
+ const a=document.createElement('a')
+ a.download=name+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(value)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+function personalTools(){
+ const report=()=>{
+  const list=S.favorites.map(get).filter(Boolean),n=list.filter(t=>t.fx).length
+  $('starCount').textContent='音樂 '+(list.length-n)+' · 音效 '+n
+ }
+ report()
+ $('exportStars').onclick=()=>downloadJSON({format:'livecue-favorites',entries:S.favorites.map(favoriteInfo)},'LiveCue-個人收藏')
+ $('importStars').onclick=()=>{
+  const input=document.createElement('input')
+  input.type='file';input.accept='.json,application/json'
+  input.onchange=async()=>{
+   const file=input.files[0];if(!file)return
+   try{
+    if(file.size>10000000)throw Error()
+    const v=JSON.parse(await file.text()),raw=v.format==='livecue-favorites'?v.entries:v.S?.favorites
+    if(!Array.isArray(raw))throw Error()
+    const previous=S.favorites.length
+    S.favorites=Array.from(new Set([...S.favorites,...idsFrom(raw)]))
+    await persistStars();save();updateFavorites();report()
+    document.querySelectorAll('[data-catalog]').forEach(el=>el.refreshStars?.())
+    const missing=S.favorites.filter(id=>!get(id)).length
+    note('已合併 '+(S.favorites.length-previous)+' 筆新收藏'+(missing?'，'+missing+' 筆等原音檔可用後顯示':''))
+   }catch{note('請選擇 LiveCue 的收藏或設定備份')}
+  }
+  input.click()
+ }
+}
+
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),pad=n=>String(n).padStart(2,'0'),clock=s=>pad(Math.floor(s/60))+':'+pad(Math.floor(s%60)),clamp=(v,a,b)=>Math.min(b,Math.max(a,Number(v)||0)),round=v=>Math.round(v*10)/10
 const native=!!window.LIBRARY,urls=new Map(),inflight=new Map()
 let db,remoteKey,built=native,remote=false,tracks=[],lookup=new Map(),storeKey,toastTimer
@@ -425,7 +600,7 @@ async function bootstrap(){
  for(const t of tracks)if(t.fx&&typeof names[t.id]==='string')t.title=names[t.id]
  tracks.push(...await storage('custom')||[]);catalog()
  storeKey='LiveCue.v5.'+(live?'live1':built?'studio':remote?'pocket':'demo')
- init()
+ await init()
  if(warning)note(warning,5500)
  window.addEventListener('hashchange',()=>{if(!native)location.reload()})
  if(!native&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>note('瀏覽器未啟用離線快取'))
@@ -433,7 +608,7 @@ async function bootstrap(){
   $('share').hidden=false;$('share').onclick=copyStudio
   document.title='LiveCue · 直播音樂與音效'
  }
- setTimeout(()=>{S.fx.forEach(p=>warm(get(p.id)));warm(get(S.queue[0]))},100)
+ setTimeout(()=>{warm(get(S.queue[0]))},100)
 }
 async function importZip(file){
  if(!file)return
@@ -543,7 +718,7 @@ function nextSong(){
 }
 let advancing=false
 function finish(){
- if(!want||advancing||loading)return
+ if(!want||advancing||loading||scrubbing())return
  advancing=true
  if(S.loop){music.currentTime=cue().start;safePlay()}
  else if(S.auto&&S.queue.length)nextSong()
@@ -579,11 +754,11 @@ function lights(){
  document.querySelectorAll('.pad[data-id]').forEach(b=>{
   const fx=b.parentNode.id==='sounds',active=b.dataset.id===(fx?fid:S.current)
   b.classList.toggle('current',active&&!fx);b.classList.toggle('playing',active&&(fx||want))
-  let n=b.querySelector('.num');if(n)n.innerHTML=editMode?icon('edit',15):active?icon(fx||want?'pause':'play',14):n.dataset.num
+  let n=b.querySelector('.num');if(n)n.innerHTML=(fx?soundEdit:editMode)?icon('edit',15):active?icon(fx||want?'pause':'play',14):n.dataset.num
  })
 }
 function updateTime(){
- if(!S)return
+ if(!S||scrubbing())return
  const t=get(S.current),pos=loading?seekAfter:music.currentTime||0
  $('now').textContent=clock(pos)
  const seek=$('timeline').querySelector('input')
@@ -600,12 +775,52 @@ function tick(){
 }
 music.onended=finish;music.ontimeupdate=()=>{updateTime();if(want&&!held&&!loading&&music.currentTime>=cue().end-.01)finish()}
 effect.onended=()=>stopFX()
+function makeDraggable(rail,t,c,onseek,master){
+ const range=rail.querySelector('input'),marker=rail.querySelector('.needle')
+ const bubble=document.createElement('span')
+ bubble.className='seekBubble';rail.append(bubble)
+ let id=null,origin=0,here=0,frame=0
+ function point(clientX){
+  const rect=rail.getBoundingClientRect()
+  const min=master?c.start:0,max=master?c.end:t.dur
+  const v=clamp((clientX-rect.left)/rect.width*t.dur,min,max)
+  here=v;range.value=v
+  const percent=clamp(v/t.dur*100,0,100)
+  marker.style.left=percent+'%';bubble.style.left='clamp(44px,'+percent+'%,calc(100% - 44px))'
+  const part=c.parts.filter(p=>p[1]<=v).pop()?.[0]||''
+  bubble.textContent=clock(v)+' '+part
+  range.setAttribute('aria-valuetext',clock(v))
+  if(master)$('now').textContent=clock(v)
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(id!==null&&rail.isConnected)onseek(here)})
+ }
+ function up(e){
+  if(e.pointerId!==id)return
+  if(e.type==='pointerup')point(e.clientX)
+  else if(e.type==='pointercancel')here=origin
+  const key=id
+  id=null;cancelAnimationFrame(frame);frame=0
+  rail.classList.remove('scrubbing')
+  if(rail.hasPointerCapture(key))rail.releasePointerCapture(key)
+  if(rail.isConnected)onseek(here)
+ }
+ rail.onpointerdown=e=>{
+  if(e.button!==0||id!==null||!e.isPrimary)return
+  e.preventDefault();id=e.pointerId;origin=+range.value
+  rail.classList.add('scrubbing');rail.setPointerCapture(id);point(e.clientX)
+ }
+ rail.onpointermove=e=>{if(e.pointerId===id){e.preventDefault();point(e.clientX)}}
+ rail.onpointercancel=rail.onpointerup=rail.onlostpointercapture=up
+ rail.oncontextmenu=e=>e.preventDefault()
+}
+function scrubbing(){return !!$('timeline').querySelector('.scrubbing')}
+
 function wave(el,t,c,pos,onseek,onpart){
  el.innerHTML=`<div class="rail"><canvas></canvas><span class="needle"></span><input type="range" step="0.01" aria-label="拖動播放位置" min="0" max="${t.dur}" value="${pos}"></div><div class="bars">${c.parts.map(([name,v],i)=>`<button title="${esc(name)} ${clock(v)}" style="--t:${partColors[name]||'#ffa999'};flex:${(c.parts[i+1]?.[1]??t.dur)-v}" class="${c.start===v&&c.end===(c.parts[i+1]?.[1]??t.dur)?'chosen':''}">${esc(name)}</button>`).join('')}</div>`
  const marker=el.querySelector('.needle'),range=el.querySelector('input'),cv=el.querySelector('canvas')
  marker.style.left=100*pos/t.dur+'%'
  range.oninput=()=>{marker.style.left=100*range.value/t.dur+'%';onseek(+range.value)}
  range.onchange=()=>range.blur()
+ makeDraggable(el.querySelector('.rail'),t,c,onseek,el===$('timeline'))
  el.querySelectorAll('.bars button').forEach((b,i)=>b.onclick=()=>onpart(i))
  const w=cv.width=Math.max(600,cv.offsetWidth*2),h=cv.height=120,g=cv.getContext('2d')
  const peaks=t.wave||[],count=Math.round(w/7)
@@ -631,46 +846,56 @@ function timeline(){
 }
 
 const unit=1200
+let soundEdit=false
+function createLayout(fx){
+ const node=id=>document.getElementById(fx?(id==='keys'?'sounds':'fx'+id[0].toUpperCase()+id.slice(1)):id)
+ const state={
+  get bank(){return fx?S.fxBank:S.bank},set bank(v){if(fx)S.fxBank=v;else S.bank=v},
+  get layouts(){return fx?(S.fxLayouts??={}):(S.layouts??={})},
+  get banks(){return fx?S.fxBanks:S.banks},
+  get page(){return fx?S.fxPage:page},set page(v){if(fx)S.fxPage=v;else page=v},
+  get editing(){return fx?soundEdit:editMode}
+ }
 let undoStack=[],boardShape,gesture=null
 function defaultView(){return {columns:0,pages:{}}}
 function layout(){
- S.layouts??={}
- if(!Object.hasOwn(S.layouts,S.bank))S.layouts[S.bank]={count:12,magnet:true,desktop:defaultView(),phone:defaultView()}
- return S.layouts[S.bank]
+ if(!Object.hasOwn(state.layouts,state.bank))state.layouts[state.bank]={count:fx?6:12,magnet:true,desktop:defaultView(),phone:defaultView()}
+ return state.layouts[state.bank]
 }
-function phoneView(){return $('keys').clientWidth>0?$('keys').clientWidth<596:innerWidth<630}
+function phoneView(){return node('keys').clientWidth>0?node('keys').clientWidth<596:innerWidth<630}
 function view(){return layout()[phoneView()?'phone':'desktop']}
 function visibleCount(){return Math.round(clamp(layout().count,1,256))}
 function copy(v){return JSON.parse(JSON.stringify(v))}
 function snapshot(){
- undoStack.push({layout:copy(layout()),bank:S.bank,pads:S.banks[S.bank]?copy(S.banks[S.bank]):null,page})
+ undoStack.push({layout:copy(layout()),bank:state.bank,pads:state.banks[state.bank]?copy(state.banks[state.bank]):null,page:state.page})
  if(undoStack.length>30)undoStack.shift()
 }
 function undoLayout(){
  const step=undoStack.pop()
  if(!step)return
- S.layouts[step.bank]=step.layout;S.bank=step.bank;page=step.page
- if(step.pads)S.banks[step.bank]=step.pads;else delete S.banks[step.bank]
+ state.layouts[step.bank]=step.layout;state.bank=step.bank;state.page=step.page
+ if(step.pads)state.banks[step.bank]=step.pads;else delete state.banks[step.bank]
  drawPads();save()
 }
 function changeCount(n){
  const count=visibleCount(),next=Math.round(clamp(n,1,256))
- if(count===next){$('numberKeys').value=next;return}
+ if(count===next){node('numberKeys').value=next;return}
  snapshot();layout().count=next
  for(let group of [layout().phone,layout().desktop]){
   if(group.pages[0])group.pages={0:group.pages[0]}
   else group.pages={}
  }
- page=0;save();drawPads()
+ state.page=0;save();drawPads()
 }
 function geometry(){
- const el=$('keys'),gap=parseFloat(getComputedStyle(el).columnGap)||10,W=el.clientWidth
+ const el=node('keys'),gap=parseFloat(getComputedStyle(el).columnGap)||10,W=el.clientWidth
  const small=phoneView(),defaultCols=small?3:6,max=small?Math.max(3,Math.min(5,Math.floor(W/75))):Math.min(12,Math.max(7,Math.floor(W/83)))
  const columns=Math.round(clamp(view().columns||defaultCols,1,max)),pitch=unit/columns
  const normal=(W+gap)/defaultCols
  let baseH=small?Math.max(103,(normal-gap)/1.13):Math.max(106,(normal-gap)/1.05)
  if(!small&&innerWidth>970&&innerHeight<=870)baseH=clamp(innerHeight*.15,103,130)
- let h=Math.max(82,Math.min(280,(baseH+gap)*(defaultCols/columns)**.82))
+ if(fx)baseH=small?84:(innerWidth>970&&innerHeight<=870?73:clamp(innerWidth*.072,78,104))
+ let h=Math.max(78,Math.min(280,(baseH+gap)*(defaultCols/columns)**.82))
  return {gap,max,columns,pitch,dx:(W+gap)/unit,dy:h/pitch,small}
 }
 function intersects(a,b){
@@ -690,7 +915,7 @@ function vacant(b,others,g,prefer){
  return cells[0]||{...b,x:0,y:end}
 }
 function positionRects(g,n){
- const list=[],old=view().pages[page]||[]
+ const list=[],old=view().pages[state.page]||[]
  for(let i=0;i<n;i++){
   let z=old[i]?{...old[i]}:{x:i%g.columns*g.pitch,y:Math.floor(i/g.columns)*g.pitch,w:g.pitch,h:g.pitch}
   list.push(vacant(z,list,g))
@@ -704,9 +929,9 @@ function rearrange(all,idx,box,g,swap){
  return result
 }
 function paintLayout(rects,g){
- const el=$('keys')
+ const el=node('keys')
  const height=Math.max(...rects.map(b=>b.y+b.h))*g.dy-g.gap
- el.style.height=Math.ceil(height)+(editMode?Math.min(55,g.pitch*g.dy*.34):0)+'px'
+ el.style.height=Math.ceil(height)+(state.editing?Math.min(55,g.pitch*g.dy*.34):0)+'px'
  el.style.setProperty('--gx',(g.pitch*g.dx/4)+'px')
  el.style.setProperty('--gy',(g.pitch*g.dy/4)+'px')
  for(let i=0;i<rects.length;i++){
@@ -718,21 +943,21 @@ function paintLayout(rects,g){
  }
 }
 function arrange(){
- if(!$('keys').clientWidth||!$('keys').childElementCount||gesture)return
- const el=$('keys'),g=geometry()
+ if(!node('keys').clientWidth||!node('keys').childElementCount||gesture)return
+ const el=node('keys'),g=geometry()
  el.classList.add('free')
- el.classList.toggle('arranging',editMode);el.classList.toggle('magnetic',layout().magnet)
+ el.classList.toggle('arranging',state.editing);el.classList.toggle('magnetic',layout().magnet)
  const rects=positionRects(g,el.childElementCount)
  boardShape={g,rects}
  paintLayout(rects,g)
- $('layoutBar').hidden=!editMode
- if(editMode){
-  if(document.activeElement!==$('numberKeys'))$('numberKeys').value=visibleCount()
-  $('bigger').max=g.max;$('bigger').value=g.max+1-g.columns
-  $('columns').textContent=g.columns+' 欄'
-  $('magnet').classList.toggle('on',layout().magnet)
-  $('magnet').setAttribute('aria-pressed',String(layout().magnet));$('magnetState').textContent=layout().magnet?'磁吸開':'磁吸關'
-  $('undo').disabled=!undoStack.length;$('subtractKey').disabled=visibleCount()<=1
+ node('layoutBar').hidden=!state.editing
+ if(state.editing){
+  if(document.activeElement!==node('numberKeys'))node('numberKeys').value=visibleCount()
+  node('bigger').max=g.max;node('bigger').value=g.max+1-g.columns
+  node('columns').textContent=g.columns+' 欄'
+  node('magnet').classList.toggle('on',layout().magnet)
+  node('magnet').setAttribute('aria-pressed',String(layout().magnet));node('magnetState').textContent=layout().magnet?'磁吸開':'磁吸關'
+  node('undo').disabled=!undoStack.length;node('subtractKey').disabled=visibleCount()<=1
  }
 }
 function magnet(v,g,axis,near,size=0){
@@ -758,7 +983,7 @@ function attachDrag(b,idx){
  b.onpointerdown=e=>{
   if(e.button!==0||gesture)return
   const {rects:all,g}=boardShape,old=all[idx],near=all.filter((_,i)=>i!==idx)
-  const resizing=handle.contains(e.target),el=$('keys'),maxY=Math.max(...all.map(z=>z.y+z.h))+g.pitch*2
+  const resizing=handle.contains(e.target),el=node('keys'),maxY=Math.max(...all.map(z=>z.y+z.h))+g.pitch*2
   let startX=e.clientX,startY=e.clientY,newRects=all
   dragged=false;gesture=b;b.setPointerCapture(e.pointerId)
   b.onpointermove=ev=>{
@@ -774,7 +999,7 @@ function attachDrag(b,idx){
    }
    newRects=rearrange(all,idx,z,g,!resizing)
    paintLayout(newRects,g)
-   const guides=[$('lineX'),$('lineY')]
+   const guides=[node('lineX'),node('lineY')]
    guides.forEach(d=>d.hidden=!layout().magnet)
    guides[0].style.left=(resizing?z.x+z.w:z.x)*g.dx+'px'
    guides[1].style.top=(resizing?z.y+z.h:z.y)*g.dy+'px'
@@ -782,9 +1007,9 @@ function attachDrag(b,idx){
   function done(ev){
    if(ev.pointerId!==e.pointerId)return
    gesture=null;b.onpointermove=b.onpointerup=b.onpointercancel=b.onlostpointercapture=null
-   b.classList.remove('moving');$('lineX').hidden=$('lineY').hidden=true
+   b.classList.remove('moving');node('lineX').hidden=node('lineY').hidden=true
    if(dragged&&ev.type==='pointerup'){
-    snapshot();view().pages[page]=newRects;save()
+    snapshot();view().pages[state.page]=newRects;save()
    }
    arrange()
   }
@@ -792,62 +1017,157 @@ function attachDrag(b,idx){
  }
 }
 function installLayout(){
- $('addKey').onclick=()=>changeCount(visibleCount()+1)
- $('subtractKey').onclick=()=>changeCount(visibleCount()-1)
- $('numberKeys').onblur=e=>{changeCount(e.target.value);e.target.value=visibleCount()}
- $('numberKeys').onkeydown=e=>{if(e.key==='Enter'){changeCount(e.target.value);e.target.blur()}}
+ node('newPage').onclick=()=>{
+  snapshot()
+  const list=fx?soundPads():bankPads(),count=visibleCount()
+  const next=Math.max(1,Math.ceil(list.length/count))
+  state.banks[state.bank]=Array.from({length:(next+1)*count},(_,i)=>list[i]||null)
+  state.page=next;save();drawPads()
+ }
+ node('addKey').onclick=()=>changeCount(visibleCount()+1)
+ node('subtractKey').onclick=()=>changeCount(visibleCount()-1)
+ node('numberKeys').onblur=e=>{changeCount(e.target.value);e.target.value=visibleCount()}
+ node('numberKeys').onkeydown=e=>{if(e.key==='Enter'){changeCount(e.target.value);e.target.blur()}}
  let sliding=false
- $('bigger').oninput=e=>{
+ node('bigger').oninput=e=>{
   if(!sliding)snapshot()
   sliding=true
   view().columns=+e.target.max+1-Number(e.target.value)
   view().pages={};arrange()
  }
- $('bigger').onchange=()=>{sliding=false;save()}
- $('magnet').onclick=()=>{layout().magnet=!layout().magnet;save();arrange()}
- $('align').onclick=()=>{snapshot();view().pages[page]=[];save();arrange()}
- $('undo').onclick=undoLayout
- new ResizeObserver(()=>arrange()).observe($('keysFrame'))
+ node('bigger').onchange=()=>{sliding=false;save()}
+ node('magnet').onclick=()=>{layout().magnet=!layout().magnet;save();arrange()}
+ node('align').onclick=()=>{snapshot();view().pages[state.page]=[];save();arrange()}
+ node('undo').onclick=undoLayout
+ new ResizeObserver(()=>arrange()).observe(node('keysFrame'))
 }
+
+return {visibleCount,arrange,attachDrag,installLayout}
+}
+const musicLayout=createLayout(false),soundLayout=createLayout(true)
+const visibleCount=musicLayout.visibleCount
+function arrange(){musicLayout.arrange();soundLayout.arrange()}
+function installLayout(){musicLayout.installLayout();soundLayout.installLayout()}
 
 function bankNames(){return [...Object.keys(S.banks),...new Set(tracks.filter(t=>!t.fx).map(t=>t.group))].filter((s,i,a)=>a.indexOf(s)===i)}
 function bankPads(){
  return S.banks[S.bank]||tracks.filter(t=>!t.fx&&t.group===S.bank).map((t,i)=>({id:t.id,label:cue(t).tag||t.title,symbol:symbols[i%12],color:i%12}))
 }
+const commonFX='常用音效',allFX='全部音效'
+const categoryNames=['','環境與擬音','轉場與卡通','情緒與配樂','槍聲與爆破','笑聲與觀眾','遊戲與勝負','台詞與人聲','動作與打擊','緊張與懸疑','綜藝與尷尬','提示與介面','鼓點與鐘聲']
+const categoryMap=new Map('环境与拟音 转场与卡通 情绪与配乐 枪声与爆破 笑声与观众 游戏与胜负 台词与人声 动作与打击 紧张与悬疑 综艺与尴尬 提示与界面 鼓点与钟声'.split(' ').map((v,i)=>[v,categoryNames[i+1]]))
+const groupLabel=t=>categoryMap.get(t.group)||t.group
+function soundPad(t,i,label,symbol){
+ const packIcons=['fx','bell','wind','music','bolt','laugh','game','mic','bolt','moon','spark','bell','fx']
+ return {id:t.id,label:label||cue(t).tag||t.title,symbol:symbol||packIcons[categoryNames.indexOf(groupLabel(t))]||'fx',color:[2,1,6,4,3,9,5,0,7,11,8,10][i%12]}
+}
+function initSoundBanks(){
+ if(!S.fxBanks){
+  const initial=(S.fx||defaults().fx).slice()
+  while(initial.length<6)initial.push(null)
+  const extra=[
+   ['V02-041','拒絕','mic'],['V02-038','失望','music'],['V02-029','問號','chat'],['V02-003','滑倒','wind'],['V02-047','邪笑','laugh'],['V02-055','放屁','fx'],
+   ['V05-001','小軍鼓','fx'],['V06-077','銅鑼','bell'],['V02-011','獲勝','trophy'],['V06-012','閃亮','spark'],['V02-061','急剎車','bolt'],['V01-003','門鈴','bell']
+  ]
+  for(const [id,label,symbol] of extra)if(get(id))initial.push(soundPad(get(id),initial.length,label,symbol))
+  S.fxBanks={[commonFX]:initial}
+  delete S.fx
+ }
+ if(!soundBankNames().includes(S.fxBank))S.fxBank=commonFX
+ S.fxPage=Number.isInteger(S.fxPage)?S.fxPage:0
+}
+function soundBankNames(){
+ return [...new Set([commonFX,...Object.keys(S.fxBanks),allFX,...tracks.filter(t=>t.fx).map(groupLabel)])]
+}
+function soundPads(){
+ return S.fxBanks[S.fxBank]||tracks.filter(t=>t.fx&&(S.fxBank===allFX||groupLabel(t)===S.fxBank)).map((t,i)=>soundPad(t,i))
+}
+function soundBankForEdit(){
+ if(!Object.hasOwn(S.fxBanks,S.fxBank))S.fxBanks[S.fxBank]=soundPads()
+ return S.fxBanks[S.fxBank]
+}
+function newSoundBank(){
+ modal('新增音效按鍵組','<label class="field">名稱<input id="newname" maxlength="22" placeholder="例如　遊戲懲罰"></label>','建立',()=>{
+  const name=$('newname').value.trim()
+  if(!name||name in Object.prototype||soundBankNames().includes(name)||name.startsWith('＋'))return note('請換一個未使用的名稱')
+  S.fxBanks[name]=[];S.fxBank=name;S.fxPage=0;soundEdit=true;editMode=false;save();closeBox();drawPads()
+ })
+}
+function pinSound(t){
+ const list=soundBankForEdit(),count=soundLayout.visibleCount()
+ let k=list.findIndex(p=>p?.id===t.id)
+ if(k<0){
+  k=Array.from({length:count},(_,i)=>i+S.fxPage*count).find(i=>!list[i])
+  if(k===undefined)k=list.length
+  list[k]=soundPad(t,k)
+ }
+ S.fxPage=Math.floor(k/count);save();drawPads();warm(t)
+ note('「'+S.fxBank+'」第 '+(S.fxPage+1)+' 頁 · 音效鍵 '+pad(k+1))
+}
+function setEdit(fx){
+ if(fx){soundEdit=!soundEdit;editMode=false}
+ else{editMode=!editMode;soundEdit=false}
+ drawPads()
+ if(!editMode&&!soundEdit){save();note('已鎖定按鍵位置',1200)}
+}
+function installSounds(){
+ $('fxBank').onchange=()=>{
+  const name=$('fxBank').value
+  if(name==='＋ 新增按鍵組'){drawPads();return newSoundBank()}
+  S.fxBank=name;S.fxPage=0;save();drawPads()
+ }
+ $('fxNext').onclick=()=>{S.fxPage++;drawPads();save()}
+ $('fxPrev').onclick=()=>{S.fxPage--;drawPads();save()}
+ $('fxEdit').onclick=()=>setEdit(true)
+ $('fxStars').onclick=()=>{
+  modal('收藏音效','<div id="quickSounds"></div>')
+  browse($('quickSounds'),true,null,true)
+ }
+}
 function drawPads(){
- const list=bankPads(),count=visibleCount(),numPages=Math.max(1,Math.ceil(list.length/count))
- page=clamp(page,0,numPages-1)
- $('bank').innerHTML=[...bankNames(),'＋ 新增按鍵組'].map(s=>`<option ${s===S.bank?'selected':''}>${esc(s)}</option>`).join('')
- $('bankName').textContent=S.bank
- $('pages').textContent=(page+1)+' / '+numPages
- $('pgPrev').disabled=page<=0;$('pgNext').disabled=page>=numPages-1
- $('edit').classList.toggle('on',editMode);$('edit').querySelector('span').textContent=editMode?'完成編輯':'編輯按鍵'
  $('mix').value=S.mix;$('fxMode').textContent=$('mix').selectedOptions[0].textContent
  $('pack').textContent=(remote||built?'Sound Pocket · ':'音效庫 · ')+tracks.filter(t=>t.fx).length
+ updateFavorites()
  for(const fx of [false,true]){
+  const cfg=fx?soundLayout:musicLayout,editing=fx?soundEdit:editMode
+  const list=fx?soundPads():bankPads(),count=cfg.visibleCount(),numPages=Math.max(1,Math.ceil(list.length/count))
+  const current=clamp(fx?S.fxPage:page,0,numPages-1)
+  if(fx)S.fxPage=current;else page=current
+  const name=fx?S.fxBank:S.bank,bank=fx?$('fxBank'):$('bank')
+  bank.innerHTML=[...(fx?soundBankNames():bankNames()),'＋ 新增按鍵組'].map(s=>`<option ${s===name?'selected':''}>${esc(s)}</option>`).join('')
+  $(fx?'fxBankName':'bankName').textContent=name
+  $(fx?'fxPages':'pages').textContent=(current+1)+' / '+numPages
+  $(fx?'fxPrev':'pgPrev').disabled=current===0;$(fx?'fxNext':'pgNext').disabled=current===numPages-1
+  const edit=$(fx?'fxEdit':'edit')
+  edit.classList.toggle('on',editing)
+  edit.setAttribute('aria-label',(editing?'完成編輯':'編輯')+(fx?'音效鍵':'音樂鍵'))
+  edit.setAttribute('aria-pressed',String(editing))
+  edit.querySelector('span').textContent=editing?'完成編輯':'編輯按鍵'
   const el=$(fx?'sounds':'keys')
   el.innerHTML=''
-  for(let i=0;i<(fx?6:count);i++){
-   const k=fx?i:page*count+i,p=(fx?S.fx:list)[k],t=get(p?.id)
+  for(let i=0;i<count;i++){
+   const k=current*count+i,p=list[k],t=get(p?.id)
    const b=document.createElement('button')
    b.className='pad';b.style.setProperty('--t',color[p?.color]||color[i%12])
-   if(!t){b.classList.add('empty');b.innerHTML=icon('plus',22)+'<b>設定按鍵</b>'}
+   if(!t){b.classList.add('empty');b.innerHTML=icon('plus',22)+'<b>'+(fx?'選擇音效':'設定按鍵')+'</b>'}
    else{
     b.dataset.id=t.id
     b.title=(p.label||t.title)+' · '+t.title+'　長按可編輯'
     const detail=p.label===t.title?(cue(t).tag||t.artist||clock(t.dur)):t.title
     b.innerHTML=`<span class="symbol">${icon(p.symbol,29)}</span><span class="num" data-num="${pad(k+1)}"></span><b>${esc(p.label||t.title)}</b>${fx?'':`<span class="name">${esc(detail)}</span>`}`
+    if(fx&&i<12)warm(t)
    }
    let timer,long=false
    b.onpointerdown=e=>{if(e.button!==0)return;long=false;timer=setTimeout(()=>{long=true;editPad(fx,k)},580)}
    b.onpointerup=b.onpointercancel=b.onpointerleave=()=>clearTimeout(timer);b.oncontextmenu=e=>e.preventDefault()
-   b.onclick=()=>{if(long)return;if(!t||editMode)return editPad(fx,k);unlockAudio();if(fx)fire(t.id);else if(S.current===t.id)toggle();else loadTrack(t.id)}
-   if(editMode&&!fx)attachDrag(b,i)
+   b.onclick=()=>{if(long)return;if(!t||editing)return editPad(fx,k);unlockAudio();if(fx)fire(t.id);else if(S.current===t.id)toggle();else loadTrack(t.id)}
+   if(editing)cfg.attachDrag(b,i)
    el.append(b)
   }
  }
  arrange();lights();cloudWarm()
 }
+
 function moveSong(a,b){
  if(a===b||b<0||b>=S.queue.length)return
  S.queue.splice(b,0,...S.queue.splice(a,1));save();queue()
@@ -895,19 +1215,20 @@ function render(){
  $('status').textContent=live?'完整曲庫':built?(native?'離線版':'離線包已載入'):remote?'已連接音效包':'示範版'
  timeline();volume();drawPads();queue()
 }
-function init(){
+async function init(){
  S=Object.assign(defaults(),remember(storeKey,{}))
+ initSoundBanks();await initStars()
  if(!get(S.current))S.current=defaults().current
  S.queue=S.queue.filter(id=>get(id)&&!get(id).fx)
  document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=icon(e.dataset.i);if(e.title)e.setAttribute('aria-label',e.title)})
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='desk')showDesk();else showLib(b.dataset.tab==='sounds')})
- installLayout()
+ installLayout();installSounds()
  $('bank').onchange=()=>{
   const name=$('bank').value
   if(name==='＋ 新增按鍵組'){drawPads();return nameBank([])}
   S.bank=name;page=0;save();drawPads()
  }
- $('edit').onclick=()=>{editMode=!editMode;drawPads();if(!editMode){save();note('已鎖定按鍵位置',1300)}}
+ $('edit').onclick=()=>setEdit(false)
  $('pgNext').onclick=()=>{page++;drawPads()};$('pgPrev').onclick=()=>{page--;drawPads()}
  $('mix').onchange=()=>{stopFX();S.mix=$('mix').value;save();drawPads()}
  $('play').onclick=toggle;$('stop').onclick=stop;$('panic').onclick=panic;$('fxstop').onclick=()=>stopFX()
@@ -933,7 +1254,7 @@ function init(){
   if(e.code==='Space'){e.preventDefault();toggle()}else if(e.key==='Escape')panic()
   else if(tab==='desk'&&!e.metaKey&&!e.ctrlKey&&!e.altKey){let i='1234567890-='.indexOf(e.key),j='qwerty'.indexOf(e.key);if(i>=0)$('keys').children[i]?.click();else if(j>=0)$('sounds').children[j]?.click()}
  })
- window.addEventListener('resize',()=>{if(!$('modal').open){timeline();arrange()}})
+ window.addEventListener('resize',()=>{if(!$('modal').open&&!scrubbing()){timeline();arrange()}})
  loadTrack(S.current,false);tick()
 }
 
@@ -980,16 +1301,16 @@ function manage(){
  $('clearq').onclick=()=>modal('清空待播清單？','<p class="hint">保留目前歌曲和已儲存的按鍵組。</p>','清空',()=>{S.queue=[];save();queue();closeBox()})
 }
 function editPad(fx,k,draft){
- let p={...(draft||(fx?S.fx:bankPads())[k])}
+ let p={...(draft||(fx?soundPads():bankPads())[k])}
  p.color??=k%12;p.symbol??=fx?'fx':symbols[k%12]
  let t=get(p.id)
- if(!t)return pick(fx,'選擇按鍵音檔',s=>editPad(fx,k,{...p,id:s.id,label:cue(s).tag||s.title}))
+ if(!t)return pick(fx,fx?'選擇音效 · 按鍵 '+pad(k+1):'選擇按鍵音檔',s=>editPad(fx,k,fx?soundPad(s,k):{...p,id:s.id,label:cue(s).tag||s.title}))
  let icons=[...symbols,...fxSymbols,'flag','fx','star']
- modal((fx?'音效鍵 ':'音樂鍵 ')+pad(k+1),`<div class="row"><strong class="flex ellipsis">${esc(t.title)}</strong><button class="sub" id="change">更換音檔</button><button id="clip" class="sub">設定片段</button></div><label class="field">按鍵用途<input id="label" maxlength="30" value="${esc(p.label)}" placeholder="例如　謝謝禮物"></label>
+ modal((fx?'音效鍵 ':'音樂鍵 ')+pad(k+1),`<div class="row"><strong class="flex ellipsis">${esc(t.title)}</strong><button class="sub" id="change">${fx?"更換音效":"更換音檔"}</button><button id="clip" class="sub">設定片段</button></div><label class="field">按鍵用途<input id="label" maxlength="30" value="${esc(p.label)}" placeholder="例如　謝謝禮物"></label>
  <div class="row wrap" id="palette">${color.map((v,i)=>`<button title="顏色 ${i+1}" style="--t:${v}" class="swatch"></button>`).join('')}</div><div class="row wrap" id="icons">${icons.map(s=>`<button class="chip" title="${s}">${icon(s,22)}</button>`).join('')}</div><button class="red" id="emptyPad">清除此鍵</button>`,'儲存按鍵',()=>{p.label=$('label').value.trim()||t.title;put(p)})
  function put(newPad){
   if(!fx&&!S.banks[S.bank])S.banks[S.bank]=bankPads()
-  const arr=fx?S.fx:S.banks[S.bank]
+  const arr=fx?soundBankForEdit():S.banks[S.bank]
   while(arr.length<=k)arr.push(null)
   arr[k]=newPad;save();drawPads();closeBox();if(newPad)warm(get(newPad.id))
  }
@@ -999,7 +1320,7 @@ function editPad(fx,k,draft){
  }
  mark()
  $('emptyPad').onclick=()=>put(null)
- $('change').onclick=()=>{p.label=$('label').value;pick(fx,'更換音檔',s=>editPad(fx,k,{...p,id:s.id,label:p.label===t.title?s.title:p.label}))}
+ $('change').onclick=()=>{p.label=$('label').value;pick(fx,fx?'更換音效':'更換音檔',s=>editPad(fx,k,{...p,id:s.id,label:(fx||p.label===t.title)?(cue(s).tag||s.title):p.label}))}
  $('clip').onclick=()=>{p.label=$('label').value;trim(t,()=>editPad(fx,k,p))}
 }
 function showDesk(){tab='desk';$('library').hidden=true;$('desk').hidden=false;navState();arrange()}
@@ -1015,32 +1336,66 @@ function pick(fx,title,action){
  modal(title,'<div id="pick"></div>')
  browse($('pick'),fx,action)
 }
-function browse(el,fx,action){
- const all=tracks.filter(t=>!!t.fx===fx)
- el.innerHTML=`<div class="row tools"><input type="search" placeholder="搜尋名稱、類別或用途"><select aria-label="分類"><option value="">全部分類</option><option value="★">我的收藏</option>${Array.from(new Set(all.map(t=>t.group))).map(g=>`<option>${esc(g)}</option>`).join('')}</select>${!action&&!fx?'<button class="sub">全部加入待播</button>':''}</div><div class="collection"></div>`
- const q=el.querySelector('input'),g=el.querySelector('select'),body=el.querySelector('.collection')
+const charPairs='聲声 歡欢 眾众 場场 噴喷 轉转 敗败 遊游 戲戏 熱热 樂乐 門门 鈴铃 聽听 號号 臺台 詞词 勝胜 負负 來来 進进 獎奖 搖摇 滾滚 鍵键 動动 擊击 說说 尷尴 對对 讚赞 緊紧 張张 懸悬 驚惊 嘆叹 長长 點点 數数 電电 風风 調调 車车 開开 關关 斷断 單单 結结 響响 獲获 鑼锣 燈灯 飛飞 鐘钟 寶宝 嘯啸 貓猫 傷伤 槍枪 綜综 藝艺 轟轰 飯饭 誇夸 噹当 當当 給给 觀观 體体 氣气 淚泪 獅狮 讓让 瘋疯 鬧闹 環环 擬拟 報报 緒绪 續续 慶庆 愛爱 學学 謝谢 敵敌 軍军 劍剑 拋抛 裡里 達达 過过 誰谁 贏赢 禮礼 唸念 團团 乾干 會会 雙双 輕轻 緩缓 兒儿 後后 嗎吗 興兴 強强 彈弹 變变 時时 這这 頭头 劇剧 鳴鸣 盪荡 夢梦 迴回 離离 貝贝 連连 發发 鋼钢 驟骤'.split(' ')
+const folds=new Map(charPairs.map(s=>[s[0],s[1]]))
+const fold=text=>Array.from(String(text).normalize('NFKC').toLowerCase(),s=>folds.get(s)||s).join('').replace(/[\s·。_-]+/g,'')
+function searchIndex(t){
+ let s=fold([t.title,t.artist,t.group,groupLabel(t),t.hint,t.id,cue(t).tag].join(' '))
+ if(t.fx){
+  for(const keys of ['笑声 大笑 哈哈 爆笑 搞笑','掌声 鼓掌 欢呼 拍手','尴尬 冷场 无语','门铃 叮咚 铃声','转场 切换 过场','胜利 赢了 获胜','惊吓 吓人 恐怖','失败 输了 落败','鼓点 打鼓 军鼓','提示 通知 叮','哭泣 伤心 难过','配乐 bgm 背景音乐']){
+   if(keys.split(' ').some(k=>s.includes(k)))s+=fold(keys)
+  }
+ }
+ return s
+}
+function browse(el,fx,action,onlyStars=false){
+ const all=tracks.filter(t=>!!t.fx===fx),index=new Map(all.map(t=>[t.id,searchIndex(t)]))
+ el.dataset.catalog=fx?'fx':'music'
+ el.innerHTML=`<div class="row tools"><input type="search" aria-label="搜尋${fx?'音效':'音樂'}" placeholder="${fx?'搜尋音效、情境或編號':'搜尋歌曲、歌手或用途'}"><select aria-label="分類"><option value="">全部分類</option>${Array.from(new Set(all.map(groupLabel))).map(g=>`<option>${esc(g)}</option>`).join('')}</select><button class="sub favOnly" aria-label="我的收藏">${icon('star',16)}我的收藏</button>${!action&&!fx?'<button class="sub appendAll">全部加入待播</button>':''}</div><div class="resultCount"></div><div class="collection"></div>`
+ const q=el.querySelector('input'),g=el.querySelector('select'),body=el.querySelector('.collection'),starFilter=el.querySelector('.favOnly')
+ function showCount(n){
+  const count=all.filter(t=>S.favorites.includes(t.id)).length
+  starFilter.classList.toggle('starred',onlyStars);starFilter.setAttribute('aria-pressed',String(onlyStars))
+  el.querySelector('.resultCount').textContent=(onlyStars?'我的收藏':'全部')+' · '+n+' '+(fx?'條音效':'首音樂')+(onlyStars?'':'　已收藏 '+count)
+ }
  function refresh(){
-  let list=all.filter(t=>(!g.value||(g.value==='★'?S.favorites.includes(t.id):t.group===g.value))&&[t.title,t.artist,t.group,t.hint,t.id,cue(t).tag].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
-  let allBtn=el.querySelector('.tools button')
+  const words=q.value.trim().split(/\s+/).map(fold)
+  let list=all.filter(t=>(!g.value||groupLabel(t)===g.value)&&(!onlyStars||S.favorites.includes(t.id))&&words.every(key=>index.get(t.id).includes(key)))
+  if(onlyStars)list.sort((a,b)=>S.favorites.indexOf(a.id)-S.favorites.indexOf(b.id))
+  const allBtn=el.querySelector('.appendAll')
   if(allBtn)allBtn.onclick=()=>{S.queue.push(...list.map(t=>t.id));save();queue();note('已加入 '+list.length+' 首')}
-  body.innerHTML=list.length?'':'<div class="blank">沒有符合的音檔</div>'
+  showCount(list.length)
+  body.innerHTML=list.length?'':onlyStars?'<div class="blank">這裡還沒有符合的收藏。<button class="sub" data-all>查看全部，點星號收藏</button></div>':'<div class="blank">沒有符合的音檔</div>'
+  if(body.querySelector('[data-all]'))body.querySelector('[data-all]').onclick=()=>{g.value=q.value='';starFilter.click()}
   for(const t of list){
-   const entry=document.createElement('div'),star=S.favorites.includes(t.id)
+   const entry=document.createElement('div')
    entry.className='row track'
-   entry.innerHTML=`${fx?`<span class="thumb">${icon('fx')}</span>`:`<img alt="" loading="lazy" src="${cover(t.art)}">`}<button class="btitle" title="${esc(t.hint||t.title)}"><b>${esc(t.title)}</b><small>${esc([cue(t).tag,t.group,t.hint||t.artist].filter(Boolean).join(' · '))}</small></button><small>${clock(t.dur)}</small>${action?'<button class="sub" data-a="choose">選擇</button>':`<button title="收藏" class="${star?'on':''}" data-a="star">${icon('star',17,star)}</button><button title="設定片段" data-a="trim">${icon('cut',17)}</button>${fx?'':`<button title="插播到下一首" data-a="insert">${icon('insert')}</button><button title="加入待播" data-a="append">${icon('plus')}</button>`}`}<button class="sub" data-a="listen">${action?'試聽':'播放'}</button>`
+   const duration=t.dur<10?t.dur.toFixed(1)+'s':clock(t.dur)
+   entry.innerHTML=`${fx?`<span class="thumb">${icon('fx')}</span>`:`<img alt="" loading="lazy" src="${cover(t.art)}">`}<button class="btitle" title="${esc(t.hint||t.title)}"><b>${esc(t.title)}</b><small>${esc([cue(t).tag,groupLabel(t),t.hint||t.artist].filter(Boolean).join(' · '))}</small></button><small class="rowTime">${duration}</small><button data-a="star" data-star-id="${esc(t.id)}"></button>${action?'<button class="sub" data-a="choose">選擇</button>':`<button title="設定片段" data-a="trim">${icon('cut',17)}</button>${fx?`<button title="加入目前音效鍵組" class="sub pin" data-a="pin">${icon('plus',15)}加到按鍵</button>`:`<button title="插播到下一首" data-a="insert">${icon('insert')}</button><button title="加入待播" data-a="append">${icon('plus')}</button>`}`}<button class="sub" data-a="listen">${action?'試聽':'播放'}</button>`
    entry.onclick=e=>{
-    const a=e.target.closest('button')?.dataset.a
-    if(action&&a==='listen')listen(t,entry.querySelector('[data-a=listen]'))
-    else if(a==='choose'||(action&&!a)){closeBox();action(t)}
-    else if(a==='star'){S.favorites=star?S.favorites.filter(id=>id!==t.id):[...S.favorites,t.id];save();refresh()}
-    else if(a==='trim')trim(t,refresh)
+    const target=e.target.closest('button')
+    if(!target)return
+    const a=target.dataset.a
+    if(action&&a==='listen')listen(t,target)
+    else if(a==='choose'||(action&&!a)){endListen();closeBox();action(t)}
+    else if(a==='star'){
+     toggleStar(t.id)
+     if(onlyStars){if(listenId===t.id)endListen();refresh()}else showCount(list.length)
+     document.querySelectorAll('[data-catalog]').forEach(b=>{if(b!==el)b.refreshStars?.()})
+    }
+    else if(a==='pin')pinSound(t)
+    else if(a==='trim')trim(t,()=>{index.set(t.id,searchIndex(t));refresh()})
     else if(a==='insert'||a==='append')enqueue(t.id,a==='insert')
     else{unlockAudio();if(fx)fire(t.id);else if(t.id===S.current)toggle();else loadTrack(t.id)}
    }
    body.append(entry)
   }
+  updateFavorites()
  }
- g.onchange=q.oninput=()=>{endListen();refresh();body.scrollTop=0};refresh()
+ el.refreshStars=refresh
+ g.onchange=q.oninput=()=>{endListen();refresh();body.scrollTop=0}
+ starFilter.onclick=()=>{onlyStars=!onlyStars;q.oninput()}
+ refresh()
 }
 
 function trim(t,back){
@@ -1115,11 +1470,13 @@ function settings(){
  modal(live?'導播台設定':'設定與離線使用',`<div><h3>${live?'直播音樂與 Sound Pocket':built?'本機曲庫':remote?'示範音樂與 Sound Pocket':'公開示範版'}</h3><p class="hint">${tracks.filter(t=>!t.fx).length} 份音樂 · ${tracks.filter(t=>t.fx).length} 條音效　匯入內容只保存在本裝置。</p></div>
  ${live?'<button id="sendlink" class="primary">複製分享連結</button><p class="hint">朋友打開連結即可播放完整曲庫。你的按鍵位置、片段與待播順序只儲存在自己的裝置。</p>':native?'':`<button id="package" class="primary">${icon('load')}載入 LiveCue 離線包 ZIP</button><p class="hint">iPad 請用 Safari 加入主畫面，從主畫面開啟後載入一次完整 ZIP。保留原檔，若清除網站資料需重新載入。請在直播前先用飛航模式試播。</p>
  ${!built?remote?'<button class="sub" id="sync">將音效包快取到此裝置</button>':'<label class="field">連接 Sound Pocket<input type="password" autocomplete="off" id="pocketLink" placeholder="貼上完整的私人音效包連結"></label><button class="sub" id="connect">連接音效包</button>':''}`}
+ <div class="starBackup"><div class="row"><strong>我的收藏</strong><span class="flex"></span><small id="starCount"></small></div><p class="hint">收藏會在此瀏覽器自動保存，網站更新時會沿用。換裝置或清除網站資料前，先備份收藏。</p><div class="row"><button class="sub flex" id="exportStars">備份收藏</button><button class="sub flex" id="importStars">匯入收藏</button></div></div>
  <div id="progress" class="accent" role="status"></div>
  <div class="row wrap"><button class="sub flex" id="backup">備份台面設定</button><button class="sub flex" id="recover">還原設定</button></div>
  <p class="hint">備份包含按鍵、段落、音量、收藏與待播順序，不含音檔。還原時請選用相同曲庫。</p>
- <h3>直播操作</h3><p class="hint">點一下音樂鍵播放，再點一次暫停。長按可換歌、改名稱與顏色。編輯按鍵可調整每頁 1 到 256 鍵，拖動按鍵移位、拉右下角改大小，開啟磁吸可貼齊其他鍵的邊緣。插歌排在下一首，切歌立即換歌。拖動清單左邊的六點可排序，輕點可指定位置。音效會在獨立聲道播放，再點一次即停。</p>
+ <h3>直播操作</h3><p class="hint">點一下音樂鍵播放，再點一次暫停。長按可換歌、改名稱與顏色。音樂鍵和音效鍵可分別編輯、新增頁面，並調整每頁 1 到 256 鍵，拖動按鍵移位、拉右下角改大小，開啟磁吸可貼齊其他鍵的邊緣。音效鍵旁的星號可打開常用收藏。按住波形左右拖曳即可定位。插歌排在下一首，切歌立即換歌。拖動清單左邊的六點可排序，輕點可指定位置。音效會在獨立聲道播放，再點一次即停。</p>
  <p class="hint">鍵盤　1 到 0、-、= 觸發音樂，Q 到 Y 觸發音效，空白鍵播放或暫停，Esc 全停。</p>`)
+ personalTools()
  if($('sendlink'))$('sendlink').onclick=copyStudio
  async function run(fn){
   if(busy)return;busy=true
@@ -1147,13 +1504,13 @@ function settings(){
   const f=$('restore').files[0];if(!f)return
   try{
    const o=JSON.parse(await f.text()),s=o.S
-   if(o.storeKey!==storeKey||!get(s.current)||(!Object.hasOwn(s.banks,s.bank)&&!bankNames().includes(s.bank))||!Array.isArray(s.fx)||!s.queue.every(get)||!Array.isArray(s.favorites))throw Error()
+   if(o.storeKey!==storeKey||!get(s.current)||(!Object.hasOwn(s.banks,s.bank)&&!bankNames().includes(s.bank))||(!Array.isArray(s.fx)&&!s.fxBanks)||!s.queue.every(get)||!Array.isArray(s.favorites))throw Error()
    for(const c of Object.values(s.clips)){
     if(!Number.isFinite(c.start)||!Number.isFinite(c.end)||!Array.isArray(c.parts)||!c.parts.every(p=>typeof p[0]==='string'&&Number.isFinite(p[1])))throw Error()
    }
-   for(const a of [...Object.values(s.banks),s.fx])if(!Array.isArray(a)||a.some(p=>p&&(!get(p.id)||!Number.isInteger(p.color)||!Object.hasOwn(paths,p.symbol))))throw Error()
+   for(const a of [...Object.values(s.banks),...Object.values(s.fxBanks||{}),s.fx||[]])if(!Array.isArray(a)||a.some(p=>p&&(!get(p.id)||!Number.isInteger(p.color)||!Object.hasOwn(paths,p.symbol))))throw Error()
    if(!['mix','duck','hold'].includes(s.mix)||![s.level,s.fxlevel].every(x=>Number.isFinite(x)&&x>=0&&x<=100))throw Error()
-   modal('還原設定？','<p>將取代目前的按鍵、片段及待播清單。</p>','還原',()=>{S=s;save();location.reload()})
+   modal('還原設定？','<p>將取代目前的按鍵、片段及待播清單。收藏會合併，原有收藏會保留。</p>','還原',async()=>{s.favorites=idsFrom([...S.favorites,...s.favorites]);S=s;await persistStars();save();location.reload()})
   }catch{note('設定檔和目前曲庫不相符')}
  }
 }
