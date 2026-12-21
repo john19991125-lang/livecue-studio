@@ -32,6 +32,29 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 @media(max-width:970px){:root{--x:14px}#desk{grid-template-columns:minmax(0,1fr)}aside{max-height:425px}#queue{flex:auto}.bar,.actions,nav{gap:5px}.bar{justify-content:space-between}.actions{margin-left:0}nav button{padding:0 9px}#cover{width:124px}.volume small{display:none}.player{grid-template-areas:"art info" "art wave" "transport transport";padding:16px}.transport{gap:13px}#keys .pad{aspect-ratio:1.09}.effects #pack{max-width:170px}}
 @media(max-width:740px){.bar{height:99px;display:grid;grid-template-columns:1fr auto;grid-template-rows:52px 42px;gap:4px}.brand{font-size:22px}nav{grid-column:span 2;grid-row:2;justify-content:space-around}nav button{flex:1;font-size:14px}#status{font-size:12px;margin:0}.logo{transform:scale(.83) skew(-8deg)}#cover{height:67px;width:67px}.player{grid-template-areas:"art info" "wave wave" "transport transport";padding:12px;gap:12px}.info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px}h1,#artist{max-width:100%}#artist{font-size:12px}.timer{font-size:12px}.timer strong{font-size:14px}.info h1{font-size:19px}#trim{grid-column:2;grid-row:2;min-height:28px;padding:3px 7px;font-size:11px}.keygrid{grid-template-columns:repeat(3,minmax(0,1fr))}#keys .pad{aspect-ratio:1.13}.pad b{font-size:16px}.transport{gap:2px;flex-wrap:wrap;justify-content:space-between}.transport .sep{display:none}.transport button{font-size:13px;gap:4px;padding:3px;min-width:28px}.transport .volume{order:10;width:100%;margin-top:3px}.transport .volume button{height:27px;min-height:0}.volume small{display:inline}.volume input{flex:1}#panic{padding:4px 7px;margin:0;font-size:13px;min-width:42px}#panic svg,.heading #edit span,#fxstop span,#pack,.heading h2 i{display:none!important}.heading{gap:3px}.select span{max-width:88px}.select{font-size:12px;padding:4px 7px}.heading #edit,#fxstop{padding:4px;margin-left:3px}.effects .volume{flex:1;margin:0}.effects .volume input{width:38px;min-width:20px}.effects .volume button{min-width:22px}.heading h2{font-size:16px}.heading #pages{font-size:12px}.tools{flex-wrap:wrap}.tools input{min-width:100%}#library,.body,.head,.foot{padding:13px}.collection .track button{padding:5px}.collection .track{gap:4px}.collection .track b{font-size:13px}.collection .track small{max-width:42vw}.collection .track img,.thumb{width:32px;height:32px}.collection .track button.sub{font-size:12px}.collection .track .sub svg{display:none}#library .tools select{max-width:60%}.partrow{gap:3px}.partrow button{min-width:28px;padding:2px}.partrow input{width:67px}.partrow .sub{padding:4px}.body .row{gap:5px}.body .sub{padding:5px 7px}.body{gap:12px}.bar #expand{display:none}.head h2{font-size:16px}}
 @media(max-width:400px){:root{--x:9px;--g:8px}.pad{padding:9px}.pad b{font-size:14px}.transport svg{width:16px}.transport button{font-size:12px}#play svg{width:22px}.select{gap:3px}.heading #pgNext,.heading #pgPrev{min-width:25px}}
+#layoutBar{margin:-1px 0 14px;background:#1c1e24;border:1px solid #373b43;border-radius:13px;padding:11px 13px;display:flex;align-items:center;flex-wrap:wrap;gap:11px 16px;font-size:13px;color:#d0d4dd}
+#layoutBar .row{gap:6px}#layoutBar .count{gap:1px;background:#111216;border-radius:8px;box-shadow:0 0 0 1px #383c44;margin-left:4px}
+#layoutBar button{min-height:34px;min-width:32px;padding:4px 7px;font-size:13px}#layoutBar #numberKeys{appearance:textfield;-moz-appearance:textfield;min-height:32px;width:42px;padding:3px 0;text-align:center;font:600 16px ui-monospace,monospace;border:none;color:#fff}#numberKeys::-webkit-inner-spin-button,#numberKeys::-webkit-outer-spin-button{-webkit-appearance:none}#bigger{width:clamp(80px,8vw,128px);margin:0;cursor:ew-resize}#columns{color:var(--lime);min-width:35px;text-align:center}
+#layoutBar .last{margin-left:auto}#layoutBar .tip{font-size:12px;color:#a8aebc;flex-basis:100%;line-height:1.5}
+#magnet.on{border-color:#70884c;background:#2e3924;color:var(--lime)}#keysFrame{position:relative;min-width:0;isolation:isolate}#keys.free{display:block;position:relative;min-width:0}
+#keys.free .pad{position:absolute;min-height:0;aspect-ratio:auto;min-width:0;transition:box-shadow .1s,background .1s,transform .12s}
+#keys.free .pad.compact{padding:9px;border-radius:11px}#keys.free .pad.compact .symbol svg{width:21px}#keys.free .compact b{font-size:14px;letter-spacing:0}#keys.free .compact .name{font-size:11px}#keys.free .compact .num{right:8px;top:8px;font-size:11px}
+#keys.free .pad.tiny{padding:7px;gap:1px}#keys.free .pad.tiny b{font-size:12px}#keys.free .pad.tiny .name{display:none}#keys.free .pad.tiny .symbol svg{width:18px}#keys.free .pad.big b{font-size:22px}#keys.free .pad.big .symbol svg{width:36px}
+#keys.free.arranging{background:radial-gradient(circle at 1px 1px,#6467747a 1px,transparent 1.5px) 0 0/var(--gx) var(--gy);border-radius:8px}
+#keys.free.arranging:not(.magnetic){background-image:none;outline:1px dashed #3b4149}
+#keys.free.arranging .pad{touch-action:none;cursor:grab;transform:none;-webkit-touch-callout:none}
+#keys.free.arranging .pad .name{padding-right:13px}
+#keys.free.arranging .pad.moving{cursor:grabbing;z-index:10;outline:2px solid var(--lime);box-shadow:0 12px 23px #0007;opacity:.9}
+#keys.free .handle{position:absolute;display:flex;align-items:flex-end;justify-content:flex-end;bottom:0;right:0;padding:5px;width:38px;height:38px;color:var(--t);cursor:nwse-resize;opacity:.92;touch-action:none}#keys.free .pad.playing .handle{color:#141d14}
+#keys.free.arranging .pad.tiny .handle{width:28px;height:28px;padding:3px}#keys.free.arranging .pad.tiny .handle svg{width:13px}
+#lineX,#lineY{display:block;position:absolute;pointer-events:none;z-index:12;background:var(--lime);opacity:.85}#lineX{top:0;bottom:0;width:1px}#lineY{left:0;right:0;height:1px}
+#edit.on{background:#c1f56a;color:#1b2410;border-color:#b8dc65}
+@media(max-width:740px){#layoutBar{gap:9px 12px;padding:10px}#layoutBar .last{margin-left:0}#bigger{width:70px}#layoutBar .row{gap:3px}#layoutBar .count{gap:0}#layoutBar .tip{font-size:11px}#layoutBar #numberKeys{width:32px}#edit.on span{display:inline;font-size:0}#edit.on span:after{content:'完成';font-size:12px}#edit.on i{display:none}}
+@media(max-height:700px) and (min-width:970px){.bar{height:50px}.player{padding:11px;row-gap:6px}.rail{height:34px}.effects{margin-top:14px}#desk{margin-top:13px}}
+
+@media(min-width:971px){aside.panel{position:sticky;top:14px;max-height:calc(100dvh - 28px);min-height:295px}#pads{min-width:0}}
+#edit{transition:transform .12s}#edit.on:hover{background:var(--lime)}
+#layoutBar .count button{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -59,7 +82,14 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 <div class="row heading"><h2><i data-i="deck"></i>音樂鍵</h2><label class="select" id="bankbox"><span id="bankName">直播常用</span><i data-i="down"></i><select id="bank" aria-label="按鍵組"></select></label>
 <span class="flex"></span><button id="pgPrev" title="上一頁" data-i="left"></button><small id="pages"></small><button id="pgNext" title="下一頁" data-i="right"></button>
 <button class="sub" id="edit"><i data-i="edit"></i><span>編輯按鍵</span></button></div>
-<div class="keygrid" id="keys"></div>
+<div id="layoutBar" hidden>
+<div class="row">每頁鍵數<div class="row count"><button id="subtractKey" title="減少一鍵"><i data-i="minus"></i></button><input type="number" id="numberKeys" inputmode="numeric" aria-label="每頁音樂鍵數量" min="1" max="256" value="12"><button id="addKey" title="增加一鍵"><i data-i="plus"></i></button></div></div>
+<label class="row">大小<input type="range" id="bigger" aria-label="整組按鍵大小" min="1" max="10"><span id="columns"></span></label>
+<div class="row last"><button class="sub" id="magnet"><svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-width="2"><path d="M4 4v9a8 8 0 0 0 16 0V4h-5v9a3 3 0 0 1-6 0V4H4ZM4 8h5m6 0h5"/></svg><span id="magnetState">磁吸開</span></button><button id="align" class="sub"><i data-i="deck"></i>排整齊</button><button id="undo" class="sub" title="復原上一次排版"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h10a6 6 0 0 1 0 12m-4-6-6-6 6-6"/></svg>復原</button></div>
+<div class="tip">點一下配歌，拖曳移動，拉右下角縮放。減少鍵數會將多出的歌曲移到下一頁，調整整組大小會重新排列。</div>
+</div>
+<div id="keysFrame"><div class="keygrid" id="keys"></div><i id="lineX" hidden></i><i id="lineY" hidden></i></div>
+
 <div class="row heading effects"><h2><i data-i="fx"></i>音效鍵</h2><button id="pack" title="開啟音效庫"></button>
 <span class="flex"></span><label class="select"><span id="fxMode"></span><i data-i="down"></i><select aria-label="音效播放模式" id="mix"><option value="mix">疊加播放</option><option value="duck">壓低音樂</option><option value="hold">暫停接回</option></select></label>
 <div class="volume"><button id="muteFX" title="音效靜音" data-i="vol"></button><input type="range" aria-label="音效音量" id="fxlevel"></div>
@@ -525,12 +555,192 @@ function timeline(){
  updateTime();lights()
 }
 
+const unit=1200
+let undoStack=[],boardShape,gesture=null
+function defaultView(){return {columns:0,pages:{}}}
+function layout(){
+ S.layouts??={}
+ if(!Object.hasOwn(S.layouts,S.bank))S.layouts[S.bank]={count:12,magnet:true,desktop:defaultView(),phone:defaultView()}
+ return S.layouts[S.bank]
+}
+function phoneView(){return $('keys').clientWidth>0?$('keys').clientWidth<596:innerWidth<630}
+function view(){return layout()[phoneView()?'phone':'desktop']}
+function visibleCount(){return Math.round(clamp(layout().count,1,256))}
+function copy(v){return JSON.parse(JSON.stringify(v))}
+function snapshot(){
+ undoStack.push({layout:copy(layout()),bank:S.bank,pads:S.banks[S.bank]?copy(S.banks[S.bank]):null,page})
+ if(undoStack.length>30)undoStack.shift()
+}
+function undoLayout(){
+ const step=undoStack.pop()
+ if(!step)return
+ S.layouts[step.bank]=step.layout;S.bank=step.bank;page=step.page
+ if(step.pads)S.banks[step.bank]=step.pads;else delete S.banks[step.bank]
+ drawPads();save()
+}
+function changeCount(n){
+ const count=visibleCount(),next=Math.round(clamp(n,1,256))
+ if(count===next){$('numberKeys').value=next;return}
+ snapshot();layout().count=next
+ for(let group of [layout().phone,layout().desktop]){
+  if(group.pages[0])group.pages={0:group.pages[0]}
+  else group.pages={}
+ }
+ page=0;save();drawPads()
+}
+function geometry(){
+ const el=$('keys'),gap=parseFloat(getComputedStyle(el).columnGap)||10,W=el.clientWidth
+ const small=phoneView(),defaultCols=small?3:6,max=small?Math.max(3,Math.min(5,Math.floor(W/75))):Math.min(12,Math.max(7,Math.floor(W/83)))
+ const columns=Math.round(clamp(view().columns||defaultCols,1,max)),pitch=unit/columns
+ const normal=(W+gap)/defaultCols
+ let baseH=small?Math.max(103,(normal-gap)/1.13):Math.max(106,(normal-gap)/1.05)
+ if(!small&&innerWidth>970&&innerHeight<=870)baseH=clamp(innerHeight*.15,103,130)
+ let h=Math.max(82,Math.min(280,(baseH+gap)*(defaultCols/columns)**.82))
+ return {gap,max,columns,pitch,dx:(W+gap)/unit,dy:h/pitch,small}
+}
+function intersects(a,b){
+ return a.x<b.x+b.w-.01&&b.x<a.x+a.w-.01&&a.y<b.y+b.h-.01&&b.y<a.y+a.h-.01
+}
+function available(b,others){return b.x>=-.01&&b.y>=-.01&&b.x+b.w<=unit+.01&&!others.some(z=>z&&intersects(b,z))}
+function vacant(b,others,g,prefer){
+ if(prefer){let guess={...b,x:prefer.x,y:prefer.y};if(available(guess,others))return guess}
+ if(available(b,others))return b
+ const end=Math.max(0,...others.filter(Boolean).map(z=>z.y+z.h))
+ const cells=[]
+ for(let j=0;j<=Math.ceil(end/g.pitch)+1;j++)for(let i=0;i<g.columns;i++){
+  let z={...b,x:i*g.pitch,y:j*g.pitch}
+  if(available(z,others))cells.push(z)
+ }
+ cells.sort((a,c)=>Math.hypot(a.x-b.x,a.y-b.y)-Math.hypot(c.x-b.x,c.y-b.y))
+ return cells[0]||{...b,x:0,y:end}
+}
+function positionRects(g,n){
+ const list=[],old=view().pages[page]||[]
+ for(let i=0;i<n;i++){
+  let z=old[i]?{...old[i]}:{x:i%g.columns*g.pitch,y:Math.floor(i/g.columns)*g.pitch,w:g.pitch,h:g.pitch}
+  list.push(vacant(z,list,g))
+ }
+ return list
+}
+function rearrange(all,idx,box,g,swap){
+ let result=all.map(b=>intersects(b,box)?null:b)
+ result[idx]=box
+ for(let i=0;i<all.length;i++)if(!result[i])result[i]=vacant(all[i],result,g,swap?all[idx]:null)
+ return result
+}
+function paintLayout(rects,g){
+ const el=$('keys')
+ const height=Math.max(...rects.map(b=>b.y+b.h))*g.dy-g.gap
+ el.style.height=Math.ceil(height)+(editMode?Math.min(55,g.pitch*g.dy*.34):0)+'px'
+ el.style.setProperty('--gx',(g.pitch*g.dx/4)+'px')
+ el.style.setProperty('--gy',(g.pitch*g.dy/4)+'px')
+ for(let i=0;i<rects.length;i++){
+  let b=el.children[i],r=rects[i],w=r.w*g.dx-g.gap,h=r.h*g.dy-g.gap
+  Object.assign(b.style,{width:w+'px',height:h+'px',left:r.x*g.dx+'px',top:r.y*g.dy+'px'})
+  b.classList.toggle('compact',w<104||h<100)
+  b.classList.toggle('tiny',w<83||h<69)
+  b.classList.toggle('big',w>190&&h>146)
+ }
+}
+function arrange(){
+ if(!$('keys').clientWidth||!$('keys').childElementCount||gesture)return
+ const el=$('keys'),g=geometry()
+ el.classList.add('free')
+ el.classList.toggle('arranging',editMode);el.classList.toggle('magnetic',layout().magnet)
+ const rects=positionRects(g,el.childElementCount)
+ boardShape={g,rects}
+ paintLayout(rects,g)
+ $('layoutBar').hidden=!editMode
+ if(editMode){
+  if(document.activeElement!==$('numberKeys'))$('numberKeys').value=visibleCount()
+  $('bigger').max=g.max;$('bigger').value=g.max+1-g.columns
+  $('columns').textContent=g.columns+' 欄'
+  $('magnet').classList.toggle('on',layout().magnet)
+  $('magnet').setAttribute('aria-pressed',String(layout().magnet));$('magnetState').textContent=layout().magnet?'磁吸開':'磁吸關'
+  $('undo').disabled=!undoStack.length;$('subtractKey').disabled=visibleCount()<=1
+ }
+}
+function magnet(v,g,axis,near,size=0){
+ if(!layout().magnet)return v
+ const step=g.pitch/4
+ let result=step*Math.round(v/step),diff=Math.abs(v-result)+.1
+ for(const r of near){
+  const start=r[axis],end=start+r[axis==='x'?'w':'h']
+  for(const test of [start,end,start-size,end-size]){
+   const d=Math.abs(v-test)
+   if(d<diff){result=test;diff=d}
+  }
+ }
+ return result
+}
+function attachDrag(b,idx){
+ const handle=document.createElement('span')
+ handle.className='handle';handle.title='拖動右下角縮放'
+ handle.innerHTML='<svg width="19" height="19" viewBox="0 0 20 20"><path d="M4 16L16 4M10 16l6-6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>'
+ b.append(handle)
+ let dragged=false
+ b.addEventListener('click',e=>{if(dragged){e.preventDefault();e.stopImmediatePropagation();dragged=false}},true)
+ b.onpointerdown=e=>{
+  if(e.button!==0||gesture)return
+  const {rects:all,g}=boardShape,old=all[idx],near=all.filter((_,i)=>i!==idx)
+  const resizing=handle.contains(e.target),el=$('keys'),maxY=Math.max(...all.map(z=>z.y+z.h))+g.pitch*2
+  let startX=e.clientX,startY=e.clientY,newRects=all
+  dragged=false;gesture=b;b.setPointerCapture(e.pointerId)
+  b.onpointermove=ev=>{
+   if(ev.pointerId!==e.pointerId||(!dragged&&Math.hypot(ev.clientX-startX,ev.clientY-startY)<5))return
+   dragged=true;b.classList.add('moving')
+   let dx=(ev.clientX-startX)/g.dx,dy=(ev.clientY-startY)/g.dy,z={...old}
+   if(resizing){
+    z.w=clamp(magnet(old.x+old.w+dx,g,'x',near)-old.x,(68+g.gap)/g.dx,unit-old.x)
+    z.h=clamp(magnet(old.y+old.h+dy,g,'y',near)-old.y,(63+g.gap)/g.dy,Math.max(old.h,g.pitch*4))
+   }else{
+    z.x=clamp(magnet(old.x+dx,g,'x',near,z.w),0,unit-z.w)
+    z.y=clamp(magnet(old.y+dy,g,'y',near,z.h),0,maxY)
+   }
+   newRects=rearrange(all,idx,z,g,!resizing)
+   paintLayout(newRects,g)
+   const guides=[$('lineX'),$('lineY')]
+   guides.forEach(d=>d.hidden=!layout().magnet)
+   guides[0].style.left=(resizing?z.x+z.w:z.x)*g.dx+'px'
+   guides[1].style.top=(resizing?z.y+z.h:z.y)*g.dy+'px'
+  }
+  function done(ev){
+   if(ev.pointerId!==e.pointerId)return
+   gesture=null;b.onpointermove=b.onpointerup=b.onpointercancel=b.onlostpointercapture=null
+   b.classList.remove('moving');$('lineX').hidden=$('lineY').hidden=true
+   if(dragged&&ev.type==='pointerup'){
+    snapshot();view().pages[page]=newRects;save()
+   }
+   arrange()
+  }
+  b.onpointerup=b.onpointercancel=b.onlostpointercapture=done
+ }
+}
+function installLayout(){
+ $('addKey').onclick=()=>changeCount(visibleCount()+1)
+ $('subtractKey').onclick=()=>changeCount(visibleCount()-1)
+ $('numberKeys').onblur=e=>{changeCount(e.target.value);e.target.value=visibleCount()}
+ $('numberKeys').onkeydown=e=>{if(e.key==='Enter'){changeCount(e.target.value);e.target.blur()}}
+ let sliding=false
+ $('bigger').oninput=e=>{
+  if(!sliding)snapshot()
+  sliding=true
+  view().columns=+e.target.max+1-Number(e.target.value)
+  view().pages={};arrange()
+ }
+ $('bigger').onchange=()=>{sliding=false;save()}
+ $('magnet').onclick=()=>{layout().magnet=!layout().magnet;save();arrange()}
+ $('align').onclick=()=>{snapshot();view().pages[page]=[];save();arrange()}
+ $('undo').onclick=undoLayout
+ new ResizeObserver(()=>arrange()).observe($('keysFrame'))
+}
+
 function bankNames(){return [...Object.keys(S.banks),...new Set(tracks.filter(t=>!t.fx).map(t=>t.group))].filter((s,i,a)=>a.indexOf(s)===i)}
 function bankPads(){
  return S.banks[S.bank]||tracks.filter(t=>!t.fx&&t.group===S.bank).map((t,i)=>({id:t.id,label:cue(t).tag||t.title,symbol:symbols[i%12],color:i%12}))
 }
 function drawPads(){
- const list=bankPads(),numPages=Math.max(1,Math.ceil(list.length/12))
+ const list=bankPads(),count=visibleCount(),numPages=Math.max(1,Math.ceil(list.length/count))
  page=clamp(page,0,numPages-1)
  $('bank').innerHTML=[...bankNames(),'＋ 新增按鍵組'].map(s=>`<option ${s===S.bank?'selected':''}>${esc(s)}</option>`).join('')
  $('bankName').textContent=S.bank
@@ -542,10 +752,10 @@ function drawPads(){
  for(const fx of [false,true]){
   const el=$(fx?'sounds':'keys')
   el.innerHTML=''
-  for(let i=0;i<(fx?6:12);i++){
-   const k=fx?i:page*12+i,p=(fx?S.fx:list)[k],t=get(p?.id)
+  for(let i=0;i<(fx?6:count);i++){
+   const k=fx?i:page*count+i,p=(fx?S.fx:list)[k],t=get(p?.id)
    const b=document.createElement('button')
-   b.className='pad';b.style.setProperty('--t',color[p?.color]||color[i])
+   b.className='pad';b.style.setProperty('--t',color[p?.color]||color[i%12])
    if(!t){b.classList.add('empty');b.innerHTML=icon('plus',22)+'<b>設定按鍵</b>'}
    else{
     b.dataset.id=t.id
@@ -557,10 +767,11 @@ function drawPads(){
    b.onpointerdown=e=>{if(e.button!==0)return;long=false;timer=setTimeout(()=>{long=true;editPad(fx,k)},580)}
    b.onpointerup=b.onpointercancel=b.onpointerleave=()=>clearTimeout(timer);b.oncontextmenu=e=>e.preventDefault()
    b.onclick=()=>{if(long)return;if(!t||editMode)return editPad(fx,k);unlockAudio();if(fx)fire(t.id);else if(S.current===t.id)toggle();else loadTrack(t.id)}
+   if(editMode&&!fx)attachDrag(b,i)
    el.append(b)
   }
  }
- lights()
+ arrange();lights()
 }
 function moveSong(a,b){
  if(a===b||b<0||b>=S.queue.length)return
@@ -615,12 +826,13 @@ function init(){
  S.queue=S.queue.filter(id=>get(id)&&!get(id).fx)
  document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=icon(e.dataset.i);if(e.title)e.setAttribute('aria-label',e.title)})
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='desk')showDesk();else showLib(b.dataset.tab==='sounds')})
+ installLayout()
  $('bank').onchange=()=>{
   const name=$('bank').value
   if(name==='＋ 新增按鍵組'){drawPads();return nameBank([])}
   S.bank=name;page=0;save();drawPads()
  }
- $('edit').onclick=()=>{editMode=!editMode;drawPads();if(editMode)note('點音樂鍵或音效鍵，選擇音檔和用途')}
+ $('edit').onclick=()=>{editMode=!editMode;drawPads();if(!editMode){save();note('已鎖定按鍵位置',1300)}}
  $('pgNext').onclick=()=>{page++;drawPads()};$('pgPrev').onclick=()=>{page--;drawPads()}
  $('mix').onchange=()=>{stopFX();S.mix=$('mix').value;save();drawPads()}
  $('play').onclick=toggle;$('stop').onclick=stop;$('panic').onclick=panic;$('fxstop').onclick=()=>stopFX()
@@ -646,7 +858,7 @@ function init(){
   if(e.code==='Space'){e.preventDefault();toggle()}else if(e.key==='Escape')panic()
   else if(tab==='desk'&&!e.metaKey&&!e.ctrlKey&&!e.altKey){let i='1234567890-='.indexOf(e.key),j='qwerty'.indexOf(e.key);if(i>=0)$('keys').children[i]?.click();else if(j>=0)$('sounds').children[j]?.click()}
  })
- window.addEventListener('resize',()=>{if(!$('modal').open)timeline()})
+ window.addEventListener('resize',()=>{if(!$('modal').open){timeline();arrange()}})
  loadTrack(S.current,false);tick()
 }
 
@@ -679,7 +891,7 @@ function modal(title,html,action,fn){
  if(action){$('cancel').onclick=closeBox;$('confirm').onclick=fn}
 }
 function nameBank(ids){
- modal('儲存按鍵組',`<label class="field">名稱<input id="newname" maxlength="22" placeholder="例如　週五直播"></label><p class="hint">${ids.length?'將依目前順序儲存 '+ids.length+' 首歌，之後可整組加入待播。':'可設定 12 個自訂情境鍵。'}</p>`,'儲存',()=>{
+ modal('儲存按鍵組',`<label class="field">名稱<input id="newname" maxlength="22" placeholder="例如　週五直播"></label><p class="hint">${ids.length?'將依目前順序儲存 '+ids.length+' 首歌，之後可整組加入待播。':'進入編輯模式可自由調整按鍵數量、大小和位置。'}</p>`,'儲存',()=>{
   let name=$('newname').value.trim()
   if(!name||bankNames().includes(name)||name in Object.prototype||name.startsWith('＋'))return note('請換一個未使用的名稱')
   S.banks[name]=ids.map((id,i)=>({id,label:cue(get(id)).tag||get(id).title,symbol:symbols[i%12],color:i%12}))
@@ -715,7 +927,7 @@ function editPad(fx,k,draft){
  $('change').onclick=()=>{p.label=$('label').value;pick(fx,'更換音檔',s=>editPad(fx,k,{...p,id:s.id,label:p.label===t.title?s.title:p.label}))}
  $('clip').onclick=()=>{p.label=$('label').value;trim(t,()=>editPad(fx,k,p))}
 }
-function showDesk(){tab='desk';$('library').hidden=true;$('desk').hidden=false;navState()}
+function showDesk(){tab='desk';$('library').hidden=true;$('desk').hidden=false;navState();arrange()}
 function navState(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}
 function showLib(fx){
  tab=fx?'sounds':'songs';navState();$('library').hidden=false;$('desk').hidden=true
@@ -831,7 +1043,7 @@ function settings(){
  <div id="progress" class="accent" role="status"></div>
  <div class="row wrap"><button class="sub flex" id="backup">備份台面設定</button><button class="sub flex" id="recover">還原設定</button></div>
  <p class="hint">備份包含按鍵、段落、音量、收藏與待播順序，不含音檔。還原時請選用相同曲庫。</p>
- <h3>直播操作</h3><p class="hint">點一下音樂鍵播放，再點一次暫停。長按可換歌、改名稱與顏色。插歌排在下一首，切歌立即換歌。拖動清單左邊的六點可排序，輕點可指定位置。音效會在獨立聲道播放，再點一次即停。</p>
+ <h3>直播操作</h3><p class="hint">點一下音樂鍵播放，再點一次暫停。長按可換歌、改名稱與顏色。編輯按鍵可調整每頁 1 到 256 鍵，拖動按鍵移位、拉右下角改大小，開啟磁吸可貼齊其他鍵的邊緣。插歌排在下一首，切歌立即換歌。拖動清單左邊的六點可排序，輕點可指定位置。音效會在獨立聲道播放，再點一次即停。</p>
  <p class="hint">鍵盤　1 到 0、-、= 觸發音樂，Q 到 Y 觸發音效，空白鍵播放或暫停，Esc 全停。</p>`)
  async function run(fn){
   if(busy)return;busy=true
