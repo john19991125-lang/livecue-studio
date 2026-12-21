@@ -129,6 +129,37 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 #toast.padUndo{padding:5px 6px 5px 17px;display:flex;align-items:center;gap:16px;bottom:calc(20px + env(safe-area-inset-bottom));border-radius:14px;background:#262b32;border:1px solid #474d58;color:#fff}
 #toast.padUndo button{pointer-events:auto;background:var(--lime);padding:6px 16px;min-height:42px;color:#1b2410;font-weight:700}
 #padTrash.atTop,#toast.padUndo.atTop{top:calc(16px + env(safe-area-inset-top));bottom:auto}
+
+#rotationStrip{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;gap:12px;align-items:center;margin:0 0 17px;padding:10px 12px;border:1px solid #353943;border-radius:15px;background:#1a1c22;min-width:0}
+#rotationStrip.running{grid-template-columns:max-content minmax(0,1fr) auto;border-color:#50613e}
+.playlistHeading{min-width:0;max-width:143px}.playlistHeading h2{font-size:17px;gap:7px}.playlistHeading h2 svg{color:#acdbff;width:18px}.running .playlistHeading h2 svg{color:var(--lime)}
+#playlistHint{display:block;font-size:12px;color:#b6bdc9;margin-top:3px}.running #playlistHint{color:var(--lime)}
+#playlistKeys{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#434950 transparent;min-width:0;padding:1px 0}
+#playlistKeys::-webkit-scrollbar{height:4px}#playlistKeys::-webkit-scrollbar-thumb{border-radius:10px;background:#434950}
+#playlistKeys .playlistKey{flex:1 0 calc((100% - 24px)/4);min-width:0;max-width:calc((100% - 24px)/4);height:52px;padding:5px 8px;gap:8px;color:#eef1f7;background:#252931;border-color:#3b404b;scroll-snap-align:start;justify-content:flex-start;border-radius:10px}
+#playlistKeys .playlistKey:hover{background:#323845}.playlistKey i{width:23px;height:23px;display:flex;border-radius:50%;color:#abdfff;background:#334254;align-items:center;justify-content:center}.playlistKey span,.listLaunch span{display:block;min-width:0;text-align:left}.playlistKey b,.playlistKey small,.listLaunch b,.listLaunch small{display:block}
+.playlistKey b{font-size:14px}.playlistKey small{font-weight:450;font-size:11px;color:#afb7c6}
+#playlistKeys .active{background:#334128;border-color:#99ba6a;color:var(--lime)}.playlistKey.active small{color:#d9eebe}.playlistKey.active i{background:var(--lime);color:#192216}
+#rotationStrip .sub{height:40px;font-size:13px;gap:5px;padding:4px 9px}
+#exitRotation{color:#ffaaaa;border-color:#71444a;background:#3d282e}#exitRotation svg{width:13px}
+#playlistList{max-height:55dvh;overflow:auto;overscroll-behavior:contain}.listChoice{padding:5px;border-bottom:1px solid #ffffff12}.listChoice:last-child{border-bottom:none}.listChoice.selectedChoice{background:#303b29;border-radius:10px}.listLaunch{justify-content:flex-start;min-width:0;text-align:left;flex:1;min-height:55px;gap:13px;padding:6px}.listLaunch b{font-size:15px}.listLaunch small{margin-top:3px;font-weight:450}.listLaunch>svg{color:var(--lime)}.pinList{width:42px;min-height:42px;color:#a5abba;flex-shrink:0}.pinList[aria-pressed=true]{color:var(--lime)}
+.playlistNote{color:#b4b9c6;font-size:13px}#playlistSearch{width:100%}.rotationNow{font-size:13px;padding:10px 12px;color:var(--lime);background:#283220}.rotationNumber{font-size:12px;color:var(--soft);width:27px;font-variant-numeric:tabular-nums}.rotationRow .btitle small{max-width:100%}.pad.sourceWait .name{color:#ffbd95}
+@container(max-width:950px){#playlistKeys .playlistKey{flex-basis:calc((100% - 16px)/3);max-width:calc((100% - 16px)/3)}#rotationStrip{gap:8px}#exitRotation span{display:none}.playlistHeading{max-width:110px}}
+@container(max-width:705px){#rotationStrip,#rotationStrip.running{grid-template-columns:minmax(0,1fr) auto auto;gap:6px;padding:8px 9px;margin-bottom:13px}.playlistHeading{display:flex;align-items:center;max-width:none;gap:9px}.playlistHeading h2{font-size:16px}.playlistHeading h2 svg{width:16px}#playlistHint{margin:0;min-width:0}#playlistKeys{grid-row:2;grid-column:1/-1;scrollbar-width:none}#playlistKeys::-webkit-scrollbar{display:none}#rotationStrip .sub{height:34px;min-height:34px;padding:4px 6px;font-size:12px}#allPlaylists{grid-column:3}#exitRotation{grid-column:2}#exitRotation span{display:inline}}
+@container(max-width:485px){#playlistKeys .playlistKey{flex-basis:calc((100% - 12px)/2.45);max-width:calc((100% - 12px)/2.45);padding:4px 7px;gap:6px;height:48px}.playlistKey b{font-size:13px}.playlistKey i{width:19px;height:19px}.playlistKey svg{width:13px}.playlistHeading h2{font-size:15px}.playlistHeading h2 i,#allPlaylists i{display:none}#playlistHint{font-size:11px}}
+@container(max-width:360px){#playlistKeys .playlistKey{flex-basis:calc((100% - 8px)/2);max-width:calc((100% - 8px)/2)}#exitRotation span{display:none}}
+@media(min-width:971px) and (max-height:870px){#rotationStrip{margin-bottom:11px;padding:6px 10px}#playlistKeys .playlistKey{height:46px}.effects{margin-top:16px}}
+#rotationStrip.running #playlistKeys .active{flex:1 1 100%;max-width:100%;border-color:#a4cc6e;background:#333f27}
+#rotationStrip.running #exitRotation span{display:inline}
+#rotationStrip.running .playlistHeading{max-width:180px}
+#rotationStrip.running .playlistKey small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rotationStrip.running .playlistKey i{width:31px;height:31px}
+#rotationStrip.running #playlistKeys{overflow:hidden}
+#add[hidden]+#auto{margin:auto}
+@container(max-width:705px){
+ #rotationStrip.running .playlistHeading{max-width:none}
+ #rotationStrip.running #exitRotation{grid-column:3}
+}
 </style>
 </head>
 <body>
@@ -153,6 +184,12 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 </div></section>
 <div id="desk">
 <div id="pads">
+<section id="rotationStrip" aria-label="歌單輪播">
+<div class="playlistHeading"><h2><i data-i="loop"></i>歌單輪播</h2><small class="ellipsis" id="playlistHint"></small></div>
+<div id="playlistKeys"></div>
+<button id="exitRotation" class="sub" title="結束輪播" hidden><i data-i="stop"></i><span>結束輪播</span></button>
+<button id="allPlaylists" class="sub" title="全部歌單"><i data-i="list"></i>全部歌單</button>
+</section>
 <div class="row heading"><h2><i data-i="deck"></i>音樂鍵</h2><label class="select" id="bankbox"><span id="bankName">直播常用</span><i data-i="down"></i><select id="bank" aria-label="按鍵組"></select></label>
 <span class="flex"></span><button id="pgPrev" title="上一頁" data-i="left"></button><small id="pages"></small><button id="pgNext" title="下一頁" data-i="right"></button>
 <button class="sub" id="edit"><i data-i="edit"></i><span>編輯按鍵</span></button></div>
@@ -185,7 +222,7 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 
 </div>
 <aside class="panel">
-<div class="row"><h2><i data-i="list"></i>待播清單</h2><small id="qcount"></small><span class="flex"></span><button id="manage" title="清單選項" class="muted">•••</button></div>
+<div class="row"><h2><i data-i="list"></i><span id="queueLabel">待播清單</span></h2><small id="qcount"></small><span class="flex"></span><button id="manage" title="清單選項" class="muted">•••</button></div>
 <div id="queue"></div>
 <div class="row qfoot"><button id="add"><i data-i="plus"></i>加入歌曲</button><button id="auto"></button></div>
 </aside>
@@ -491,6 +528,7 @@ async function initStars(){
  })
 }
 function updateFavorites(){
+ if(Array.isArray(S.playlistPins))drawRotation()
  const n=S.favorites.filter(id=>get(id)?.fx).length
  $('fxStars').title='收藏音效 · '+n
  $('fxStars').classList.toggle('starred',n>0)
@@ -628,7 +666,7 @@ async function bootstrap(){
   $('share').hidden=false;$('share').onclick=copyStudio
   document.title='LiveCue · 直播音樂與音效'
  }
- setTimeout(()=>{warm(get(S.queue[0]))},100)
+ setTimeout(()=>{warm(nextAudio())},100)
 }
 async function importZip(file){
  if(!file)return
@@ -714,6 +752,7 @@ function toggle(){unlockAudio();if(loading){want=!want;lights();return}if(failed
 async function loadTrack(id,play=true,savePrevious=true){
  const t=get(id)
  if(!t||t.fx)return
+ if(S.rotation&&S.rotation.ids[S.rotation.index]!==id)return rotationLock()
  const version=++seq
  if(savePrevious&&S.current!==id)historyIDs.push(S.current)
  quiet();S.current=id;want=play;save()
@@ -728,19 +767,22 @@ async function loadTrack(id,play=true,savePrevious=true){
   loading=false
   music.src=src;music.currentTime=seekAfter;render()
   if(want&&!held)safePlay()
-  warm(get(S.queue[0]))
+  warm(nextAudio())
  }catch{if(seq===version){loading=false;failed=true;quiet();note('音樂暫時無法載入，點一下按鍵即可重試')}}
 }
 function stop(){quiet();seekAfter=cue().start;if(!loading)music.currentTime=seekAfter;updateTime()}
 function nextSong(){
- if(!S.queue.length){stop();note('待播清單已播完');return}
+ if(S.rotation)return rotate()
+ while(S.queue.length&&!usableSong(S.queue[0]))S.queue.shift()
+ if(!S.queue.length){save();queue();stop();note('待播清單已播完');return}
  loadTrack(S.queue.shift())
 }
 let advancing=false
 function finish(){
  if(!want||advancing||loading||scrubbing())return
  advancing=true
- if(S.loop){music.currentTime=cue().start;safePlay()}
+ if(S.rotation)rotate()
+ else if(S.loop){music.currentTime=cue().start;safePlay()}
  else if(S.auto&&S.queue.length)nextSong()
  else stop()
  setTimeout(()=>advancing=false,80)
@@ -765,12 +807,15 @@ async function fire(id){
   await effect.play()
  }catch(e){if(v===fseq){stopFX();note('音效未能播放，請確認連線或音檔後再試')}}
 }
-function panic(){stopFX(false);stop();endListen()}
+function panic(){stopFX(false);if(S.rotation)endRotation();else stop();endListen()}
 function lights(){
  if(!S)return
  $('play').innerHTML=icon(want?'pause':'play',23);$('play').title=want?'暫停':'播放'
  $('state').textContent=loading?'載入中':failed?'點按重試':held?'音效中':want?'播放中':'待命';$('state').classList.toggle('on',want)
- $('loop').classList.toggle('on',S.loop)
+ $('loop').classList.toggle('on',!S.rotation&&S.loop)
+ $('loop').title=S.rotation?'歌單輪播中':'循環目前片段'
+ $('loop').setAttribute('aria-label',$('loop').title)
+ rotationLights()
  document.querySelectorAll('.pad[data-id]').forEach(b=>{
   const fx=b.parentNode.id==='sounds',active=b.dataset.id===(fx?fid:S.current)
   b.classList.toggle('current',active&&!fx);b.classList.toggle('playing',active&&(fx||want))
@@ -863,6 +908,171 @@ function timeline(){
  }
  wave($('timeline'),t,c,music.currentTime,seek,i=>seek(c.parts[i][1]))
  updateTime();lights()
+}
+
+// A running playlist has its own cursor and always stays within one list. The manual queue stays intact.
+const needsSource=t=>t?.id==='g1001'&&Math.abs(t.dur-256.58)<.08
+const usableSong=id=>!!get(id)&&!get(id).fx&&!needsSource(get(id))
+function unavailable(){
+ note('《特別的人》原檔有雜音，暫停使用，等待更換音源',4200)
+}
+function playlistChoices(){
+ const groups=new Map(), personal=[]
+ for(const t of tracks){
+  if(t.fx)continue
+  if(!groups.has(t.group))groups.set(t.group,[])
+  groups.get(t.group).push(t.id)
+ }
+ const make=(key,name,ids,kind)=>{
+  const songs=ids.filter(usableSong)
+  return {key,name,songs,kind,skipped:ids.some(id=>needsSource(get(id)))}
+ }
+ for(const [name,pads] of Object.entries(S.banks)){
+  if(groups.has(name))continue
+  personal.push(make('bank:'+name,name,pads.filter(Boolean).map(p=>p.id),'按鍵組'))
+ }
+ const custom=Object.entries(S.savedLists||{}).filter(([,ids])=>Array.isArray(ids)).map(([name,ids])=>make('saved:'+name,name,ids,'自訂歌單'))
+ const stars=make('favorites','我的收藏',S.favorites,'收藏')
+ return custom.concat([...groups.entries()].map(([name,ids])=>make('group:'+name,name,ids,'原歌單')),stars,personal)
+}
+function initRotation(){
+ const r=S.rotation
+ if(!Object.hasOwn(S.banks,S.bank))S.bank=Object.keys(S.banks)[0]||'直播常用'
+ if(!Array.isArray(S.playlistPins))S.playlistPins=['開場歌曲','抖音聊天背景音樂','抖音pk歌','抖音感謝暖心歌'].map(n=>'group:'+n)
+ const reference=r&&playlistChoices().find(l=>l.key===r.key)
+ if(!reference||!Array.isArray(r.ids)||!r.ids.length||!Number.isInteger(r.index)||r.ids[r.index]!==S.current||!r.ids.every(usableSong)||JSON.stringify(reference.songs)!==JSON.stringify(r.ids))S.rotation=null
+ $('allPlaylists').onclick=showPlaylists
+ $('exitRotation').onclick=endRotation
+}
+function upcoming(){
+ const r=S.rotation
+ if(!r)return S.queue
+ return [...r.ids.slice(r.index+1),...r.ids.slice(0,r.index+1)]
+}
+function nextAudio(){return get(upcoming().find(usableSong))}
+function startRotation(list){
+ unlockAudio()
+ if(S.rotation)return S.rotation.key===list.key?toggle():rotationLock()
+ if(!list.songs.length)return note('這份歌單目前沒有可播放的音樂')
+ S.rotation={key:list.key,name:list.name,ids:list.songs.slice(),index:0}
+ historyIDs=[];endListen();$('toast').hidden=true
+ loadTrack(list.songs[0],true,false)
+ if(list.skipped)note('已略過音源待換的《特別的人》')
+}
+function endRotation(){
+ if(!S.rotation)return
+ S.rotation=null;historyIDs=[];stop();render();save()
+}
+function rotationLock(){note('只輪播「'+S.rotation.name+'」，換歌單或插歌前請先結束輪播',2800)}
+function selectMusic(id){
+ if(!usableSong(id))return unavailable()
+ if(S.current===id)return toggle()
+ if(S.rotation)return rotationLock()
+ loadTrack(id)
+}
+function rotate(direction=1){
+ const r=S.rotation
+ if(!r)return
+ r.index=(r.index+direction+r.ids.length)%r.ids.length
+ loadTrack(r.ids[r.index],true,false)
+}
+function saveAsPlaylist(){
+ const ids=S.queue.filter(usableSong)
+ if(!ids.length)return note('請先把想播的音樂加入待播清單')
+ modal('儲存為輪播歌單','<label class="field">歌單名稱<input id="playlistName" maxlength="24" placeholder="例如　週五開場"></label><p class="hint">依待播順序儲存 '+ids.length+' 首，不會改變音樂鍵。</p>','儲存歌單',()=>{
+  const name=$('playlistName').value.trim()
+  if(!name||name in Object.prototype||playlistChoices().some(l=>l.name===name))return note('請換一個未使用的歌單名稱')
+  ;(S.savedLists??={})[name]=ids
+  S.playlistPins.unshift('saved:'+name)
+  save();closeBox();drawRotation();$('playlistKeys').scrollLeft=0;note('已加入歌單輪播 · '+name)
+ })
+}
+function drawRotation(){
+ const r=S.rotation,lists=playlistChoices()
+ const names=new Map(lists.map(x=>[x.key,x]))
+ const order=[...new Set([...S.playlistPins,...names.keys()])].filter(k=>names.get(k)?.songs.length)
+ if(r)order.splice(0,order.length,r.key)
+ const tray=$('playlistKeys')
+ const oldScroll=tray.scrollLeft
+ tray.replaceChildren()
+ for(const key of [...new Set(order)]){
+  const list=names.get(key),active=key===r?.key
+  if(!active&&!list)continue
+  const btn=document.createElement('button'),name=active?r.name:list.name
+  btn.className='playlistKey'+(active?' active':'')
+  btn.setAttribute('aria-pressed',String(active))
+  btn.dataset.list=key
+  btn.innerHTML='<i></i><span><b class="ellipsis">'+esc(name)+'</b><small></small></span>'
+  btn.querySelector('small').textContent=active?'第 '+(r.index+1)+' / '+r.ids.length+' 首 · 僅播此歌單':list.songs.length+' 首'
+  btn.title=name+' · '+(active?'點一下暫停或繼續':'從第 1 首依序循環')
+  btn.onclick=()=>active?toggle():startRotation(list)
+  tray.append(btn)
+ }
+ tray.scrollLeft=r?0:oldScroll
+ $('rotationStrip').classList.toggle('running',!!r)
+ $('exitRotation').hidden=!r
+ $('allPlaylists').hidden=!!r
+ $('insert').disabled=$('loop').disabled=!!r
+ $('insert').title=r?'結束輪播後可插歌':'插入下一首'
+ $('playlistHint').textContent=r?'下一首　'+(nextAudio()?.title||''):'點歌單，依序循環'
+ $('playlistHint').title=$('playlistHint').textContent
+ for(const b of tray.querySelectorAll('.playlistKey:not(.active) i'))b.innerHTML=icon('play',15)
+ rotationLights()
+}
+function rotationLights(){
+ const r=S.rotation,b=$('playlistKeys').querySelector('.active')
+ if(!r||!b)return
+ b.classList.toggle('playingList',want)
+ b.querySelector('i').innerHTML=icon(want?'pause':'play',16)
+ b.setAttribute('aria-label',(want?'暫停輪播 ':'繼續輪播 ')+r.name)
+}
+function showPlaylists(){
+ if(S.rotation)return rotationLock()
+ const lists=playlistChoices()
+ modal('歌單輪播','<input id="playlistSearch" type="search" placeholder="搜尋歌單或歌名" aria-label="搜尋歌單或歌名"><div class="playlistNote">點歌單從第一首開始循環，點圖釘放到最前面。</div><div id="playlistList"></div>')
+ const search=$('playlistSearch'),box=$('playlistList')
+ function display(){
+  box.replaceChildren()
+  const q=fold(search.value.trim())
+  for(const list of lists){
+   if(q&&!fold(list.name).includes(q)&&!list.songs.some(id=>fold(get(id).title).includes(q)))continue
+   const row=document.createElement('div'),on=S.playlistPins.includes(list.key),active=S.rotation?.key===list.key
+   row.className='row listChoice'+(active?' selectedChoice':'')
+   const pin=on?'取消固定':'固定到最前面'
+   row.innerHTML='<button class="listLaunch" '+(list.songs.length?'':'disabled')+'>'+icon(active&&want?'pause':'play',16)+'<span><b class="ellipsis">'+esc(list.name)+'</b><small class="ellipsis">'+list.kind+' · '+list.songs.length+' 首'+(list.skipped?' · 略過待換音源':'')+'　'+esc(list.songs.slice(0,3).map(id=>get(id).title).join('、'))+'</small></span></button><button class="pinList" title="'+pin+'" aria-label="'+pin+' '+esc(list.name)+'" aria-pressed="'+on+'"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="'+(on?'currentColor':'none')+'" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m14 3 7 7-3 1-4 4-.4 4L5 10.4l4-.4 4-4zM9 15l-6 6"/></svg></button>'
+   row.firstChild.onclick=()=>{closeBox();startRotation(list)}
+   row.lastChild.onclick=()=>{
+    S.playlistPins=on?S.playlistPins.filter(k=>k!==list.key):[list.key,...S.playlistPins]
+    save();drawRotation();$('playlistKeys').scrollLeft=0;display()
+   }
+   box.append(row)
+  }
+  if(!box.childElementCount)box.textContent='找不到符合的歌單'
+ }
+ search.oninput=display;display()
+}
+function rotationQueue(){
+ const r=S.rotation,list=upcoming(),box=$('queue')
+ box.replaceChildren()
+ $('queueLabel').textContent='輪播順序'
+ $('qcount').textContent=(r.index+1)+' / '+r.ids.length
+ $('manage').hidden=true
+ $('auto').innerHTML=icon('loop',15)+'結束輪播';$('auto').classList.add('on')
+ $('add').hidden=true
+ const intro=document.createElement('div')
+ intro.className='rotationNow ellipsis'
+ intro.textContent=r.name+' · '+get(S.current).title
+ box.append(intro)
+ list.forEach((id,i)=>{
+  const t=get(id),n=(r.index+i+1)%r.ids.length
+  const row=document.createElement('div')
+  row.className='row track rotationRow'
+  row.innerHTML='<span class="rotationNumber">'+pad(n+1)+'</span><button class="btitle" title="播放 '+esc(t.title)+'"><b>'+esc(t.title)+'</b><small><span>'+(!i?'下一首　':'')+(!n?'回到開頭　':'')+'</span>'+esc(t.artist||t.group)+'</small></button><small>'+clock(cue(t).end-cue(t).start)+'</small>'
+  row.querySelector('.btitle').onclick=()=>{unlockAudio();rotate(i+1)}
+  box.append(row)
+ })
+ box.scrollTop=0
+ warm(nextAudio())
 }
 
 const unit=1200
@@ -1243,7 +1453,7 @@ function drawPads(){
   const current=clamp(fx?S.fxPage:page,0,numPages-1)
   if(fx)S.fxPage=current;else page=current
   const name=fx?S.fxBank:S.bank,bank=fx?$('fxBank'):$('bank')
-  bank.innerHTML=[...(fx?soundBankNames():bankNames()),'＋ 新增按鍵組'].map(s=>`<option ${s===name?'selected':''}>${esc(s)}</option>`).join('')
+  bank.innerHTML=[...(fx?soundBankNames():Object.keys(S.banks)),'＋ 新增按鍵組'].map(s=>`<option ${s===name?'selected':''}>${esc(s)}</option>`).join('')
   $(fx?'fxBankName':'bankName').textContent=name
   $(fx?'fxPages':'pages').textContent=(current+1)+' / '+numPages
   $(fx?'fxPrev':'pgPrev').disabled=current===0;$(fx?'fxNext':'pgNext').disabled=current===numPages-1
@@ -1264,10 +1474,11 @@ function drawPads(){
     b.title=(p.label||t.title)+' · '+t.title+'　長按放開可編輯，拖到垃圾桶可清空此鍵'
     const detail=p.label===t.title?(cue(t).tag||t.artist||clock(t.dur)):t.title
     b.innerHTML=`<span class="symbol">${icon(p.symbol,29)}</span><span class="num" data-num="${pad(k+1)}"></span><b>${esc(p.label||t.title)}</b>${fx?'':`<span class="name">${esc(detail)}</span>`}`
+    if(needsSource(t)){b.classList.add('sourceWait');b.querySelector('.name').textContent='待換音源';b.title='《特別的人》等待更換音源'}
     if(fx&&i<12)warm(t)
    }
    b.oncontextmenu=e=>e.preventDefault()
-   b.onclick=()=>{if(!t||editing)return editPad(fx,k);unlockAudio();if(fx)fire(t.id);else if(S.current===t.id)toggle();else loadTrack(t.id)}
+   b.onclick=()=>{if(!t||editing)return editPad(fx,k);unlockAudio();if(fx)fire(t.id);else selectMusic(t.id)}
    if(t||editing)cfg.attachDrag(b,i,k)
    el.append(b)
   }
@@ -1280,19 +1491,27 @@ function moveSong(a,b){
  S.queue.splice(b,0,...S.queue.splice(a,1));save();queue()
 }
 function enqueue(id,first=false){
- if(first)S.queue.unshift(id);else S.queue.push(id)
+ if(needsSource(get(id)))return unavailable()
+ if(S.rotation)return rotationLock()
+ const list=S.queue
+ if(first)list.unshift(id);else list.push(id)
  save();queue();note((first?'下一首播放「':'已加入「')+get(id).title+'」')
 }
 function queue(){
+ if(S.rotation)return rotationQueue()
+ $('add').hidden=false
+ $('queueLabel').textContent='待播清單';$('manage').hidden=false
+ $('add').innerHTML=icon('plus',16)+'加入歌曲'
  $('qcount').textContent=S.queue.length
  $('auto').innerHTML=icon(S.auto?'ok':'minus',15)+'自動接播';$('auto').classList.toggle('on',S.auto)
  $('queue').innerHTML=S.queue.length?'':'<p class="blank">待播清單是空的</p>'
+ const firstPlayable=S.queue.findIndex(usableSong)
  S.queue.forEach((id,i)=>{
   const t=get(id),el=document.createElement('div')
   el.className='row track';el.dataset.pos=i
-  el.innerHTML=`<button class="grip" title="拖動排序，輕點可移動">${icon('grip',17)}</button><img src="${cover(t.art)}" alt=""><button class="btitle" title="立即播放 ${esc(t.title)}"><b>${esc(t.title)}</b><small>${!i?'<span>下一首</span>':''}${esc(t.artist||t.group)}</small></button><small>${clock(cue(t).end-cue(t).start)}</small><button title="移出清單">${icon('close',16)}</button>`
+  el.innerHTML=`<button class="grip" title="拖動排序，輕點可移動">${icon('grip',17)}</button><img src="${cover(t.art)}" alt=""><button class="btitle" title="立即播放 ${esc(t.title)}"><b>${esc(t.title)}</b><small>${needsSource(t)?'<span>待換音源 · 略過</span>':i===firstPlayable?'<span>下一首</span>':''}${esc(t.artist||t.group)}</small></button><small>${clock(cue(t).end-cue(t).start)}</small><button title="移出清單">${icon('close',16)}</button>`
   const [handle,play,remove]=el.querySelectorAll('button')
-  play.onclick=()=>{unlockAudio();S.queue.splice(i,1);loadTrack(id)}
+  play.onclick=()=>{if(!usableSong(id))return unavailable();unlockAudio();S.queue.splice(i,1);loadTrack(id)}
   remove.onclick=()=>{S.queue.splice(i,1);save();queue()}
   handle.onclick=e=>{if(!e.detail)moveMenu(i)}
   handle.onpointerdown=e=>{
@@ -1312,7 +1531,7 @@ function queue(){
   }
   $('queue').append(el)
  })
- warm(get(S.queue[0]))
+ warm(nextAudio())
 }
 function moveMenu(i){
  modal('移動「'+get(S.queue[i]).title+'」',`<div class="row wrap"><button class="sub" id="first">排到下一首</button><button class="sub" id="higher">往上移</button><button class="sub" id="lower">往下移</button></div>`)
@@ -1329,7 +1548,8 @@ async function init(){
  S.queue=S.queue.filter(id=>get(id)&&!get(id).fx)
  document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=icon(e.dataset.i);if(e.title)e.setAttribute('aria-label',e.title)})
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='desk')showDesk();else showLib(b.dataset.tab==='sounds')})
- installLayout();installSounds()
+ initRotation();installLayout();installSounds()
+ if(needsSource(get(S.current)))S.current=tracks.find(t=>usableSong(t.id))?.id||defaults().current
  $('bank').onchange=()=>{
   const name=$('bank').value
   if(name==='＋ 新增按鍵組'){drawPads();return nameBank([])}
@@ -1338,13 +1558,13 @@ async function init(){
  $('edit').onclick=()=>setEdit(false)
  $('pgNext').onclick=()=>{page++;drawPads()};$('pgPrev').onclick=()=>{page--;drawPads()}
  $('mix').onchange=()=>{stopFX();S.mix=$('mix').value;save();drawPads()}
- $('play').onclick=toggle;$('stop').onclick=stop;$('panic').onclick=panic;$('fxstop').onclick=()=>stopFX()
- $('prev').onclick=()=>{unlockAudio();if(historyIDs.length){S.queue.unshift(S.current);loadTrack(historyIDs.pop(),true,false)}else{music.currentTime=cue().start;updateTime()}}
+ $('play').onclick=toggle;$('stop').onclick=()=>S.rotation?endRotation():stop();$('panic').onclick=panic;$('fxstop').onclick=()=>stopFX()
+ $('prev').onclick=()=>{unlockAudio();if(S.rotation)return rotate(-1);if(historyIDs.length){S.queue.unshift(S.current);loadTrack(historyIDs.pop(),true,false)}else{music.currentTime=cue().start;updateTime()}}
  $('next').onclick=()=>{unlockAudio();nextSong()}
- $('loop').onclick=()=>{S.loop=!S.loop;save();lights();note(S.loop?'循環目前片段':'已關閉循環')}
- $('auto').onclick=()=>{S.auto=!S.auto;save();queue();note(S.auto?'播完自動接下一首':'播完後停止')}
- $('insert').onclick=()=>pick(false,'插歌 · 選擇下一首',t=>enqueue(t.id,true))
- $('add').onclick=()=>pick(false,'加入待播清單',t=>enqueue(t.id))
+ $('loop').onclick=()=>{if(S.rotation)return rotationLock();S.loop=!S.loop;save();lights();note(S.loop?'循環目前片段':'已關閉循環')}
+ $('auto').onclick=()=>{if(S.rotation)return endRotation();S.auto=!S.auto;save();queue();note(S.auto?'播完自動接下一首':'播完後停止')}
+ $('insert').onclick=()=>S.rotation?rotationLock():pick(false,'插歌 · 選擇下一首',t=>enqueue(t.id,true))
+ $('add').onclick=()=>S.rotation?rotationLock():pick(false,'加入待播清單',t=>enqueue(t.id))
  $('manage').onclick=manage;$('pack').onclick=()=>showLib(true)
  for(const [k,m] of [['level','mute'],['fxlevel','muteFX']]){
   let old=S[k]||80
@@ -1403,7 +1623,8 @@ function nameBank(ids){
  })
 }
 function manage(){
- modal('待播清單',`<button class="sub" id="saveq">儲存為按鍵組</button><label class="field">整組加入待播<select id="listname">${bankNames().map(x=>`<option>${esc(x)}</option>`).join('')}</select></label><button class="sub" id="appendq">加入清單末端</button><button class="sub red" id="clearq">清空待播清單</button>`)
+ modal('待播清單',`<button class="sub" id="saveList">儲存為輪播歌單</button><button class="sub" id="saveq">儲存為按鍵組</button><label class="field">整組加入待播<select id="listname">${bankNames().map(x=>`<option>${esc(x)}</option>`).join('')}</select></label><button class="sub" id="appendq">加入清單末端</button><button class="sub red" id="clearq">清空待播清單</button>`)
+ $('saveList').onclick=saveAsPlaylist
  $('saveq').onclick=()=>nameBank(S.queue)
  $('appendq').onclick=()=>{let n=$('listname').value,ids=S.banks[n]?.filter(p=>get(p?.id)).map(p=>p.id)||tracks.filter(t=>!t.fx&&t.group===n).map(t=>t.id);S.queue.push(...ids);save();queue();closeBox();note('已加入 '+ids.length+' 首')}
  $('clearq').onclick=()=>modal('清空待播清單？','<p class="hint">保留目前歌曲和已儲存的按鍵組。</p>','清空',()=>{S.queue=[];save();queue();closeBox()})
@@ -1429,9 +1650,9 @@ function editPad(fx,k,draft){
  mark()
  $('emptyPad').onclick=()=>{closeBox();(fx?soundLayout:musicLayout).clearSlot(k)}
  $('change').onclick=()=>{p.label=$('label').value;pick(fx,fx?'更換音效':'更換音檔',s=>editPad(fx,k,{...p,id:s.id,label:(fx||p.label===t.title)?(cue(s).tag||s.title):p.label}))}
- $('clip').onclick=()=>{p.label=$('label').value;trim(t,()=>editPad(fx,k,p))}
+ $('clip').onclick=()=>{if(!fx&&S.rotation)return rotationLock();if(needsSource(t))return unavailable();p.label=$('label').value;trim(t,()=>editPad(fx,k,p))}
 }
-function showDesk(){tab='desk';$('library').hidden=true;$('desk').hidden=false;navState();arrange()}
+function showDesk(){drawRotation();tab='desk';$('library').hidden=true;$('desk').hidden=false;navState();arrange()}
 function navState(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}
 function showLib(fx){
  tab=fx?'sounds':'songs';navState();$('library').hidden=false;$('desk').hidden=true
@@ -1471,7 +1692,8 @@ function browse(el,fx,action,onlyStars=false){
   let list=all.filter(t=>(!g.value||groupLabel(t)===g.value)&&(!onlyStars||S.favorites.includes(t.id))&&words.every(key=>index.get(t.id).includes(key)))
   if(onlyStars)list.sort((a,b)=>S.favorites.indexOf(a.id)-S.favorites.indexOf(b.id))
   const allBtn=el.querySelector('.appendAll')
-  if(allBtn)allBtn.onclick=()=>{S.queue.push(...list.map(t=>t.id));save();queue();note('已加入 '+list.length+' 首')}
+  if(allBtn)allBtn.disabled=!!S.rotation
+  if(allBtn)allBtn.onclick=()=>{const ids=list.map(t=>t.id).filter(usableSong);if(S.rotation)return rotationLock();S.queue.push(...ids);save();queue();note('已加入 '+ids.length+' 首')}
   showCount(list.length)
   body.innerHTML=list.length?'':onlyStars?'<div class="blank">這裡還沒有符合的收藏。<button class="sub" data-all>查看全部，點星號收藏</button></div>':'<div class="blank">沒有符合的音檔</div>'
   if(body.querySelector('[data-all]'))body.querySelector('[data-all]').onclick=()=>{g.value=q.value='';starFilter.click()}
@@ -1480,10 +1702,13 @@ function browse(el,fx,action,onlyStars=false){
    entry.className='row track'
    const duration=t.dur<10?t.dur.toFixed(1)+'s':clock(t.dur)
    entry.innerHTML=`${fx?`<span class="thumb">${icon('fx')}</span>`:`<img alt="" loading="lazy" src="${cover(t.art)}">`}<button class="btitle" title="${esc(t.hint||t.title)}"><b>${esc(t.title)}</b><small>${esc([cue(t).tag,groupLabel(t),t.hint||t.artist].filter(Boolean).join(' · '))}</small></button><small class="rowTime">${duration}</small><button data-a="star" data-star-id="${esc(t.id)}"></button>${action?'<button class="sub" data-a="choose">選擇</button>':`<button title="設定片段" data-a="trim">${icon('cut',17)}</button>${fx?`<button title="加入目前音效鍵組" class="sub pin" data-a="pin">${icon('plus',15)}加到按鍵</button>`:`<button title="插播到下一首" data-a="insert">${icon('insert')}</button><button title="加入待播" data-a="append">${icon('plus')}</button>`}`}<button class="sub" data-a="listen">${action?'試聽':'播放'}</button>`
+   if(needsSource(t)){entry.querySelector('[data-a=listen]').textContent='待換音源';entry.querySelector('.btitle small').textContent='音檔有雜音 · 暫停使用'}
    entry.onclick=e=>{
     const target=e.target.closest('button')
     if(!target)return
     const a=target.dataset.a
+    if(!fx&&S.rotation&&(a==='listen'||a==='trim'||a==='append'||a==='insert'))return rotationLock()
+    if(needsSource(t)&&a!=='star')return unavailable()
     if(action&&a==='listen')listen(t,target)
     else if(a==='choose'||(action&&!a)){endListen();closeBox();action(t)}
     else if(a==='star'){
@@ -1494,7 +1719,7 @@ function browse(el,fx,action,onlyStars=false){
     else if(a==='pin')pinSound(t)
     else if(a==='trim')trim(t,()=>{index.set(t.id,searchIndex(t));refresh()})
     else if(a==='insert'||a==='append')enqueue(t.id,a==='insert')
-    else{unlockAudio();if(fx)fire(t.id);else if(t.id===S.current)toggle();else loadTrack(t.id)}
+    else{unlockAudio();if(fx)fire(t.id);else selectMusic(t.id)}
    }
    body.append(entry)
   }
