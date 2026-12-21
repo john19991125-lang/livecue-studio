@@ -515,7 +515,7 @@ function cover(num){
 
 let live=false,activeHash='',preloadJob=0
 async function cloudFile(path,start,size){
- if(!/^(catalog-v1|lc\d+)\.bin$/.test(path))throw Error('音訊路徑有誤')
+ if(!/^(catalog-v[12]|lc\d+)\.bin$/.test(path))throw Error('音訊路徑有誤')
  const cacheKey='lc1:'+path+':'+(start??'index')
  let data=await storage(cacheKey).catch(()=>null)
  if(data){
@@ -531,7 +531,7 @@ async function cloudFile(path,start,size){
    if(res.status===200&&range)raw=raw.slice(start,start+size)
    if(range&&raw.byteLength!==size)throw Error('音訊不完整')
    let bytes=await unlock(raw)
-   storage(cacheKey,raw).catch(()=>{})
+   await storage(cacheKey,raw).catch(()=>{})
    return bytes
   }finally{clearTimeout(timeout)}
  }
@@ -540,7 +540,16 @@ async function cloudFile(path,start,size){
 async function cloudCatalog(hash){
  activeHash=hash
  remoteKey=await crypto.subtle.importKey('raw',Uint8Array.from(hash.match(/../g),s=>parseInt(s,16)),'AES-GCM',false,['decrypt'])
- const list=JSON.parse(new TextDecoder().decode(await cloudFile('catalog-v1.bin')))
+ let catalog
+ try{catalog=await cloudFile('catalog-v2.bin')}
+ catch(e){
+  if(navigator.onLine)throw e
+  const legacy=await storage('lc1:catalog-v1.bin:index')
+  if(!legacy)throw e
+  catalog=await unlock(legacy)
+  note('離線使用先前的曲庫，連網重新開啟即可更新',4200)
+ }
+ const list=JSON.parse(new TextDecoder().decode(catalog))
  if(!Array.isArray(list)||list.length!==439)throw Error('曲庫不完整')
  live=true;built=true;remote=true
  return list
@@ -816,8 +825,13 @@ function defaults(){
  return {current:songs[0],queue:[1,2,3,4,5,11].map(i=>songs[i]),clips:{},favorites:(remember('sound-pocket.favorites.v1',[])||[]).filter?.(get)||[],mix:'mix',level:75,fxlevel:85,auto:true,loop:false,bank:'直播常用',banks:{'直播常用':songs.map((id,i)=>({id,label:padNames[i],symbol:symbols[i],color:i}))},fx:sounds.map((id,i)=>({id,label:built||remote?['掌聲歡呼','大笑','叮咚','尷尬','勝利','轉場'][i]:fxNames[i],symbol:fxSymbols[i],color:[2,1,6,4,3,9][i]}))}
 }
 function cue(t=get(S.current)){
- const c=S.clips[t.id]||{},start=clamp(c.start,0,t.dur-.1),end=clamp(c.end||t.dur,start+.1,t.dur)
- return {start,end,parts:c.parts||t.parts,tag:c.tag||'',manual:!!c.manual}
+ const c=S.clips[t.id]||{},older=t.priorDur&&c.edition!==t.edition
+ const fullEnd=older&&c.end>=t.priorDur-.06
+ const start=clamp(older&&c.start>=t.dur-.1?0:c.start,0,t.dur-.1)
+ const end=clamp(fullEnd?t.dur:c.end||t.dur,start+.1,t.dur)
+ let parts=older&&!c.manual?t.parts:(c.parts||t.parts)
+ if(older&&c.manual)parts=parts.filter(p=>p[1]<t.dur)
+ return {start,end,parts:parts.length?parts:t.parts,tag:c.tag||'',manual:!!c.manual,edition:t.edition}
 }
 function unlockAudio(){
  if(!ctx&&!native&&window.AudioContext){
@@ -1043,6 +1057,11 @@ function initRotation(){
  S.playlistPins=Array.from({length:4},(_,i)=>valid.has(saved[i])&&saved.indexOf(saved[i])===i?saved[i]:null)
  S.fixedPlaylists=true
  const reference=r&&playlistChoices().find(l=>l.key===r.key)
+ // Restore the cursor in a rotation that previously skipped the quarantined track.
+ if(reference&&Array.isArray(r.ids)&&r.ids[r.index]===S.current&&reference.songs.includes('g1001')
+  &&JSON.stringify(reference.songs.filter(id=>id!=='g1001'))===JSON.stringify(r.ids)){
+  r.ids=reference.songs.slice();r.index=r.ids.indexOf(S.current)
+ }
  if(!reference||!Array.isArray(r.ids)||!r.ids.length||!Number.isInteger(r.index)||r.ids[r.index]!==S.current||!r.ids.every(usableSong)||JSON.stringify(reference.songs)!==JSON.stringify(r.ids))S.rotation=null
  $('allPlaylists').onclick=()=>showPlaylists()
  $('arrangeLists').onclick=()=>showPlaylists(true)
