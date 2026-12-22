@@ -353,6 +353,10 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
  #reservePanel button{flex:auto;font-size:12px;padding:2px}
  #reserveTimeline .bars button{min-width:37px}
 }
+
+#reservePanel #reserveDJ{width:100%;margin-top:7px;font-size:13px;background:#254465;color:#d7ebff;border:1px solid #47719b;white-space:normal}
+#queue.canReserve .rotationItem .rotationRow{padding-right:57px}
+@container(max-width:150px){#queue.canReserve .rotationItem .rotationRow{padding-right:43px}#queue.canReserve .reserveSong{font-size:11px;padding:2px;min-width:32px}}
 .deskTransfer{display:grid;gap:12px;border:1px solid #465538;background:linear-gradient(112deg,#272f22,#202523 75%);border-radius:14px;padding:16px}
 .deskTransfer h3{display:flex;align-items:center;gap:9px;color:var(--lime);font-size:17px}
 .deskTransfer .hint{color:#c3c9bf}
@@ -907,41 +911,16 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 #dj b{font-size:14px;font-weight:800;letter-spacing:-.5px}
 #dj.on,.transport #next.waitingBeat{color:var(--lime);border-color:#72954e;background:#2b3d24}
 #dj.blending{background:linear-gradient(90deg,#547337 var(--mix,0%),#26361e var(--mix,0%))}
-#djPanel{display:grid;gap:13px;min-width:0}
-#djPanel>*{min-width:0}
-#djPair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
-#djPair>div{padding:11px 14px;background:#1c2932;color:#9edaff;border:1px solid #334959;border-radius:12px;min-width:0}
-#djPair>div:last-child{background:#222f20;color:var(--lime);border-color:#3f542f}
-#djPair small,#djPair span{display:block;font-size:12px;font-weight:550}
-#djPair b{display:block;font-size:17px;color:white;margin:3px 0}
-#djPair i{font:22px system-ui;color:#929baa}
-#djModes{display:flex;gap:5px;flex-wrap:wrap}
-#djPanel button:not(.primary){background:#262a32;border:1px solid #404651;font-size:14px;min-height:38px;padding:6px 11px;color:#d4dae4}
-#djModes button{flex:1}
-#djPanel button[aria-pressed=true]{color:var(--lime);background:#314025;border-color:#93b65c}
-#djPanel .hint{margin:0;font-size:13px;color:#b4bdcb;line-height:1.6}
-.djOptions{display:grid;gap:10px}
-.djOptions:not(:has(.row:not([hidden]))){display:none}
-#djSeconds{min-width:50px;flex:1;touch-action:pan-y;height:28px}
-#djPanel output{font-variant-numeric:tabular-nums;color:var(--lime)}
-#djLength{min-width:54px;text-align:right}
-#djEntry:not(:empty){border-block:1px solid #363d45;padding:13px 0}
-#djWave{margin:10px 0}
-#djWave .rail{height:41px}
-#djWave .bars button{min-width:0;min-height:25px;font-size:12px;padding:2px;color:var(--t);overflow:hidden;background:#242931;border:0;border-top:2px solid var(--t)}
-#djPanel .djNudge{flex-wrap:wrap}
-#djPanel .djNudge button{min-height:34px;font-size:13px;flex:1;padding:4px}
 #djCalibration summary{cursor:pointer;color:#c8def5;font-weight:600;font-size:14px}
 .djBeatRow{margin:10px 0;display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px}
 #djPanel .djBeatRow button{font-size:13px;padding:4px 8px}
 .djBeatRow input{width:86px;font-size:16px}
 .djBeatRow strong{width:16px;color:var(--lime)}
 .djBeatRow span{color:#b1b9c6;margin-right:6px}
-.djActions{position:sticky;bottom:-1px;background:#1a1c20;padding-block:3px;z-index:1}
 @media(max-width:1170px){.transport{gap:5px}#dj{gap:3px;padding:4px 6px}}
 @media(max-width:820px){.transport{gap:3px}}
 @media(max-width:740px){#dj{padding:3px;font-size:12px}.transport #insert i,.transport #next i{display:none}}
-@media(max-width:400px){#dj{gap:1px;padding:2px}#dj b{font-size:12px}#djPanel{gap:10px}#djPair{gap:5px}#djPair>div{padding:8px}#djPair b{font-size:14px}#djPair span{font-size:11px}#djPanel #djModes button{font-size:13px;padding:4px;flex:1 0 27%}#djPanel .djNudge button{font-size:12px}#djGrid strong{font-size:13px}}
+@media(max-width:400px){#dj{gap:1px;padding:2px}#dj b{font-size:12px}#djGrid strong{font-size:13px}}
 @media(max-width:365px){#dj span{display:none}.transport #play{min-width:37px;width:37px;height:37px}.transport{gap:1px}}
 @container(max-width:450px){.customDesk .transport #next i,.customDesk .transport #insert i{display:none}}
 @container(max-width:350px){.customDesk #dj span{display:none}}
@@ -951,6 +930,98 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 #djBeats i:first-child.beatOn{background:var(--lime);border-color:#d2fb98;box-shadow:0 0 9px #cbff7a6b}
 @media(max-width:420px){#djBeats{gap:3px}#djBeats i{width:8px;height:8px}#djPanel #djGrid button{padding:4px 7px;font-size:13px}}
 @media(max-width:345px){#djGrid strong{display:none}#djBeats{margin-right:auto}}
+#djStatus{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;padding:7px 12px;border-radius:10px;background:#222e23;border:1px solid #415836;font-size:14px;color:#d9ffa2;font-variant-numeric:tabular-nums}
+#djCancel{min-height:32px;background:#364531;font-size:13px;padding:3px 8px}
+#djMessage{overflow-wrap:anywhere}
+#modal:has(#djPanel){width:min(680px,96vw);max-height:96dvh}
+#modal:has(#djPanel) .body{padding:12px 18px 0;display:block}
+#modal:has(#djPanel) .head{padding:8px 17px}
+#djPanel,#djPair,.djOptions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+#djPanel>*{min-width:0}
+#djModes,.djButtons,.djNudge{display:flex;gap:6px}
+#djPanel button:not(.primary){background:#262a32;border:1px solid #404651;font-size:14px;min-height:36px;padding:4px 9px;color:#d4dae4}
+#djModes button{flex:auto}
+#djPanel button[aria-pressed=true]{color:var(--lime);background:#314025;border-color:#93b65c}
+#djPanel .hint{margin:0;font-size:13px;color:#c2cbd6;line-height:1.5}
+.djOptions:not(:has(.row:not([hidden]))){display:none}
+.djOptions{font-size:14px;padding-inline:3px;gap:5px}
+#djSeconds{min-width:50px;flex:1;touch-action:pan-y;height:26px}
+#djPanel output{font-variant-numeric:tabular-nums;color:var(--accent,var(--lime))}
+#djLength{min-width:54px;text-align:right}
+.djLane{--accent:#95d6ff;background:#192732;border:1px solid #38566b;border-radius:13px;padding:10px 14px}
+#djEntry{--accent:var(--lime);background:#1f2a20;border-color:#425932}
+.djTrack,.djPoint{display:flex;align-items:center;gap:8px;font-size:15px}
+.djTrack b{font-size:14px;font-weight:800;background:var(--accent);color:#101920;border-radius:6px;padding:2px 7px}
+.djTrack strong{color:var(--accent);white-space:nowrap}
+.djTrack span{flex:1;font-weight:650}
+.djTrack select{width:100%;padding:2px 6px;font-size:16px;border:1px solid #566d48;border-radius:6px;background:#2d392b;overflow:hidden;text-overflow:ellipsis}
+.djPoint{justify-content:space-between;margin:2px 0 4px;font-size:18px;font-weight:650}
+.djPoint span,.djTrack small{white-space:nowrap;font-size:12px;font-weight:500;color:#c1cbd1;font-variant-numeric:tabular-nums}
+.djPoint span.late{color:#ffac86}
+.djRail .rail{height:42px;min-height:38px;margin:6px 2px;background:#0b101650}
+.djRail .needle,.djRail .needle:before{background:var(--accent)}
+.djCursor,.djSpan{position:absolute;top:0;bottom:0;pointer-events:none}
+.djCursor{border-left:2px dashed white;filter:drop-shadow(0 1px 1px #000);z-index:1}
+.djSpan{background:var(--accent);opacity:.42}
+.djRail .bars{flex-wrap:wrap}
+#djPanel .djRail .bars button{min-width:38px;min-height:27px;font-size:13px;padding:2px;color:var(--t);overflow:hidden;background:#161d24;border:0;border-top:2px solid var(--t)}
+#djPanel .djRail .bars button[aria-pressed=true]{background:var(--t);color:#10181b;font-weight:700}
+#djPanel .djNudge{margin-top:6px;gap:5px}
+#djPanel .djNudge button{flex:auto;font-size:13px;min-height:31px;padding:3px 5px;background:#ffffff08;border-color:#ffffff24}
+#djSettings{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap}
+#djSettings label{display:flex;align-items:center;gap:4px;font-size:14px}
+#djSettings input[type=checkbox]{width:16px;height:16px}
+#djCalibration[open]{width:100%}
+#djCalibration label{margin-top:5px}
+.djActions{position:sticky;bottom:-1px;background:#1a1c20;padding:8px 0 12px;z-index:2;border-top:1px solid #3b414c}
+#djAdvice{font-size:16px;font-weight:700;display:flex;align-items:baseline;gap:3px 8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+#djAdvice span:first-child{color:#95d6ff}
+#djAdvice span:nth-child(2){color:var(--lime)}
+#djAdvice small{margin-left:auto;color:#e1e6ee;font-weight:500}
+#djPreviewStatus{font-size:13px;color:#f5cfa0;margin:4px 0 7px;font-variant-numeric:tabular-nums}
+#djPanel .djButtons button{flex:1;min-height:42px;font-size:15px;font-weight:650}
+#djPanel #djPreview{background:#213a4e;border-color:#49718c;color:#b6dfff}
+@media(max-width:570px){
+ #modal:has(#djPanel) .body{padding:9px 9px 0}
+ #modal:has(#djPanel) .head{padding:4px 10px}
+ #djPanel,#djPair{gap:7px}
+ #djModes{gap:4px;flex-wrap:wrap}
+ #djPanel #djModes button{min-height:34px;font-size:13px;padding:3px}
+ .djLane{padding:7px 8px}
+ .djTrack{gap:5px;font-size:14px}
+ .djPoint{font-size:16px}
+ #djPanel .djNudge button{padding:3px 2px;font-size:12px}
+ #djPanel .djButtons button{padding:3px;font-size:14px}
+ #djAdvice{font-size:15px;justify-content:center}
+ #djAdvice small{width:100%;margin:0;text-align:center}
+ .djActions{padding:6px 0 9px}
+ #djPreviewStatus{font-size:12px;line-height:1.4}
+ #djSettings label,#djCalibration summary{font-size:13px}
+}
+@media(max-width:370px){
+ #djPanel #djModes button{font-size:12px;padding:2px 1px}
+ #djPanel .djNudge{gap:3px}
+ .djTrack small{display:none}
+ #djPanel .djButtons button{font-size:13px}
+ .djPoint span{font-size:11px}
+}
+#djPanel .djButtons button{flex-direction:column;gap:1px;line-height:1.15;min-height:48px}
+#djPanel .djButtons small{font-size:11px;opacity:.86;font-weight:500;font-variant-numeric:tabular-nums}
+#djPanel .djRail .bars button,#reserveTimeline .bars button{transition:none}
+#djSettings{align-items:center}
+#djSettings details{padding:0;margin:0}
+#djSettings summary{padding:0}
+@media(max-width:510px){
+ .djTrack{display:grid;grid-template-columns:auto 1fr auto;gap:4px 6px}
+ .djTrack span{grid-area:2/1/3/-1;min-width:0;font-size:15px}
+ .djTrack small{grid-area:1/3/2/4;display:block}
+ .djTrack select{font-size:16px;height:30px}
+ .djPoint{margin-top:3px}
+ .djLane{padding:6px 8px}
+ .djRail .rail{height:38px}
+ #djSettings{justify-content:space-between;gap:4px}
+}
+#djPanel .djButtons small{color:inherit}
 </style>
 </head>
 <body>
@@ -976,7 +1047,7 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 <div class="volume"><button id="mute" title="音樂靜音" data-i="vol"></button><span class="fader" title="左右滑動調整音樂音量"><input type="range" aria-label="音樂音量" id="level"></span><small id="percent"></small></div>
 <button id="panic"><i data-i="stop"></i>全停</button>
 </div></section>
-
+<div id="djStatus" hidden><span id="djMessage"></span><button id="djCancel">取消銜接</button></div>
 </div></div>
 <div id="desk">
 <div id="pads">
@@ -1615,7 +1686,7 @@ function bindVolume(key,mute){
  }
  bar.oncontextmenu=e=>e.preventDefault()
 }
-function quiet(){cancelDJ();want=false;held=false;music.pause();lights()}
+function quiet(keep=false){cancelDJ(keep);want=false;held=false;music.pause();lights()}
 function safePlay(fresh=false){
  let version=seq
  want=true;held=false
@@ -1629,7 +1700,7 @@ function toggle(){
  if(want&&parked?.autoReturn)return returnToList()
  if(loading){want=!want;lights();return}
  if(failed){loadTrack(S.current,true,false,seekAfter);return}
- if(want||!music.paused)quiet();else safePlay()
+ if(want||!music.paused)quiet(true);else safePlay()
 }
 async function loadTrack(id,play=true,savePrevious=true,position){
  const t=get(id)
@@ -1684,7 +1755,7 @@ function nextSong(){
 }
 let advancing=false
 function finish(){
- if(!want||advancing||loading||scrubbing())return
+ if(audition?.suspended||!want||advancing||loading||scrubbing())return
  advancing=true
  if(S.rotation)rotate()
  else if(parked?.autoReturn){
@@ -1710,7 +1781,7 @@ async function fire(id){
   let src=urlFor(t);if(typeof src!=='string')src=await src
   if(v!==fseq)return
   fxMode=S.mix
-  if(fxMode==='hold'&&want){cancelDJ();held=true;music.pause()}
+  if(fxMode==='hold'&&want){cancelDJ(true);held=true;music.pause()}
   else if(held&&want)safePlay()
   volume();effect.src=src;effect.currentTime=cue(t).start
   await effect.play()
@@ -1849,13 +1920,15 @@ function returnIsNext(){
  return parked?.autoReturn&&(parked.reserved!=null||!parked.inserts||!S.auto)
 }
 function djTarget(manual=false){
- if(S.rotation)return get(S.rotation.ids[(S.rotation.index+1)%S.rotation.ids.length])
+ if(S.rotation)return get(S.rotation.ids[rotationNext(S.rotation)])
  if(returnIsNext())
   return get(parked.rotation.ids[parked.reserved??parked.rotation.index])
  if(!manual&&(S.loop||!S.auto))return
  return get(upcoming().find(usableSong))
 }
 function djPoint(t){
+ const pick=activePick()
+ if(pick&&t===get(pick.rotation.ids[pick.reserved]))return pick.startAt
  if(returnIsNext()&&t===get(parked.rotation.ids[parked.reserved??parked.rotation.index]))
   return parked.reserved!=null?parked.startAt:parked.position
  const entry=S.beatEdits?.[t.id]?.entry
@@ -1865,13 +1938,12 @@ function alignBeat(beat,at,step=1,backwards=false){
  const period=60/beat.bpm*step
  return beat.anchor+(backwards?Math.floor:Math.ceil)((at-beat.anchor)/period+(backwards?1:-1)*1e-6)*period
 }
-function djMethod(prev,t){
- const mode=djPrefs().mode,a=beatOf(prev),b=beatOf(t)
+function djMethod(prev,t,mode=djPrefs().mode){
+ const a=beatOf(prev),b=beatOf(t)
  const compatible=a&&b&&Math.abs(a.bpm/b.bpm-1)<=.08
  const certain=a&&b&&Math.min(a.confidence,b.confidence)>=.72
  if(mode==='smart')return !certain?'fade':compatible?'sync':'cut'
  if(mode==='sync'&&!compatible)return a?'cut':'fade'
- if(mode==='cut'&&!a)return 'fade'
  return mode
 }
 function djStart(t,method){
@@ -1881,28 +1953,54 @@ function djStart(t,method){
  const near=b.anchor>=inc.start&&b.anchor-inc.start<2?b.anchor:alignBeat(b,inc.start)
  return near>=inc.start&&near<inc.end-.18?near:inc.start
 }
-function djPlan(t,manual){
- if(!t||t.id===S.current||!usableSong(t.id)||!want||held||failed||loading)return
- const {mode,grid,seconds}=djPrefs()
- if(mode==='off')return
- const prev=get(S.current),a=beatOf(prev),b=beatOf(t),out=playbackCue(),inc=cue(t)
- const method=djMethod(prev,t),custom=djPoint(t),entry=djStart(t,method)
- const end=(entry<inc.start||entry>=inc.end)?t.dur:inc.end
- const rate=method==='sync'?a.bpm/b.bpm:1
- let length=Math.min(seconds,(out.end-out.start)*.45,(end-entry)*.45/rate)
- if(method==='sync')length=Math.max(1,Math.floor(length*a.bpm/60))*60/a.bpm
+// Draft, preview and live decks all use the same resolved A/B points and duration.
+let scheduledDJ=null, lastDJ=null
+function pairPlan(t,prefs,exit,entry,manual=false){
+ if(!t||!usableSong(t.id)||prefs.mode==='off')return
+ const {mode,grid,seconds}=prefs,prev=get(S.current),a=beatOf(prev),b=beatOf(t),out=playbackCue(),inc=cue(t)
+ let method=djMethod(prev,t,mode)
+ entry=entry??djStart(t,method)
+ const until=(entry<inc.start||entry>=inc.end)?t.dur:inc.end
+ let rate=method==='sync'?a.bpm/b.bpm:1
+ let length=Math.min(seconds,(out.end-out.start)*.45,(until-entry)*.45/rate)
+ if(method==='sync')length=Math.floor(length*a.bpm/60)*60/a.bpm
  if(method==='cut')length=0
- const now=music.currentTime,earliest=now+.115
- let at=manual?now:out.end-length
- if(method!=='fade'){
-  at=manual?alignBeat(a,earliest,grid):alignBeat(a,out.end-length-.018,grid,true)
-  if(!manual&&at<out.start+.15)at=alignBeat(a,out.end-length-.018,1,true)
-  if(at<out.start+.1||at>=out.end-.01)return
-  if(!manual&&at<now-.07)return
+ const now=music.currentTime
+ let at=exit??(manual?now:Math.max(out.start,out.end-length-.04))
+ if(exit==null&&a&&method!=='fade'){
+  at=manual?alignBeat(a,now+.115,grid):alignBeat(a,at,grid,true)
+  if(!manual&&at<out.start+.1)at=alignBeat(a,out.end-length-.04,1,true)
+  if(at<out.start||at>out.end-.03)at=manual?now:Math.max(out.start,out.end-length-.04)
  }
- if(length>0)length=Math.min(length,out.end-Math.max(at,now)-.018,(end-entry)*.45/rate)
- if(length<.12&&method!=='cut')return
- return {t,method,entry,at,length,rate,manual,version:seq,end:out.end,point:custom}
+ length=Math.min(length,out.end-at-.02)
+ if(length<.12){method='cut';length=0;rate=1}
+ return {prev,t,method,entry,at,length,rate,manual,version:seq,end:out.end,until,point:djPoint(t),grid}
+}
+function djPlan(t,manual){
+ if(!t||t.id===S.current&&!activePick()||!want||held||failed||loading)return
+ const plan=pairPlan(t,djPrefs(),null,null,manual)
+ if(plan&&!manual&&plan.method!=='fade'&&plan.at<music.currentTime-.1)return
+ return plan
+}
+function clearSchedule(){
+ if(!scheduledDJ)return
+ scheduledDJ=null
+ cancelArm();djIndicator()
+}
+function displayDJ(){
+ const el=$('djStatus')
+ if(!el)return
+ if(lastDJ&&(lastDJ.version+1!==seq||performance.now()>=lastDJ.expires))lastDJ=null
+ const p=blend||scheduledDJ||armed||lastDJ
+ el.hidden=!p
+ if(!p)return
+ const active=p===blend||p===lastDJ
+ const left=Math.max(0,Math.ceil(p.at-music.currentTime))
+ const state=active?(p===blend?'銜接中':'已銜接'):!want?'已排定':!left?'準備中':left+' 秒後'
+ const describe=t=>t.title+(p.prev.title===p.t.title&&t.artist?'（'+t.artist+'）':'')
+ const msg=state+' · '+transitions[p.method]+'　'+describe(p.prev)+' '+djReadout(p.actual??p.at)+' → '+describe(p.t)+' '+djReadout(p.entry)
+ if($('djMessage').textContent!==msg)$('djMessage').textContent=msg
+ $('djCancel').hidden=!scheduledDJ
 }
 function resetGain(node,value){
  if(!node)return
@@ -1931,8 +2029,10 @@ function cancelArm(){
  if(!armed)return
  armed=null;djIndicator()
 }
-function cancelDJ(){
- cancelArm();clearMix();resetTempo()
+function cancelDJ(keep=false){
+ if(audition)endAudition(false)
+ if(!keep){scheduledDJ=null;lastDJ=null}
+ cancelArm();clearMix();resetTempo();djIndicator()
 }
 function stageTransition(plan){
  const ticket=++stageSerial
@@ -1940,7 +2040,8 @@ function stageTransition(plan){
  function unavailable(){
   if(armed!==plan)return
   cancelArm();djUnavailable=seq
-  if(plan.manual)note('下一首未能預載，請檢查連線或再按一次切歌')
+  if(scheduledDJ===plan)clearSchedule()
+  if(plan.manual||plan.timed)note('下一首未能預載，請檢查連線或再按一次切歌')
  }
  const prepare=src=>{
   if(armed!==plan||ticket!==stageSerial)return
@@ -1964,7 +2065,9 @@ function advanceDJ(){
  else nextSong()
 }
 function launchDJ(plan){
- armed=null
+ if(audition)endAudition(false)
+ scheduledDJ=null;armed=null
+ plan.actual=music.currentTime
  launching=plan
  try{advanceDJ()}finally{launching=null;djIndicator()}
 }
@@ -1975,6 +2078,7 @@ function swapDecks(){
 // Some mobile browsers only allow the original, user-activated element to play.
 function retryFirstDeck(){
  if(!blend)return false
+ lastDJ=null
  const entry=blend.entry
  clearMix();resetTempo();swapDecks()
  resetGain(standbyGain,0);resetGain(deckGain,1);setDeckVolumes()
@@ -1994,6 +2098,8 @@ function beginBlend(){
  const m=blend
  if(!m||m.started!=null)return
  m.started=music.currentTime
+ m.actual=standby.currentTime
+ lastDJ={...m,expires:performance.now()+1000*(m.length+5)}
  m.length=Math.min(m.length,m.end-standby.currentTime-.01)
  if(m.length<.08||standby.paused){clearMix();resetTempo();return}
  if(m.rate!==1)tempoRecovery={rate:m.rate,at:m.started+m.length*m.rate}
@@ -2027,15 +2133,18 @@ function mixTick(){
 }
 let djUnavailable=-1
 function djTick(){
- if(!S)return
- if($('modal').open&&$('djPanel'))showPulse()
+ if(!S||audition?.suspended)return
+ if($('modal').open&&$('djPanel'))panelClock()
  if(blend||tempoRecovery)mixTick()
- if(blend||!want||held||loading||failed||scrubbing()||advancing||music.paused||djPrefs().mode==='off')return
+ if(blend||scheduledDJ||armed||lastDJ)displayDJ()
+ if(blend||!want||held||loading||failed||scrubbing()||advancing||music.paused)return
  const now=music.currentTime
- if(!armed&&(djUnavailable===seq||playbackCue().end-now>16))return
- if(armed&&(armed.version!==seq||armed.t!==djTarget(armed.manual)||armed.point!==djPoint(armed.t)))cancelArm()
+ const stale=p=>p.version!==seq||p.t!==djTarget(p.manual||p.timed)||p.point!==djPoint(p.t)
+ if(scheduledDJ&&stale(scheduledDJ))clearSchedule()
+ if(armed&&stale(armed))cancelArm()
  if(!armed){
-  const plan=djPlan(djTarget(),false)
+  if(!scheduledDJ&&(djPrefs().mode==='off'||djUnavailable===seq||playbackCue().end-now>16))return
+  const plan=scheduledDJ||djPlan(djTarget(),false)
   if(!plan||now<plan.at-8)return
   stageTransition(plan)
  }
@@ -2044,13 +2153,17 @@ function djTick(){
  // A late download must not replace a beat cut with an arbitrary off-beat jump.
  if(p.src&&(standby.error||standby.readyState<2&&performance.now()-p.requested>4200)){
   cancelArm();djUnavailable=seq
-  if(p.manual)advanceDJ()
+  if(p.timed){clearSchedule();note('預載失敗，已取消銜接，保留預點')}
+  else if(p.manual)advanceDJ()
   return
  }
  if(!p.src||standby.readyState<2||standby.seeking){
-  if(now-p.at>.055&&p.method!=='fade'){
+  if(p.timed&&now-p.at>.18){
+   clearSchedule();djUnavailable=seq;note('未能及時載入，已取消銜接，保留預點');return
+  }
+  if(!p.timed&&now-p.at>.055&&p.method!=='fade'){
    const beat=beatOf(get(S.current))
-   if(beat)p.at=alignBeat(beat,now+.07,djPrefs().grid)
+   if(beat)p.at=alignBeat(beat,now+.07,p.grid)
   }
   return
  }
@@ -2058,9 +2171,17 @@ function djTick(){
 }
 function djNext(){
  unlockAudio()
+ if(scheduledDJ){
+  const prev=scheduledDJ
+  clearSchedule()
+  if(want&&prev.t===djTarget(true)){
+   const plan=pairPlan(prev.t,prev.prefs,null,prev.entry,true)
+   if(plan){stageTransition(plan);return}
+  }
+ }
  if(armed?.manual){cancelArm();note('已取消這次銜接');return}
  const plan=djPlan(djTarget(true),true)
- if(!plan||djUnavailable===seq)return djPrefs().mode==='off'?nextSong():advanceDJ()
+ if(!plan||djUnavailable===seq)return djPrefs().mode==='off'&&!activePick()?nextSong():advanceDJ()
  if(blend)clearMix()
  resetTempo()
  stageTransition(plan)
@@ -2069,11 +2190,12 @@ function djIndicator(){
  const btn=$('dj')
  if(!btn||!S)return
  const prefs=djPrefs()
- btn.classList.toggle('on',prefs.mode!=='off')
+ displayDJ();updatePickNote()
+ btn.classList.toggle('on',prefs.mode!=='off'||!!scheduledDJ||!!armed)
  btn.classList.toggle('blending',!!blend)
  if(!blend)btn.style.removeProperty('--mix')
- btn.title='DJ 銜接 · '+transitions[prefs.mode]
- btn.querySelector('span').textContent=blend?'銜接中':armed?.manual?'等拍':({off:'銜接',smart:'智慧',cut:'卡點',sync:'接拍',fade:'淡化'})[prefs.mode]
+ btn.title='DJ 銜接 · '+transitions[(blend||scheduledDJ||armed)?.method||prefs.mode]
+ btn.querySelector('span').textContent=blend?'銜接中':scheduledDJ?'已排定':armed?.manual?'等拍':({off:'銜接',smart:'智慧',cut:'卡點',sync:'接拍',fade:'淡化'})[prefs.mode]
  $('next').classList.toggle('waitingBeat',!!armed?.manual)
  $('next').title=armed?.manual?'取消銜接':'切歌'
  $('next').setAttribute('aria-label',$('next').title)
@@ -2092,107 +2214,205 @@ function djChange(fields){
  save();djIndicator()
 }
 function editBeat(t,values){
+ if(audition)endAudition()
  const map=S.beatEdits??={}
  const edit=map[t.id]={...map[t.id],...values}
  for(const key of Object.keys(edit))if(edit[key]==null)delete edit[key]
  if(!Object.keys(edit).length)delete map[t.id]
  cancelArm();save()
 }
+let djDraft=null,audition=null
+function djLane(side){
+ const out=side==='A',id=out?'djOut':'dj',text=out?'這首切出':'下首進歌'
+ return `<div class="djLane" id="${out?'djExit':'djEntry'}">
+  <div class="djTrack"><b>${side}</b><strong>${text}</strong><span id="${id}Name" class="ellipsis"></span><small id="${id}BPM"></small></div>
+  <div class="djPoint"><output id="${id}At"></output><span id="${id}Info"></span></div>
+  <div id="${id}Wave" class="djRail"></div>
+  <div class="djNudge"><button id="${id}Minus" aria-label="${text}提前 0.05 秒">−0.05</button><button id="${id}Plus" aria-label="${text}延後 0.05 秒">＋0.05</button><button id="${id}Snap">貼齊拍點</button>${out?'<button id="djSoon">現在＋5 秒</button>':''}<button id="${id}Reset">${out?'曲尾':'自動'}</button></div>
+ </div>`
+}
 function openDJ(){
+ endListen()
  modal('DJ 銜接',`<section id="djPanel">
-  <div id="djPair"></div>
-  <div id="djModes">${Object.entries(transitions).map(([k,name])=>'<button data-mode="'+k+'">'+name+'</button>').join('')}</div>
-  <p id="djAdvice" class="hint" aria-live="polite"></p>
+  <div id="djModes">${['fade','cut','sync','smart','off'].map(k=>'<button data-mode="'+k+'">'+transitions[k]+'</button>').join('')}</div>
   <div class="djOptions">
-   <div class="row" id="djGrid"><strong class="flex">切入時機</strong><span id="djBeats" aria-label="目前歌曲的四拍指示"><i></i><i></i><i></i><i></i></span><button data-grid="1">下一拍</button><button data-grid="4">每 4 拍</button></div>
-   <label id="djDuration" class="row"><strong>疊歌時間</strong><input type="range" min=".5" step=".5" max="12" id="djSeconds"><output id="djLength"></output></label>
+   <div class="row" id="djGrid"><strong class="flex">自動對拍</strong><span id="djBeats" aria-label="目前歌曲的四拍指示"><i></i><i></i><i></i><i></i></span><button data-grid="1">下一拍</button><button data-grid="4">每 4 拍</button></div>
+   <label id="djDuration" class="row"><strong>重疊時間</strong><input type="range" min=".5" step=".5" max="12" id="djSeconds"><output id="djLength"></output></label>
   </div>
-  <div id="djEntry"></div>
-  <details id="djCalibration"><summary>手動校拍 · BPM 與拍點</summary><div id="djAdjust"></div>
-   <p class="hint">播放時跟著鼓聲連點至少 4 次。最後一下會當作第 1 拍。也可以暫停後拖動主時間軸，再把該位置設為第 1 拍。</p>
-  </details>
-  <p class="hint">設定會自動儲存，套用於「切歌」和自動接播。音樂鍵仍可立即插播。拍點為估算值，原先預點的秒數優先。</p>
-  <div class="row djActions"><button class="sub" id="djDone">完成</button><button id="djGo" class="primary flex">銜接下一首</button></div>
+  <p class="hint" id="djHow">拖動兩條波形或點段落。A 到切出點時，B 就從進歌點開始。</p>
+  <div id="djPair">${djLane('A')}${djLane('B')}</div>
+  <div id="djSettings">
+   <label><input type="checkbox" id="djKeep">後續切歌也用這個模式</label>
+   <details id="djCalibration"><summary>進階設定 · 手動校拍</summary><div id="djAdjust"></div>
+    <p class="hint">播放時跟著鼓聲連點至少 4 次，最後一下為第 1 拍。手動校拍會儲存到這首歌。自動拍點與段落是估算值，可先試聽再微調。</p>
+    <label><input type="checkbox" id="djRemember">記住 B 的進歌點，供之後 DJ 銜接使用</label>
+   </details>
+  </div>
+  <div class="djActions">
+   <div id="djAdvice"></div>
+   <div id="djPreviewStatus" role="status"></div>
+   <div class="djButtons"><button id="djPreview">▶ 試聽銜接</button><button id="djGo">現在接</button><button id="djDone" class="primary">排定銜接</button></div>
+  </div>
  </section>`)
- $('djPanel').querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>djChange({mode:el.dataset.mode}))
- $('djGrid').querySelectorAll('button').forEach(el=>el.onclick=()=>djChange({grid:+el.dataset.grid}))
- $('djSeconds').oninput=e=>djChange({seconds:+e.target.value})
- $('djDone').onclick=closeBox
- $('djGo').onclick=()=>{closeBox();djNext()}
+ const panel=$('djPanel')
+ $('modal').addEventListener('close',()=>{
+  if(djDraft?.panel===panel){djDraft=null;endAudition()}
+ },{once:true})
+ function change(fields){
+  endAudition()
+  Object.assign(djDraft.prefs,fields)
+  syncDjPanel()
+ }
+ panel.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>change({mode:el.dataset.mode}))
+ $('djGrid').querySelectorAll('button').forEach(el=>el.onclick=()=>change({grid:+el.dataset.grid}))
+ $('djSeconds').oninput=e=>change({seconds:+e.target.value})
+ $('djPreview').onclick=()=>audition?endAudition():previewDJ()
+ $('djDone').onclick=()=>applyDJ(false)
+ $('djGo').onclick=()=>applyDJ(true)
+ djDraft=null
  syncDjPanel()
+}
+function bindLane(out,t){
+ const d=djDraft,id=out?'djOut':'dj',key=out?'exit':'entry',el=$(id+'Wave')
+ if(!t){el.innerHTML='';return}
+ const c=out?playbackCue():cue(t),min=out?c.start:0,max=(out?c.end:t.dur)-.1
+ function set(v){
+  if(d!==djDraft)return
+  endAudition()
+  d[key]=v==null?null:clamp(Math.round(v*1000)/1000,min,max)
+  syncDjPanel()
+ }
+ wave(el,t,out?c:{...c,start:0,end:t.dur},0,set,i=>set(c.parts[i][1]))
+ el.querySelector('input').setAttribute('aria-label',out?'這首切出位置':'下一首進歌位置')
+ el.querySelector('.rail').insertAdjacentHTML('afterbegin','<i class="djCursor" hidden></i><i class="djSpan"></i>')
+ const pos=()=>out?d.plan.at:d.plan.entry
+ $(id+'Minus').onclick=()=>set(pos()-.05)
+ $(id+'Plus').onclick=()=>set(pos()+.05)
+ $(id+'Snap').onclick=()=>{
+  const beat=beatOf(t),near=alignBeat(beat,pos())
+  set(near-pos()>30/beat.bpm?near-60/beat.bpm:near)
+ }
+ $(id+'Reset').onclick=()=>set(null)
+ if(out)$('djSoon').onclick=()=>set(music.currentTime+5)
+}
+function showLane(out,t,pos){
+ const d=djDraft,p=d.plan,id=out?'djOut':'dj',el=$(id+'Wave'),beat=beatOf(t)
+ const k=Math.max(0,cue(t).parts.findLastIndex(part=>part[1]<=pos))
+ const part=cue(t).parts[k][0]
+ const title=$(id+'Name')
+ if(!title.querySelector('select')){
+  title.textContent=t.title+(t.artist?' · '+t.artist:'');title.title=t.title+' · '+(t.artist||t.group)
+ }
+ $(id+'BPM').textContent=beat?(beat.manual?'':'約 ')+beat.bpm+' BPM':''
+ $(id+'At').textContent=part+' '+djReadout(pos)
+ if(!out)$('djInfo').textContent=d.entry!=null?'已指定進歌點':activePick()?'依預點':'從這裡進歌'
+ const input=el.querySelector('input')
+ input.value=pos;input.setAttribute('aria-valuetext',$(id+'At').textContent)
+ el.querySelector('.needle').style.left=pos/t.dur*100+'%'
+ const span=el.querySelector('.djSpan')
+ span.style.left=pos/t.dur*100+'%'
+ span.style.width=(out?1:p.rate)*p.length/t.dur*100+'%'
+ el.querySelectorAll('.bars button').forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===k)))
+ $(id+'Snap').disabled=!beat
+}
+function initPair(panel){
+ const pending=scheduledDJ?.version===seq?scheduledDJ:null
+ const active=djPrefs(),prefs={...pending?.prefs||active}
+ if(prefs.mode==='off')prefs.mode='fade'
+ const a=get(S.current),b=djTarget(true),r=openRotation()
+ const index=r?(activePick()?.reserved??(S.rotation?rotationNext(r):returnIsNext()?r.index:null)):null
+ const d=djDraft={panel,version:seq,a,b,r,index,prefs,entry:pending?.entry,exit:pending?.at}
+ $('djKeep').checked=active.mode!=='off'
+ $('djName').replaceChildren()
+ bindLane(true,a)
+ function fillB(){
+  bindLane(false,d.b);setupBeatControl(a,d.b)
+  $('djRemember').checked=S.beatEdits?.[d.b?.id]?.entry!=null
+ }
+ if(r&&index!=null){
+  const select=document.createElement('select')
+  select.setAttribute('aria-label','選擇輪播下一首')
+  r.ids.forEach((id,i)=>select.add(new Option((i+1)+' · '+get(id).title+' · '+(get(id).artist||get(id).group),i)))
+  select.value=index
+  select.onchange=()=>{
+   endAudition();d.index=+select.value;d.b=get(r.ids[d.index]);d.entry=cue(d.b).start
+   fillB();syncDjPanel()
+  }
+  $('djName').append(select)
+ }
+ fillB()
 }
 function syncDjPanel(){
  const panel=$('djPanel')
  if(!panel||!$('modal').open)return
- const a=get(S.current),b=djTarget(true),p=djPrefs(),mode=p.mode
- const card=(t,tag)=>{
-  const beat=beatOf(t)
-  return '<div><small>'+tag+'</small><b class="ellipsis">'+esc(t?.title||'還沒有下一首')+'</b><span>'+(beat?(beat.manual?'手動 ':beat.confidence<.72?'待校拍 · ':'約 ')+beat.bpm+' BPM':t?'可手動校拍':'請先加入歌曲')+'</span></div>'
- }
- $('djPair').innerHTML=card(a,'A　目前歌曲')+'<i>→</i>'+card(b,'B　下一首')
+ if(djDraft?.panel!==panel||djDraft.version!==seq||djDraft.a!==get(S.current))initPair(panel)
+ const d=djDraft,{a,b,prefs}=d,{mode,seconds,grid}=prefs
+ const off=mode==='off',p=d.plan=pairPlan(b,prefs,d.exit,d.entry)
  panel.querySelectorAll('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.mode===mode)))
- panel.querySelectorAll('[data-grid]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.grid===p.grid)))
- $('djGrid').hidden=['off','fade'].includes(mode);$('djDuration').hidden=['off','cut'].includes(mode)
- $('djSeconds').value=p.seconds;$('djLength').textContent=p.seconds+' 秒'
- const info={
-  off:'維持原本的切歌方式。選一個模式即可啟用。',
-  smart:'速度接近就接拍混音，速度差大就卡點硬切，節拍不穩則交叉淡化。',
-  cut:'等到指定拍點，直接換到下一首的進歌點。兩首不重疊。',
-  sync:'在拍點混入下一首，短暫對齊速度再回原速。速度相差超過 8% 時改為卡點硬切。',
-  fade:'目前歌曲逐漸淡出，下一首同時淡入，保持原速。'
- }
- showPulse()
- const plan=djPlan(b,true)
- let advice=info[mode]
- if(mode!=='off'&&b&&a!==b){
-  const how=plan?.method||djMethod(a,b)
-  if(mode!==how)advice+=' 這次會用「'+transitions[how]+'」。'
- }
- $('djAdvice').textContent=advice
- $('djGo').textContent=armed?.manual?'取消銜接':!want?'請先播放音樂':!b?'請先加入下一首':mode==='off'?'立即切歌':'銜接下一首'
- $('djGo').disabled=!want||!b||held||loading
- const pair=a.id+'|'+(b?.id||'')
- if(panel.dataset.pair!==pair){
-  panel.dataset.pair=pair
-  setupBeatControl(a,b)
-  setupEntry(b)
- }
- $('djEntry').updatePoint?.()
-}
-function setupEntry(t){
- const el=$('djEntry')
- el.innerHTML='';el.updatePoint=null
- if(!t||t.id===S.current)return
- const c=cue(t)
- const locked=returnIsNext()
- el.innerHTML='<div class="row"><strong class="flex">下一首進歌點</strong><output id="djAt"></output></div>'
- if(locked){
-  $('djAt').textContent=djReadout(djPoint(t))+' · '+(parked.reserved!=null?'依預點':'原曲接回')
+ panel.querySelectorAll('[data-grid]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.grid===grid)))
+ $('djGrid').hidden=!p||p.method==='fade'||!beatOf(a)
+ $('djDuration').hidden=!p||mode==='cut'||mode==='smart'&&p.method==='cut'
+ $('djSeconds').value=seconds;$('djLength').textContent=seconds+' 秒'
+ for(const id of ['djHow','djPair','djSettings','djGo','djPreview'])$(id).hidden=!p
+ if(off||!p)$('djDone').textContent=off?'關閉 DJ':'排定銜接'
+ $('djDone').disabled=!off&&!p
+ if(!p){
+  $('djAdvice').textContent=off?'關閉自動銜接和這次排程，保留歌單預點。':'請先開啟輪播，或把下一首加入待播清單。'
+  $('djPreviewStatus').textContent=''
   return
  }
- el.insertAdjacentHTML('beforeend','<div id="djWave"></div><div class="row djNudge"><button id="djMinus">−0.05 秒</button><button id="djPlus">＋0.05 秒</button><button id="djSnap">貼齊拍點</button><button id="djReset">自動</button></div>')
- function set(value){
-  if(djTarget(true)!==t)return
-  const entry=value==null?null:clamp(Math.round(value*1000)/1000,c.start,Math.max(c.start,c.end-.1))
-  editBeat(t,{entry});el.updatePoint()
+ showLane(true,a,p.at);showLane(false,b,p.entry)
+ const reason=p.method===mode?'':mode==='smart'?'智慧選擇 · ':mode==='sync'?'拍速不合 · ':'剩餘時間太短 · '
+ const how=p.length?transitions[p.method]+' '+Number(p.length.toFixed(2))+' 秒，A 於 '+djReadout(p.at+p.length)+' 停止':'硬切，兩首不重疊'
+ $('djAdvice').innerHTML='<span>A '+djReadout(p.at)+'</span> → <span>B '+djReadout(p.entry)+'</span><small>'+reason+how+'</small>'
+ $('djHow').textContent='拖波形或點段落。A 到切出點，B 就從進歌點開始。'+(p.method!=='fade'&&beatOf(a)&&d.exit!=null?' 已手動指定 A，按「貼齊拍點」可對拍。':'')
+ const beat=p.method!=='fade'&&beatOf(a)
+ const immediate=beat?(grid===4?'下組拍點接':'下一拍接'):'現在接'
+ $('djGo').innerHTML=immediate+'<small>略過 A 切點</small>'
+ $('djGo').title='略過 A 的切出點，'+immediate
+ if(!audition)$('djPreviewStatus').textContent='試聽會暫停主台並從同一裝置出聲，結束後原位繼續。'
+ panelClock()
+}
+function panelClock(){
+ const d=djDraft,p=d?.plan
+ if(!p||!$('modal').open||!$('djPanel')||audition)return
+ showPulse()
+ const now=music.currentTime,late=now>p.at-.06
+ const info=(late?'已過切點 · ':'目前 ')+djReadout(now)
+ $('djOutInfo').textContent=info
+ $('djOutInfo').classList.toggle('late',late)
+ const cursor=$('djOutWave').querySelector('.djCursor')
+ cursor.hidden=false;cursor.style.left=100*now/d.a.dur+'%'
+ $('djWave').querySelector('.djCursor').hidden=true
+ $('djDone').disabled=late||loading||held||failed
+ const left=Math.ceil(p.at-now)
+ const label=late?'請重選切點':(want?'排定銜接':'排定後播放')+'<small>等 '+clock(left)+'</small>'
+ if($('djDone').innerHTML!==label)$('djDone').innerHTML=label
+ $('djGo').disabled=!want||loading||held||failed
+ $('djPreview').disabled=loading||held||!!blend||!!tempoRecovery
+}
+function applyDJ(manual){
+ const d=djDraft
+ if(!d||d.version!==seq||audition)return
+ if(d.prefs.mode==='off'){closeBox();djChange({mode:'off'});return}
+ if(!d.plan||!manual&&music.currentTime>d.plan.at-.05)return panelClock()
+ unlockAudio()
+ clearSchedule();cancelArm()
+ const p=manual?pairPlan(d.b,d.prefs,null,d.plan.entry,true):d.plan
+ if(d.r&&d.index!=null){
+  setPick(d.r,d.index,p.entry)
+  drawRotation();rotationQueue(false,true)
  }
- wave($('djWave'),t,c,c.start,set,i=>set(c.parts[i][1]))
- const input=$('djWave').querySelector('input')
- input.setAttribute('aria-label','下一首進歌位置')
- el.updatePoint=()=>{
-  const pos=djStart(t,djMethod(get(S.current),t))
-  input.value=pos
-  $('djWave').querySelector('.needle').style.left=pos/t.dur*100+'%'
-  $('djAt').textContent=(djPoint(t)==null?'自動 ':'')+djReadout(pos)
-  $('djSnap').disabled=!beatOf(t)
- }
- $('djMinus').onclick=()=>set(+input.value-.05)
- $('djPlus').onclick=()=>set(+input.value+.05)
- $('djSnap').onclick=()=>{
-  const beat=beatOf(t),near=alignBeat(beat,+input.value)
-  set(near-+input.value>30/beat.bpm?near-60/beat.bpm:near)
- }
- $('djReset').onclick=()=>set(null)
+ if($('djRemember').checked)editBeat(d.b,{entry:p.entry})
+ else if(S.beatEdits?.[d.b.id]?.entry!=null)editBeat(d.b,{entry:null})
+ S.dj=$('djKeep').checked?{...d.prefs}:{...d.prefs,mode:'off'}
+ save();closeBox()
+ p.point=djPoint(p.t);p.prefs={...d.prefs};djUnavailable=-1
+ if(blend)clearMix()
+ resetTempo()
+ if(!manual){p.timed=true;scheduledDJ=p}
+ if(!want)safePlay()
+ stageTransition(p)
 }
 function setupBeatControl(a,b){
  const group=$('djAdjust');group.replaceChildren()
@@ -2205,7 +2425,7 @@ function setupBeatControl(a,b){
   group.append(row)
   const input=row.querySelector('input'),btn=row.querySelector('.tapBeat')
   let taps=[]
-  const sync=()=>{input.value=beatOf(t)?.bpm??'';$('djEntry').updatePoint?.();syncDjPanel()}
+  const sync=()=>{input.value=beatOf(t)?.bpm??'';syncDjPanel()}
   input.value=beatOf(t)?.bpm??''
   function point(){return i?+($('djWave')?.querySelector('input')?.value??djPoint(t)??cue(t).start):music.currentTime}
   function mark(bpm,anchor){
@@ -2240,6 +2460,108 @@ function showPulse(){
  if(dots.pulse===index)return
  dots.pulse=index
  Array.from(dots.children).forEach((d,i)=>d.classList.toggle('beatOn',index===i))
+}
+
+// Audition does not swap the live decks or touch playlist position, queue or history.
+function endAudition(resume=true,message=''){
+ const v=audition
+ if(!v)return
+ audition=null
+ clearTimeout(v.timer);cancelAnimationFrame(v.frame)
+ for(const el of v.players){
+  el.onended=el.onerror=el.oncanplay=null
+  el.pause();el.removeAttribute('src');el.load()
+  el.node?.disconnect();el.bus?.disconnect()
+ }
+ if(v.silent)URL.revokeObjectURL(v.silent)
+ if(resume&&v.suspended&&v.version===seq&&v.resume&&want&&!held)safePlay(true)
+ if(djDraft===v.draft&&$('djPanel')){
+  $('djPreview').textContent='▶ 試聽銜接'
+  syncDjPanel()
+  if(message)$('djPreviewStatus').textContent=message
+ }
+}
+async function previewDJ(){
+ const draft=djDraft,p=draft?.plan
+ if(!p||blend||held||loading||audition)return
+ unlockAudio()
+ const v=audition={draft,version:seq,resume:want,players:[]}
+ const failure=()=>{if(audition===v)endAudition(true,'試聽載入失敗，請檢查音源或重新試聽。')}
+ const status=$('djPreviewStatus')
+ status.textContent='正在準備兩首歌…'
+ $('djPreview').textContent='■ 停止試聽'
+ $('djGo').disabled=$('djDone').disabled=true
+ const from=Math.max(playbackCue().start,p.at-3)
+ const stopAt=Math.min(p.until,p.entry+p.rate*p.length+2.5)
+ function level(el,n){
+  if(el.bus)el.bus.gain.value=n
+  else el.volume=n*S.level/100
+ }
+ function load(t,start,amount){
+  const el=new Audio()
+  v.players.push(el);el.preload='auto';el.muted=practiceMode
+  // On touch devices, grant both preview players a user-initiated start
+  // before the asynchronous load and the delayed entrance of deck B.
+  if(!practiceMode&&navigator.maxTouchPoints>0){
+   v.silent??=URL.createObjectURL(encodeWav(new Float32Array(1024)))
+   el.src=v.silent;el.play().catch(()=>{});el.pause()
+  }
+  if(deckGain&&musicGain){
+   el.node=ctx.createMediaElementSource(el);el.bus=ctx.createGain()
+   el.node.connect(el.bus);el.bus.connect(musicGain)
+  }
+  level(el,amount)
+  return new Promise((resolve,reject)=>{
+   el.onerror=reject
+   el.oncanplay=()=>{
+    if(el.seeking||!el.src||el.src===v.silent)return
+    if(Math.abs(el.currentTime-start)>.05){el.currentTime=start;return}
+    el.oncanplay=null;el.onerror=failure;resolve(el)
+   }
+   Promise.resolve(urlFor(t)).then(src=>{
+    if(audition!==v)return
+    el.src=src;el.currentTime=start
+   }).catch(reject)
+  })
+ }
+ v.timer=setTimeout(failure,16000)
+ try{
+  const [a,b]=await Promise.all([load(draft.a,from,1),load(p.t,p.entry,0)])
+  if(audition!==v)return
+  if(!$('modal').open||seq!==v.version)return endAudition(false)
+  // Wait for both sources before interrupting the live song.
+  v.suspended=true;music.pause()
+  b.preservesPitch=true;b.playbackRate=p.rate
+  await a.play()
+  if(audition!==v)return
+  clearTimeout(v.timer)
+  v.timer=setTimeout(()=>{if(audition===v)endAudition()},(p.length+9)*1000)
+  const ac=$('djOutWave').querySelector('.djCursor'),bc=$('djWave').querySelector('.djCursor')
+  const complete=()=>{if(audition===v)endAudition(true,'試聽結束，主台已回到原位。可調整切點再試聽。')}
+  b.onended=complete
+  function play(){
+   if(audition!==v)return
+   if(!$('modal').open||seq!==v.version||draft!==djDraft)return endAudition()
+   if(!v.entered&&(a.currentTime>=p.at-.008||a.ended)){
+    v.entered=true
+    if(!p.length){a.pause();level(b,1)}
+    b.play().catch(failure)
+   }
+   if(v.entered){
+    const elapsed=(b.currentTime-p.entry)/p.rate
+    const x=p.length?clamp(elapsed/p.length,0,1):1
+    level(a,Math.cos(x*Math.PI/2));level(b,Math.sin(x*Math.PI/2))
+    if(x===1||a.currentTime>=p.end-.01)a.pause()
+    if(x===1&&p.rate!==1)b.playbackRate=p.rate+(1-p.rate)*clamp((b.currentTime-p.entry-p.length*p.rate)/2,0,1)
+    if(b.currentTime>=stopAt-.01)return complete()
+   }
+   ac.hidden=a.paused;bc.hidden=!v.entered
+   ac.style.left=100*a.currentTime/draft.a.dur+'%';bc.style.left=100*b.currentTime/p.t.dur+'%'
+   status.textContent='試聽中　'+[!a.paused?'A '+djReadout(a.currentTime):'',v.entered?'B '+djReadout(b.currentTime):''].filter(Boolean).join(' ＋ ')
+   v.frame=requestAnimationFrame(play)
+  }
+  play()
+ }catch{failure()}
 }
 
 // A boundary before item N is independent of which side the dragged item came from.
@@ -2388,7 +2710,8 @@ function moveRotationSong(r,from,to,undo=false){
 // Track occurrences by position, even if the same song appears twice.
  const order=moveEntry(r.ids.map((_,i)=>i),from,to)
  r.index=order.indexOf(r.index)
- if(parked?.reserved!=null)parked.reserved=order.indexOf(parked.reserved)
+ const pick=activePick()
+ if(pick)pick.reserved=order.indexOf(pick.reserved)
  r.ids=order.map(i=>r.ids[i])
  ;(S.songOrders??={})[r.key]=r.ids.slice()
  save()
@@ -2416,7 +2739,7 @@ function playlistChoices(){
 }
 // A music pad can take the player while the same playlist stays on screen.
 // Only S.rotation owns playback and is restored as a rotation on reload.
-let parked=null
+let parked=null,rotationPick=null
 function openRotation(){return S.rotation||parked?.rotation}
 function initRotation(){
  const r=S.rotation
@@ -2452,32 +2775,49 @@ function upcoming(){
  if(!r)return parked?S.queue.slice(0,parked.inserts):S.queue
  return [...r.ids.slice(r.index+1),...r.ids.slice(0,r.index+1)]
 }
-function nextAudio(){return get(parked?.rotation.ids[parked.reserved]??upcoming().find(usableSong))}
-// Store a slot, not a track ID. Repeated tracks in a saved list still have distinct successors.
+// A cue belongs to one occurrence in this live list, never to the library track.
+function activePick(){
+ if(parked?.reserved!=null)return parked
+ return rotationPick?.rotation===S.rotation?rotationPick:null
+}
+function rotationNext(r){return activePick()?.reserved??(r.index+1)%r.ids.length}
+function nextAudio(){
+ const pick=activePick()
+ return get(pick?pick.rotation.ids[pick.reserved]:upcoming().find(usableSong))
+}
+function setPick(r,i,start){
+ if(!r||openRotation()!==r||!usableSong(r.ids[i]))return
+ const pick=parked||(rotationPick={rotation:r})
+ if(parked&&pick.reserved==null)pick.originalReturn=pick.autoReturn
+ pick.reserved=i;pick.startAt=clamp(start??cue(get(r.ids[i])).start,0,get(r.ids[i]).dur-.1)
+ if(parked)pick.autoReturn=true
+ warm(get(r.ids[i]))
+}
 function reserveSong(r,i){
- if(parked?.rotation!==r||!want||!usableSong(r.ids[i]))return
- if(parked.reserved===i){
-  delete parked.reserved
-  parked.autoReturn=parked.originalReturn
-  note(parked.autoReturn?'已取消預點，插播後接回 '+clock(parked.position):'已取消預點')
+ if(openRotation()!==r||!usableSong(r.ids[i]))return
+ clearSchedule();cancelArm()
+ const pick=activePick(),cancel=pick?.reserved===i
+ if(cancel){
+  if(parked){delete parked.reserved;parked.autoReturn=parked.originalReturn}
+  else rotationPick=null
+  note(parked?.autoReturn?'已取消預點，插播後接回 '+clock(parked.position):'已取消預點，恢復原順序')
  }else{
-  if(parked.reserved==null)parked.originalReturn=parked.autoReturn
-  parked.reserved=i;parked.startAt=cue(get(r.ids[i])).start;parked.autoReturn=true
+  setPick(r,i)
   $('toast').hidden=true
  }
- drawRotation();queue();lights()
- if(parked.reserved!=null){
+ drawRotation();rotationQueue(false,true);lights()
+ if(!cancel){
   $('songPanel').classList.remove('folded');updateSongPanelControls()
   $('reservePanel').scrollIntoView({block:'nearest',inline:'nearest'})
  }
 }
 function returnToList(){
- if(parked)playRotationSong(parked.reserved??parked.rotation.index,parked.reserved!=null)
+ if(parked)playRotationSong(parked.reserved??parked.rotation.index)
 }
 // An independent, silent cue point. Never seek the currently playing pad from this panel.
 function drawReservation(){
  let panel=$('reservePanel')
- const handoff=parked,i=handoff?.reserved
+ const handoff=activePick(),i=handoff?.reserved
  if(i==null){panel?.remove();return}
  if(!panel){
   panel=document.createElement('section')
@@ -2485,27 +2825,30 @@ function drawReservation(){
   panel.innerHTML=`<div class="reserveTop"><strong id="reserveName" class="ellipsis"></strong><button id="cancelReserve">取消預點</button></div>
    <div id="reserveTimeline"></div>
    <div class="reserveReadout"><output id="reserveTime"></output><button id="reserveBack" aria-label="預點往前一秒">−1 秒</button><button id="reserveForward" aria-label="預點往後一秒">＋1 秒</button></div>
-   <small id="reserveNote"></small>`
+   <small id="reserveNote"></small><button id="reserveDJ">DJ 銜接 · 設定切出、進歌與試聽</button>`
   $('queue').before(panel)
  }
  const t=get(handoff.rotation.ids[i]),c=cue(t),end=Math.max(0,t.dur-.1)
  $('reserveName').textContent='預點 '+(i+1)+' · '+t.title
  $('reserveName').title=t.title
  const timeline=$('reserveTimeline')
- function seek(seconds){
-  if(parked!==handoff||handoff.reserved!==i)return
+ function seek(seconds,initial=false){
+  if(activePick()!==handoff||handoff.reserved!==i)return
+  if(!initial){cancelArm();clearSchedule()}
   const v=handoff.startAt=clamp(seconds,0,end)
   const section=Math.max(0,c.parts.findLastIndex(p=>p[1]<=v))
   const input=timeline.querySelector('input')
   input.value=v
   timeline.querySelector('.needle').style.left=100*v/t.dur+'%'
-  const time=clock(v)+'.'+Math.floor(v*10+1e-6)%10
+  const time=djReadout(v).replace(/0$/,'')
   const name=c.parts[section][0]
   input.setAttribute('aria-valuetext',name+' '+time)
   $('reserveTime').textContent=name+' '+time
-  $('reserveNote').textContent='插播暫停或播完，從 '+time+' 接播'+(v<c.start||v>=c.end?'至歌曲結尾':c.end<t.dur-.05?'至 '+clock(c.end):'')+'。僅這一次。'
+  const description=$('reserveNote')
+  description.dataset.normal=(parked?'插播暫停或播完，從 ':'本首播完或按切歌，從 ')+time+' 接播'+(v<c.start||v>=c.end?'至歌曲結尾':c.end<t.dur-.05?'至 '+clock(c.end):'')+'。僅這一次。'
   timeline.querySelectorAll('.bars button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===section)))
-  const button=$('playlistKeys').querySelector('.parked small')
+  updatePickNote()
+  const button=$('playlistKeys').querySelector('.parked small,.active small')
   if(button)button.textContent='預點 '+(i+1)+' · '+time+' · '+t.title
  }
  wave(timeline,t,{...c,start:0,end:t.dur},handoff.startAt,x=>seek(round(x)),k=>seek(c.parts[k][1]))
@@ -2513,23 +2856,30 @@ function drawReservation(){
  $('reserveBack').onclick=()=>seek(handoff.startAt-1)
  $('reserveForward').onclick=()=>seek(handoff.startAt+1)
  $('cancelReserve').onclick=()=>reserveSong(handoff.rotation,i)
- seek(handoff.startAt)
+ $('reserveDJ').onclick=openDJ
+ seek(handoff.startAt,true)
+}
+function updatePickNote(){
+ const el=$('reserveNote'),p=scheduledDJ
+ if(!el)return
+ el.textContent=p?'已排定 · 這首到 '+djReadout(p.at)+' 時，從 '+djReadout(p.entry)+' 接播。調整預點會取消排程。':el.dataset.normal
 }
 function reservationButtons(){
  if(!displayedRotation)return
- $('queue').classList.toggle('canReserve',!!parked&&want)
+ $('queue').classList.toggle('canReserve',!!openRotation())
 }
 function startRotation(list){
  unlockAudio()
  if(S.rotation)return S.rotation.key===list.key?toggle():rotationLock()
  if(!list.songs.length)return note('這份歌單目前沒有可播放的音樂')
- parked=null
+ parked=null;rotationPick=null
  S.rotation={key:list.key,name:list.name,ids:list.songs.slice(),index:0}
  historyIDs=[];endListen();$('toast').hidden=true
  loadTrack(list.songs[0],true,false)
  if(list.skipped)note('已略過音源待換的《特別的人》')
 }
 function endRotation(){
+ rotationPick=null;clearSchedule();cancelArm()
  if(parked){parked=null;drawRotation();queue();lights();return}
  if(!S.rotation)return
  S.rotation=null;historyIDs=[];stop();render();save()
@@ -2541,6 +2891,7 @@ function playMusicPad(id){
  if(!usableSong(id))return unavailable()
  const c=playbackCue(),position=loading||failed?seekAfter:music.currentTime
  parked={rotation:S.rotation,inserts:0,position:clamp(position,c.start,c.end),autoReturn:want}
+ if(rotationPick){setPick(parked.rotation,rotationPick.reserved,rotationPick.startAt);rotationPick=null}
  S.rotation=null;historyIDs=[]
  $('toast').hidden=true
  loadTrack(id,true,false)
@@ -2553,12 +2904,14 @@ function selectMusic(id){
 }
 function rotate(direction=1){
  const r=S.rotation
- if(r)playRotationSong((r.index+direction+r.ids.length)%r.ids.length)
+ if(r)playRotationSong(direction===1?rotationNext(r):(r.index+direction+r.ids.length)%r.ids.length)
 }
-function playRotationSong(index,fromStart=false){
+function playRotationSong(index){
  const r=openRotation()
  if(!r||!usableSong(r.ids[index]))return
- const position=fromStart?parked.startAt:parked&&index===r.index?parked.position:undefined
+ const pick=activePick(),position=pick?.reserved===index?pick.startAt:parked&&index===r.index?parked.position:undefined
+ rotationPick=null
+ if(pick)displayedIndex=-2
  if(parked){
   S.rotation=r;parked=null;historyIDs=[]
   endListen();$('toast').hidden=true
@@ -2609,6 +2962,10 @@ function drawRotation(){
    btn.onclick=()=>active?toggle():list.songs.length?startRotation(list):showPlaylists(true,i)
   }
   if(!active)bindListDrag(btn,list,i,deskDrop,true)
+  if(active&&!parked&&rotationPick){
+   const pick=rotationPick
+   btn.querySelector('small').textContent='已預點 '+(pick.reserved+1)+' · '+clock(pick.startAt)+' · '+get(r.ids[pick.reserved]).title
+  }
   tray.append(btn)
  }
  $('rotationStrip').classList.toggle('running',!!r)
@@ -2688,7 +3045,7 @@ function updateSongState(){
  btn.querySelector('.songState').textContent=failed?'重試':loading?'載入中':want?'播放中':'已暫停'
  btn.setAttribute('aria-label',action+'第 '+(r.index+1)+' 首 '+get(r.ids[r.index]).title)
 }
-function rotationQueue(reordered=false){
+function rotationQueue(reordered=false,changedPick=false){
  const r=openRotation(),box=$('queue'),panel=$('songPanel')
  const current=parked?-1:r.index
  $('queueLabel').textContent='歌單曲目'
@@ -2716,7 +3073,7 @@ function rotationQueue(reordered=false){
    const item=document.createElement('div'),reserve=document.createElement('button')
    item.className='rotationItem'
    reserve.type='button';reserve.className='reserveSong'
-   reserve.title='插播結束或暫停時，從這首開始輪播'
+   reserve.title='預點為下一首，可先調整進歌位置'
    reserve.onclick=()=>reserveSong(r,i)
    if(r.ids.length>1)bindListDrag(row,{name:t.title},i,(_,to)=>moveRotationSong(r,i,to),true,r)
    item.append(row,reserve);rows.append(item)
@@ -2726,11 +3083,11 @@ function rotationQueue(reordered=false){
   if(!reordered)placeSongPanel()
  }
  drawReservation();reservationButtons()
- if(displayedIndex!==current||parked){
+ if(displayedIndex!==current||parked||changedPick){
   displayedIndex=current
   for(let i=0;i<r.ids.length;i++){
-   const item=box.children[i],btn=item.firstElementChild,next=!parked&&i!==current&&i===(current+1)%r.ids.length
-   const chosen=parked?.reserved===i,reserve=item.lastElementChild
+   const item=box.children[i],btn=item.firstElementChild,next=!parked&&i!==current&&i===rotationNext(r)
+   const chosen=activePick()?.reserved===i,reserve=item.lastElementChild
    reserve.setAttribute('aria-pressed',String(chosen))
    reserve.setAttribute('aria-label',(chosen?'取消預點':'預點')+'第 '+(i+1)+' 首 '+get(r.ids[i]).title)
    reserve.textContent=chosen?'取消':'預點'
@@ -2741,7 +3098,7 @@ function rotationQueue(reordered=false){
    btn.setAttribute('aria-label',(resume?'從 '+clock(parked.position)+' 接回':'播放')+'第 '+(i+1)+' 首 '+get(r.ids[i]).title)
    btn.querySelector('.songState').textContent=chosen?'已預點':next?'下一首':resume&&parked.reserved==null?'接回 '+clock(parked.position):''
   }
-  if(!reordered)revealSong()
+  if(!reordered&&!changedPick)revealSong()
  }
  updateSongState()
  warm(nextAudio())
@@ -3541,6 +3898,7 @@ async function init(){
  watchDeck(music);watchDeck(standby)
  $('next').onclick=djNext
  $('dj').onclick=openDJ
+ $('djCancel').onclick=()=>{clearSchedule();note('已取消這次的銜接時間，保留下一首')}
  djIndicator()
  $('loop').onclick=()=>{if(S.rotation)return rotationLock();S.loop=!S.loop;save();lights();note(S.loop?'循環目前片段':'已關閉循環')}
  $('auto').onclick=()=>{if(openRotation())return endRotation();S.auto=!S.auto;save();queue();note(S.auto?'播完自動接下一首':'播完後停止')}
@@ -5114,17 +5472,29 @@ function lessons(){
    ['#keys .pad','看看第一格的新字級。','show'],['#edit','完成音樂鍵設定。'],
    ['#fxEdit','再編輯音效鍵。'],['#fxFontToggle','音效鍵有獨立的文字與圖示設定。'],['#fxFontOptions [data-fill]','放大音效名稱，讓它填滿按鍵。'],
    ['#fxEdit','完成設定。'],['#sounds .pad','名稱已經放大，按鍵位置保持不變。','show']]],
-  ['DJ 銜接與卡點','#dj',[
-   [list,'先打開輪播歌單，讓第一首開始播放。'],['#dj','點播放器的 DJ 銜接。'],
-   ['#djModes [data-mode=smart]','智慧模式依照兩首歌的拍速與穩定度選擇銜接方式。'],
-   ['#djModes [data-mode=cut]','選卡點硬切，兩首歌不重疊。'],['#djGrid [data-grid="1"]','選下一拍。四個燈會跟著目前歌曲的節奏亮起。'],
-   ['#djWave .bars button:nth-child(3)','點下一首的副歌，指定從這段進歌。'],['#djSnap','把進歌位置貼齊最近的拍點。'],['#djGo','按銜接下一首，等到拍點才切過去。'],
-   ['#dj','再次打開 DJ，這次試接拍混音。'],['#djModes [data-mode=sync]','兩首速度接近時，先對齊拍速，混完再回到原速。'],
-   ['#djSeconds','把疊歌時間拉到 3 秒。','slide',3],['#djDone','完成後，直接在主台按切歌就能套用。'],
-   ['#next','按一次切歌，看到按鈕亮起就代表正在銜接。'],
-   ['#dj','還可以選擇交叉淡化。'],['#djModes [data-mode=fade]','兩首歌保持原速，一首淡出，另一首淡入。'],
-   ['#djCalibration summary','拍點不準時，可以手動校拍。'],['.beatHere','目前的時間設為第 1 拍，也能跟鼓聲連點四下。'],
-   ['#djModes [data-mode=off]','選關閉就會恢復原本的切歌方式。'],['#djDone','儲存設定並返回。'],['#panic','全停會同時停掉兩首歌曲和音效。']]]
+  ['輪播預點與 DJ 銜接','#dj',[
+   [list,'開啟輪播後，直接在清單預點下一首。'],
+   ['.rotationItem:nth-child(3) .reserveSong','第 1 首繼續播。按第 3 首旁的「預點」，先排好下一首。'],
+   ['#reserveTimeline .bars button:nth-child(3)','點副歌，或拖動預點波形，就能決定下一首從哪裡進。'],
+   ['#reserveDJ','想指定這首何時切出，按 DJ 銜接。'],
+   ['#djModes [data-mode=fade]','選交叉淡化，兩首歌會有一段時間一起播。'],
+   ['#djSeconds','把重疊時間調成 2 秒。','slide',2],
+   ['#djOutWave .bars button:nth-child(4)','藍色 A 是這首歌。點第二段主歌，從這裡開始淡出。'],
+   ['#djWave .bars button:nth-child(3)','綠色 B 是下一首，從副歌進。可用下拉選單換歌。'],
+   ['#djAdvice','這裡能看到兩個切點和 A 停止的時間。','show'],
+   ['#djPreview','試聽交接前後幾秒。正式使用會從主台出聲，教學保持靜音。'],
+   ['#djPreview','停止試聽，主台繼續播放。'],
+   ['#djSoon','想快點聽到效果，就把 A 的切點設為 5 秒後。'],
+   ['#djDone','按排定銜接。到切點時，B 會自動從預點位置進歌。'],
+   ['#djStatus','主台會顯示倒數和兩首歌的時間。','show'],
+   ['#dj','也可以不等倒數，打開 DJ 改用下一拍接。'],
+   ['#djModes [data-mode=smart]','智慧選擇會依兩首的拍速選擇實際銜接方式。'],
+   ['#djModes [data-mode=sync]','接拍混音會短暫對齊相近的拍速。'],
+   ['#djModes [data-mode=cut]','卡點硬切會直接換歌，兩首不重疊。'],
+   ['#djGrid [data-grid="1"]','選下一拍，四個燈顯示目前歌曲的節拍。'],
+   ['#djSnap','把進歌位置貼齊最近的拍點。'],['#djGo','按下一拍接，略過原先的 A 切點。'],
+   ['#dj','再打開 DJ，看看如何關閉。'],['#djCalibration summary','拍點不準時可以手動校拍。'],['.beatHere','把目前的位置設為第 1 拍。'],
+   ['#djModes [data-mode=off]','選關閉可停用自動銜接。'],['#djDone','確認關閉 DJ 並返回。'],['#panic','全停會同時停止音樂和音效。']]]
  ]
 }
 
@@ -5400,7 +5770,8 @@ function settings(){
  <div id="progress" class="accent" role="status"></div>
  <div class="row wrap"><button class="sub flex" id="backup">備份台面設定</button><button class="sub flex" id="recover">還原設定</button></div>
  <p class="hint">備份包含歌單曲序、常用歌單、自訂歌單、按鍵、段落、音量、收藏與待播順序，不含音檔。還原時請選用相同曲庫。</p>
- <h3>DJ 銜接</h3><p class="hint">播放時按 DJ，先選智慧、卡點硬切、接拍混音或交叉淡化。在下一首的波形挑進歌時間，再按「銜接下一首」。之後按「切歌」或自動接播都會沿用這個模式。等拍時再按「取消」可撤回。自動估算的拍點可用「手動校拍」微調。</p>
+ <h3>輪播預點與 DJ 銜接</h3><p class="hint">輪播時，點歌名會立即換歌。點旁邊的「預點」，可拖到想要的秒數或點選副歌。這首播完或按「切歌」，就從指定位置開始，之後照歌單順序播。</p>
+ <p class="hint">想提早換歌，按「DJ 銜接」。藍色 A 設定目前這首在哪裡開始交接，綠色 B 設定下一首從哪裡進。例如 A 01:20、B 00:42、交叉淡化 3 秒，A 到 01:20 時 B 從 00:42 淡入，A 於 01:23 停止。卡點硬切則直接換歌。試聽會暫停主台並從同一裝置出聲，結束後恢復。按「排定銜接」才會等到 A 切點，「現在接」或「下一拍接」會略過 A 的切點。勾選「後續切歌也用這個模式」可沿用模式，切點只用一次。選「關閉」再按「關閉 DJ」可停用。</p>
  <h3>直播操作</h3><p class="hint">輕點歌單開始輪播。上下滑可捲動畫面，長按歌單或歌名拖到綠線，就能插入排序，原本播放和預點的歌曲會保留，點「復原」可放回。輪播中點曲目直接跳播，接著照歌單順序循環。輪播中按音樂鍵即可插播，歌單保持展開。插播結束、再按同一個音樂鍵或按總控暫停，都會從原曲中斷的秒數繼續。連按不同音樂鍵也會保留第一次的接回位置。點其他曲目可直接改播。點「關閉歌單」可取消接回並回到待播清單。音效鍵可照常使用。未輪播時，點一下音樂鍵播放，再點一次暫停。長按音樂鍵或音效鍵，拖到綠線排序，原地放開可編輯。音樂鍵和音效鍵可分別編輯、新增頁面，並調整每頁 1 到 256 鍵，拖動按鍵移位、拉右下角改大小，開啟磁吸可貼齊其他鍵的邊緣。音效鍵旁的星號可打開常用收藏。左右滑動音量條調整音樂或音效音量，輕點不會改變音量。按住波形左右拖曳即可定位。插歌排在下一首，切歌立即換歌。拖動清單左邊的六點可排序，輕點可指定位置。音效會在獨立聲道播放，再點一次即停。</p>
  <p class="hint">鍵盤　1 到 0、-、= 觸發音樂，Q 到 Y 觸發音效，空白鍵播放或暫停，Esc 全停。</p>`)
  personalTools();deskTools()
