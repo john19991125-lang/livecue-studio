@@ -1022,13 +1022,97 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
  #djSettings{justify-content:space-between;gap:4px}
 }
 #djPanel .djButtons small{color:inherit}
+.actions #shortcuts{gap:5px;color:#cce5fa}
+.actions #shortcuts.disabledKeys{color:var(--soft)}
+#shortcutSettings{gap:8px;min-height:48px;background:#202a33;border-color:#3b5165;color:#cce7ff}
+#shortcutSettings small{font-size:13px;color:#b7c4d4}
+@media(max-width:1280px){#shortcuts span{display:none}}
+@media(max-width:970px){.actions #shortcuts{display:none}}
+@media(min-width:1051px) and (max-width:1220px){.actions #status{display:none}}
+@media(min-width:741px) and (hover:hover){
+ :is(#keys,#sounds).free:not(.arranging) .pad .num.keyHint{font-size:0;opacity:1;top:7px;right:7px}
+ :is(#keys,#sounds).free:not(.arranging) .pad .num.keyHint svg{margin:2px 5px 0 0}
+ :is(#keys,#sounds).free:not(.arranging) .pad:is(.current,.playing) .num.keyHint{align-items:center;display:flex}
+ :is(#keys,#sounds).free:not(.arranging) .pad:is(.tiny,.micro,.noSymbol) .num.keyHint svg{display:none}
+ :is(#keys,#sounds).free:not(.arranging) .pad:is(.micro,.noSymbol) .num.keyHint{display:none}
+ :is(#keys,#sounds).free:not(.arranging) .pad .num.keyHint:after{
+  content:attr(data-key);display:block;min-width:20px;max-width:calc(var(--slot-w) - 37px);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;
+  font:650 12px/18px ui-monospace,monospace;text-align:center;border-radius:5px;padding:0 4px;border:1px solid color-mix(in srgb,var(--t) 42%,transparent);color:var(--t);background:#12161b9e
+ }
+ .transport button[data-hotkey]:hover,.heading button[data-hotkey]:hover{position:relative}
+ .transport button[data-hotkey]:hover:after,.heading button[data-hotkey]:hover:after{
+  content:attr(data-hotkey);position:absolute;top:100%;left:50%;transform:translate(-50%,4px);
+  background:#24282f;color:var(--lime);border:1px solid #48544a;border-radius:6px;padding:3px 8px;font-size:12px;pointer-events:none;z-index:4;white-space:nowrap
+ }
+}
+#modal:has(#hkEditor){width:min(690px,95vw);max-height:94dvh}
+#modal:has(#hkEditor) .body{display:block;padding:15px 19px 10px}
+#modal:has(#hkEditor) .foot{padding:10px 19px}
+.hkEditor{display:grid;gap:11px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.hkIntro,.hkBottom,.hkChoices,.hkRow,.hkKeys,.hkChip{display:flex;align-items:center;gap:8px}
+.hkIntro,.hkBottom,.hkRow{justify-content:space-between}
+.hkIntro{font-size:14px;color:#c7ceda}
+.hkIntro label{display:flex;align-items:center;gap:4px;white-space:nowrap;color:var(--lime)}
+#hkEnabled{height:17px;width:17px}
+.hkTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#111317;border-radius:10px;padding:4px;gap:4px}
+.hkTabs button{padding:4px 6px;color:#c1c9d6;font-weight:650;font-size:14px}
+.hkTabs button[aria-pressed=true]{background:#324127;border-color:#546c42;color:var(--lime)}
+#hkFind{border-radius:9px;background:#131519;border:1px solid #393c44;min-width:0;padding:9px 12px;font-size:15px;color:white;width:100%}
+#hkFind:focus-visible{outline:1px solid var(--lime)}
+#hkContext,.hkBottom{color:#b1bdcc;font-size:13px}
+#hkRows{min-height:0;overflow:auto;overscroll-behavior:contain;max-height:clamp(150px,calc(90dvh - 353px),520px);padding-right:5px;scrollbar-color:#465160 transparent}
+#hkEditor:has(#hkPrompt:not([hidden])) #hkRows{max-height:clamp(115px,calc(90dvh - 444px),460px)}
+.hkRow{padding:8px 2px;min-height:53px;border-bottom:1px solid #30353d;gap:12px}
+.hkLabel{min-width:0;flex:1}
+.hkLabel strong,.hkLabel small{white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
+.hkLabel strong{font-size:15px;font-weight:600}
+.hkLabel small{font-size:12px;color:#aab6c5;padding-top:3px}
+.hkKeys,.hkChoices{flex-wrap:wrap}
+.hkKeys{max-width:64%;justify-content:flex-end;gap:6px}
+.hkChip{gap:0;background:#243343;border:1px solid #40586e;border-radius:8px;overflow:hidden}
+.hkEditor .hkChip button,.hkEditor .hkAdd,#hkPrompt button,#hkReset{min-height:34px;padding:4px 9px;border-radius:7px;font-size:14px}
+.hkChip kbd{font:600 14px/1.25 system-ui;color:#bfe0ff}
+.hkEditor .hkChip .hkRemove{font-size:18px;line-height:1;padding:3px 7px;color:#a0b5cd;border-left:1px solid #40586e;border-radius:0;min-width:28px}
+.hkEditor .hkAdd,#hkReset,#hkPrompt button:not(.primary){background:#252930;color:#d9dee8;border:1px solid #414752}
+.hkEditor .hkAdd{color:var(--lime)}
+.hkEditor button.listening,.hkEditor .hkChip:has(.listening){background:#364c26;border-color:var(--lime)}
+.hkEditor button:hover{filter:brightness(1.13)}
+.hkEditor .hkChip .hkRemove:hover{background:#562e32;color:#ffdada}
+.hkRow:has(.listening){background:#242d20}
+#hkPrompt{padding:10px 13px;background:#263425;border:1px solid #536c40;border-radius:11px;color:#dafaac;font-size:14px}
+#hkPrompt b{display:block;overflow-wrap:anywhere}
+.hkChoices{margin-top:7px;color:#c6d5c6;font-size:13px}
+#hkPrompt #hkNo{margin-left:auto}
+#hkReset{font-size:13px}
+.hkSingle #hkRows{max-height:none;padding:0}
+.hkSingle .hkRow{border:0;padding:0;min-height:36px}
+.hkSingle .hkLabel strong{font-size:14px}
+@media(max-width:550px){
+ #modal:has(#hkEditor) .body{padding:10px}
+ #modal:has(#hkEditor) .foot{padding:10px}
+ .hkEditor{gap:8px}
+ .hkTabs{gap:2px;padding:3px}
+ .hkTabs button{font-size:13px;padding:3px 1px}
+ .hkIntro,.hkBottom{font-size:12px}
+ #hkContext{font-size:12px}
+ #hkFind{font-size:16px}
+ .hkEditor .hkRow{gap:6px}
+ .hkEditor .hkLabel strong{font-size:14px}
+ .hkEditor .hkChip button,#hkPrompt button,.hkEditor .hkAdd{padding:4px 6px}
+ #hkPrompt{padding:8px}
+ .hkChoices{gap:4px}
+ #shortcutSettings small{font-size:11px}
+}
+
+#hkPrompt .hkChoices button.hkFree{color:var(--lime);background:#314126;border-color:#67864a}
+@media(max-width:540px){#hkPrompt .hkChoices button.hkFree{display:none}.hkBottom{font-size:12px}}
 </style>
 </head>
 <body>
 <header><div class="bar">
 <div class="brand"><span class="logo"><i></i><i></i><i></i><i></i><i></i></span>Candy Live</div>
 <nav><button data-tab="desk" class="active"><i data-i="deck"></i>導播台</button><button data-tab="songs"><i data-i="music"></i>音樂庫</button><button data-tab="sounds"><i data-i="fx"></i>音效庫</button><button id="myImports" data-tab="imports"><i data-i="folder"></i>我的匯入<small id="importCount" hidden></small></button></nav>
-<div class="actions"><button id="status" class="small"></button><button id="arrangeDesk" class="sub" aria-label="編排版面" title="編排版面"><i data-i="deck"></i><span>版面</span></button><button id="share" class="sub" title="複製分享連結" aria-label="複製分享連結" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 15l6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3M10 7l3-3a5 5 0 0 1 7 7l-3 3"/></svg><span>分享</span></button><button id="expand" title="全螢幕" data-i="expand"></button><button title="設定" id="settings" data-i="settings"></button></div>
+<div class="actions"><button id="status" class="small"></button><button id="shortcuts" class="sub" aria-label="鍵盤快捷鍵" title="鍵盤快捷鍵"><i data-i="keyboard"></i><span>快捷鍵</span></button><button id="arrangeDesk" class="sub" aria-label="編排版面" title="編排版面"><i data-i="deck"></i><span>版面</span></button><button id="share" class="sub" title="複製分享連結" aria-label="複製分享連結" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 15l6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3M10 7l3-3a5 5 0 0 1 7 7l-3 3"/></svg><span>分享</span></button><button id="expand" title="全螢幕" data-i="expand"></button><button title="設定" id="settings" data-i="settings"></button></div>
 </div></header>
 <main>
 <div id="moduleEditor" hidden></div>
@@ -1241,6 +1325,7 @@ function encodeWav(a){
 }
 
 const paths={
+keyboard:'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15.5h8',
 deck:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
 music:'M9 18V5l12-2v13M9 17.5a3.5 2.8 0 1 1-7 0 3.5 2.8 0 1 1 7 0M21 15.5a3.5 2.8 0 1 1-7 0 3.5 2.8 0 1 1 7 0',
 fx:'M2 11v2M6 7v10M10 3v18M14 6v12M18 9v6M22 11v2',
@@ -1480,7 +1565,7 @@ function remember(k,f){if(practiceMode)return f;try{return JSON.parse(localStora
 function save(){
  if(practiceMode)return
  if(deskChangedElsewhere)return note('另一分頁已更新台面。請重新整理本頁再編輯。')
- try{S.musicPage=page;localStorage.setItem(storeKey,JSON.stringify(S))}catch{note('裝置無法儲存變更，請先備份設定')}
+ try{S.musicPage=page;localStorage.setItem(storeKey,JSON.stringify(S));return true}catch{note('裝置無法儲存變更，請先備份設定')}
 }
 function note(msg,time=2400){
  clearTimeout(toastTimer);let t=$('toast');if($('modal').open)$('modal').append(t);else document.body.append(t)
@@ -2981,7 +3066,7 @@ function drawRotation(){
  $('playlistHint').textContent=parked?(parked.reserved!=null?'預點第 '+(parked.reserved+1)+' 首':parked.autoReturn?'插播中':'輪播已停'):r?'下一首　'+(nextAudio()?.title||''):'長按拖曳排序'
  $('playlistHint').title=$('playlistHint').textContent
  for(const b of tray.querySelectorAll('.playlistKey:not(.active) i'))b.innerHTML=icon('play',15)
- arrangePlaylistTiles();rotationLights()
+ arrangePlaylistTiles();rotationLights();refreshShortcuts()
 }
 function rotationLights(){
  const r=S.rotation,b=$('playlistKeys').querySelector('.active')
@@ -3808,7 +3893,7 @@ function drawPads(){
    el.append(b)
   }
  }
- arrange();applyLooks();lights();cloudWarm()
+ arrange();applyLooks();refreshShortcuts();lights();cloudWarm()
 }
 
 function moveSong(a,b){
@@ -3913,15 +3998,386 @@ async function init(){
  $('modal').addEventListener('close',endListen)
  $('modal').onclick=e=>{if(e.target===$('modal')&&!busy)closeBox()}
  $('modal').oncancel=e=>{if(busy)e.preventDefault()}
- document.addEventListener('keydown',e=>{
-  if(moduleDraft){if(e.key==='Escape')closeModules(false);return}
-  if($('guide').open||$('modal').open||e.target.matches('input,select,textarea')||e.repeat)return
-  if(cancelPadGesture&&e.key==='Escape'){e.preventDefault();cancelPadGesture();return}
-  if(e.code==='Space'){e.preventDefault();toggle()}else if(e.key==='Escape')panic()
-  else if(tab==='desk'&&!e.metaKey&&!e.ctrlKey&&!e.altKey){let i='1234567890-='.indexOf(e.key),j='qwerty'.indexOf(e.key);if(i>=0)$('keys').children[i]?.click();else if(j>=0)$('sounds').children[j]?.click()}
- })
+ installShortcuts()
  window.addEventListener('resize',()=>{if(!$('modal').open&&!scrubbing()){timeline();arrange()}})
  loadTrack(S.current,false);tick()
+}
+
+// Keyboard shortcuts are desk preferences. Explicit pad bindings travel with
+// the pad when it is reordered. Legacy shortcuts follow the visible page.
+const shortcutNames={
+ Space:'空白鍵',Shift:'Shift',Escape:'Esc',Enter:'Enter',Backspace:'退格',Delete:'Delete',
+ ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Home:'Home',End:'End',PageUp:'PgUp',PageDown:'PgDn',
+ Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',Backquote:'`',
+ NumpadAdd:'數字＋',NumpadSubtract:'數字－',NumpadMultiply:'數字×',NumpadDivide:'數字÷',NumpadDecimal:'數字.',NumpadEnter:'數字 Enter'
+}
+for(const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')shortcutNames['Key'+c]=c
+for(let i=0;i<10;i++){shortcutNames['Digit'+i]=String(i);shortcutNames['Numpad'+i]='數字 '+i}
+for(let i=1;i<=24;i++)shortcutNames['F'+i]='F'+i
+const shortcutDefaults={play:['Space'],next:['Shift'],panic:['Escape']}
+const pageShortcuts=['1234567890'.split('').map(x=>'Digit'+x).concat('Minus','Equal'),[...'QWERTY'].map(x=>'Key'+x)]
+const shortcutGroups={main:'播放控制',music:'音樂鍵',fx:'音效鍵',lists:'歌單輪播'}
+const shortcutActions={
+ play:'播放／暫停',next:'切歌',prev:'上一首',stop:'停止',panic:'全停',insert:'插歌',dj:'DJ 銜接',djCancel:'取消排定銜接',
+ loop:'單曲循環',trim:'設定片段',back5:'倒退 5 秒',forward5:'快轉 5 秒',verse:'跳到主歌',chorus:'跳到副歌',
+ quieter:'音樂音量 −5%',louder:'音樂音量 ＋5%',mute:'音樂靜音／恢復',fxQuiet:'音效音量 −5%',fxLoud:'音效音量 ＋5%',
+ muteFX:'音效靜音／恢復',fxstop:'停止音效',pgPrev:'音樂鍵上一頁',pgNext:'音樂鍵下一頁',fxPrev:'音效鍵上一頁',fxNext:'音效鍵下一頁',
+ fxStars:'收藏音效',allPlaylists:'全部歌單',exitRotation:'結束輪播',bookNext:'預點輪播的下一首',cancelReserve:'取消預點',reserveBack:'預點往前 1 秒',reserveForward:'預點往後 1 秒',
+ add:'加入待播',manage:'管理待播清單',edit:'編輯音樂鍵',fxEdit:'編輯音效鍵',arrangeDesk:'編排版面',expand:'全螢幕',settings:'設定',shortcuts:'設定快捷鍵'
+}
+function validShortcut(value){
+ if(typeof value!=='string'||value.length>32)return false
+ if(value==='Shift')return true
+ const code=value.replace(/^(?:Alt\+)?(?:Shift\+)?/,'')
+ return code!=='Shift'&&Object.hasOwn(shortcutNames,code)
+}
+function shortcutText(value){
+ return value.split('+').map(k=>shortcutNames[k]||k).join(' + ')
+}
+function checkKeyList(list){
+ if(!Array.isArray(list)||list.length>512||!list.every(validShortcut)||new Set(list).size!==list.length)throw Error('invalid shortcut')
+ return list.slice()
+}
+function checkShortcuts(data){
+ if(!data||typeof data.enabled!=='boolean'||!data.commands||typeof data.commands!=='object'||Array.isArray(data.commands))throw Error('invalid shortcuts')
+ const commands={}
+ for(const [id,keys] of Object.entries(data.commands)){
+  if(!Object.hasOwn(shortcutActions,id)&&!/^list:(favorites|(?:saved|bank|group):.{1,350})$/.test(id))throw Error('invalid shortcut command')
+  commands[id]=checkKeyList(keys)
+ }
+ return {enabled:data.enabled,commands}
+}
+function padAction(fx,k){return (fx?'f:':'m:')+k}
+function keyboardRows(edit){
+ const rows=[],prefs=S.shortcuts?.commands||{}
+ for(const [id,name] of Object.entries(shortcutActions)){
+  rows.push({group:'main',id,name,base:shortcutDefaults[id]||[],assigned:prefs[id]})
+ }
+ const lists=new Map(playlistChoices().map(l=>[l.key,l]))
+ for(const key of S.playlistPins){
+  const list=lists.get(key)
+  if(list?.songs.length)rows.push({group:'lists',id:'list:'+key,name:list.name,hint:list.songs.length+' 首',base:[],assigned:prefs['list:'+key],list})
+ }
+ for(const fx of [false,true]){
+  const count=(fx?soundLayout:musicLayout).visibleCount(),at=fx?S.fxPage:page
+  const pads=fx?soundPads():bankPads()
+  for(let k=0;k<Math.max(pads.length,edit?.fx===fx?edit.k+1:0);k++){
+   const p=edit?.fx===fx&&edit.k===k?edit.pad:pads[k]
+   if(!p)continue
+   const t=get(p.id)
+   if(!t)continue
+   const part=Math.floor(k/count),base=part===at?pageShortcuts[+fx][k%count]:null
+   rows.push({group:fx?'fx':'music',id:padAction(fx,k),name:p.label||t.title,hint:'第 '+(part+1)+' 頁 · '+pad(k+1)+'　'+(p.label===t.title?t.artist||t.group:t.title),
+    base:base?[base]:[],assigned:p.shortcuts,fx,k,track:t.id})
+  }
+ }
+ return rows
+}
+function resolveShortcuts(rows){
+ const bindings=new Map()
+ for(const row of rows)row.keys=[]
+ // An explicit mapping wins over the number/letter for an unedited page slot.
+ for(const explicit of [true,false])for(const row of rows){
+  if((row.assigned!=null)!==explicit)continue
+  for(const key of row.assigned??row.base){
+   if(!validShortcut(key)||bindings.has(key))continue
+   bindings.set(key,row);row.keys.push(key)
+  }
+ }
+ return bindings
+}
+let activeShortcuts=new Map()
+function refreshShortcuts(){
+ const rows=keyboardRows()
+ const enabled=S.shortcuts?.enabled!==false
+ activeShortcuts=enabled?resolveShortcuts(rows):new Map()
+ const labels=new Map(rows.map(r=>[r.id,r.keys?.map(shortcutText)||[]]))
+ $('shortcuts').classList.toggle('disabledKeys',!enabled)
+ for(const id of Object.keys(shortcutActions)){
+  const b=$(id)
+  if(!b)continue
+  const keys=labels.get(id)
+  if(enabled&&keys?.length)b.dataset.hotkey=keys.join(' / ')
+  else delete b.dataset.hotkey
+ }
+ for(const fx of [false,true]){
+  const start=(fx?S.fxPage:page)*(fx?soundLayout:musicLayout).visibleCount()
+  Array.from($(fx?'sounds':'keys').children).forEach((el,i)=>{
+   const n=el.querySelector('.num')
+   if(!n)return
+   const keys=labels.get(padAction(fx,start+i))||[]
+   const label=keys.join(' / ')
+   if(!el.dataset.originalTitle)el.dataset.originalTitle=el.title
+   el.title=el.dataset.originalTitle+(label?'　快捷鍵 '+label:'')
+   n.dataset.key=keys[0]||''
+   n.classList.toggle('keyHint',!!label)
+  })
+ }
+ for(const b of $('playlistKeys').querySelectorAll('[data-list]')){
+  const keys=labels.get('list:'+b.dataset.list)
+  if(!b.dataset.originalTitle)b.dataset.originalTitle=b.title
+  b.title=b.dataset.originalTitle+(keys?.length?'　快捷鍵 '+keys.join(' / '):'')
+ }
+}
+function performShortcut(row){
+ const id=row.id
+ if(row.track){
+  unlockAudio()
+  if(row.fx)fire(row.track)
+  else playMusicPad(row.track)
+  return
+ }
+ if(row.list){
+  const key=Array.from($('playlistKeys').children).find(b=>b.dataset.list===row.list.key)
+  if(key)key.click()
+  else if(S.rotation)rotationLock()
+  else if(parked)note('請先關閉目前歌單，再切換輪播')
+  return
+ }
+ if(['louder','quieter','fxLoud','fxQuiet'].includes(id)){
+  const input=$(id.startsWith('fx')?'fxlevel':'level')
+  input.value=+input.value+(['louder','fxLoud'].includes(id)?5:-5)
+  input.dispatchEvent(new Event('input',{bubbles:true}));return
+ }
+ if(['back5','forward5','verse','chorus'].includes(id)){
+  const c=playbackCue(),pos=music.currentTime
+  let target=pos+(id==='back5'?-5:5)
+  if(id==='verse'||id==='chorus'){
+   const label=id==='verse'?'主歌':'副歌'
+   const parts=c.parts.filter(([n,x])=>n.includes(label)&&x>=c.start&&x<c.end)
+   if(!parts.length)return note('目前片段沒有標記'+label)
+   target=(parts.find(p=>p[1]>pos+.15)||parts[0])[1]
+  }
+  const input=$('timeline').querySelector('input')
+  input.value=clamp(target,c.start,c.end-.05);input.dispatchEvent(new Event('input'));return
+ }
+ if(id==='bookNext'){
+  const r=openRotation()
+  if(!r)return note('請先開始輪播')
+  const i=(r.index+1)%r.ids.length
+  if(activePick()?.reserved!==i)reserveSong(r,i)
+  return
+ }
+ const el=$(id)
+ if(!el||el.disabled||el.hidden||el.closest('[hidden]'))return note('目前無法使用「'+row.name+'」')
+ el.click()
+}
+let shiftPress=null,shortcutCapture=null
+function keyboardTarget(e){
+ if(e.target?.matches?.('input[type=range]'))return /^(Arrow|Home|End|Page)/.test(e.code)
+ return e.target?.closest?.('input,textarea,select,[contenteditable]:not([contenteditable=false]),[role=textbox]')
+}
+function activeCapture(){
+ if(!$('modal').open||!shortcutCapture?.host.isConnected)shortcutCapture=null
+ return shortcutCapture
+}
+function dispatchShortcut(e,code,capture){
+ if(capture){
+  e.preventDefault()
+  if(code==='Escape')capture.cancel()
+  else if(validShortcut(code))capture.accept(code)
+  else capture.warn()
+  return
+ }
+ const row=activeShortcuts.get(code)
+ if(!row||e.defaultPrevented||$('guide').open||$('modal').open||moduleDraft||keyboardTarget(e)||document.hidden)return
+ if(tab!=='desk'&&!['play','panic','next','stop','prev','mute','muteFX','fxstop','shortcuts'].includes(row.id))return
+ if((editMode||soundEdit)&&!['edit','fxEdit','panic','shortcuts','play','stop'].includes(row.id))return
+ if(cancelPadGesture||cancelListDrag)return
+ e.preventDefault()
+ if(!e.repeat)performShortcut(row)
+}
+function installShortcuts(){
+ $('shortcuts').onclick=()=>openShortcuts()
+ for(const id of ['bank','fxBank','mix'])$(id).addEventListener('change',e=>e.target.blur())
+ // Space must not re-activate the last button clicked with a mouse
+ // when the user has disabled it or reassigned it. Preserve Tab focus.
+ document.addEventListener('click',e=>{
+  if(e.detail>0&&!e.target.closest('dialog'))e.target.closest('button')?.blur()
+ },true)
+ document.addEventListener('focusin',e=>{
+  if(keyboardTarget(e))activeCapture()?.cancel()
+ })
+ const cancelShift=()=>{shiftPress=null}
+ window.addEventListener('blur',cancelShift)
+ document.addEventListener('visibilitychange',cancelShift)
+ document.addEventListener('pointerdown',cancelShift,true)
+ document.addEventListener('compositionstart',cancelShift)
+ document.addEventListener('keydown',e=>{
+  const capture=activeCapture()
+  if(e.repeat&&/^Shift/.test(e.code))return
+  cancelShift()
+  if(e.isComposing||e.key==='Process'||e.metaKey||e.ctrlKey||e.getModifierState?.('AltGraph'))return
+  if(!capture){
+   if(moduleDraft){if(e.key==='Escape')closeModules(false);return}
+   if($('guide').open||$('modal').open||keyboardTarget(e))return
+   if(cancelPadGesture&&e.key==='Escape'){e.preventDefault();cancelPadGesture();return}
+  }
+  if(e.key==='Shift'||/^Shift(Left|Right)$/.test(e.code)){
+   if(!e.altKey&&!e.repeat)shiftPress={code:e.code,capture,target:e.target}
+   return
+  }
+  if(e.key==='Alt'||e.code==='Tab')return
+  if(capture&&e.repeat){e.preventDefault();return}
+  const code=(e.altKey?'Alt+':'')+(e.shiftKey?'Shift+':'')+e.code
+  dispatchShortcut(e,code,capture)
+ })
+ document.addEventListener('keyup',e=>{
+  if(!shiftPress||shiftPress.code!==e.code)return
+  const press=shiftPress;cancelShift()
+  if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||press.capture!==activeCapture()||press.target!==e.target)return
+  dispatchShortcut(e,'Shift',press.capture)
+ })
+ $('modal').addEventListener('close',()=>{if(!$('modal').open){shortcutCapture=null;cancelShift()}})
+}
+
+// Edit in a draft so Cancel, closing a dialog and ordinary key presses never
+// change the live mappings. A pad editor commits its shortcuts with the pad.
+function shortcutEditor(host,edit){
+ const rows=keyboardRows(edit),single=edit&&padAction(edit.fx,edit.k)
+ let group='main',enabled=S.shortcuts?.enabled!==false,reset=false
+ const changed=new Set()
+ for(const row of rows)if(edit?.changes.has(row.id)){row.assigned=edit.changes.get(row.id);changed.add(row)}
+ let bindings=resolveShortcuts(rows)
+ const byID=new Map(rows.map(r=>[r.id,r]))
+ const find=id=>host.querySelector('#'+id)
+ host.innerHTML=(single?'':`
+  <div class="hkIntro"><p>點現有快捷鍵來更換，或按「＋」新增，再按鍵盤上的鍵。</p><label><input id="hkEnabled" type="checkbox" ${enabled?'checked':''}>啟用快捷鍵</label></div>
+  <div class="hkTabs">${Object.entries(shortcutGroups).map(([k,name])=>'<button data-section="'+k+'">'+name+'</button>').join('')}</div>
+  <input id="hkFind" type="search" aria-label="搜尋操作、歌名或按鍵" placeholder="搜尋操作、歌名或按鍵">
+  <div id="hkContext"></div>`)+`
+  <div id="hkPrompt" role="status" hidden></div>
+  <div id="hkRows"></div>`+(single?'':`
+  <div class="hkBottom"><span>Shift 放開時觸發。支援字母、數字、方向鍵、Shift 或 Alt 組合鍵。</span><button id="hkReset">恢復預設</button></div>`)
+ const panel=find('hkPrompt'),box=find('hkRows')
+ const commit=$('confirm')
+ function cancel(){
+  if(shortcutCapture?.host===host)shortcutCapture=null
+  panel.hidden=true;panel.replaceChildren();commit.disabled=false
+  box.querySelector('.listening')?.classList.remove('listening')
+ }
+ function set(row,keys){
+  row.assigned=Array.from(new Set(keys));changed.add(row)
+  if(edit)edit.changes.set(row.id,row.assigned)
+ }
+ function changedRows(){
+  cancel();bindings=resolveShortcuts(rows);paint()
+ }
+ function prompt(msg,confirmText,yes){
+  panel.innerHTML='<b>'+esc(msg)+'</b><div class="hkChoices"><button id="hkNo">取消</button><button class="primary" id="hkYes">'+esc(confirmText)+'</button></div>'
+  panel.hidden=false;commit.disabled=true
+  find('hkNo').onclick=cancel;find('hkYes').onclick=yes
+  shortcutCapture={host,cancel,accept:code=>{if(code==='Enter')yes()},warn:()=>{}}
+ }
+ function record(row,old,source){
+  cancel()
+  source.classList.add('listening')
+  panel.hidden=false;commit.disabled=true
+  panel.innerHTML='<b>請按下要'+(old?'取代 '+esc(shortcutText(old)):'指定')+' 的鍵 · '+esc(row.name)+'</b><div class="hkChoices"><span>也可選</span><button data-code="Shift">Shift</button><button data-code="Space">空白鍵</button><button data-code="Escape">Esc</button><button id="hkNo">取消</button></div>'
+  const free=[...'ZXCASDFGHJKLBNMVUIOPQWERTY'].filter(c=>!bindings.has('Key'+c)).slice(0,4)
+  if(free.length)panel.querySelector('[data-code=Shift]').insertAdjacentHTML('beforebegin',free.map(c=>'<button class="hkFree" title="未使用的鍵" data-code="Key'+c+'">'+c+'</button>').join(''))
+  function accept(code){
+   if(row.keys.includes(code)){
+    if(row.track&&row.assigned==null){set(row,row.keys);changedRows()}
+    else cancel()
+    return
+   }
+   const owner=bindings.get(code)
+   function apply(){
+    if(owner)set(owner,owner.keys.filter(key=>key!==code))
+    set(row,old?row.keys.map(key=>key===old?code:key):[...row.keys,code])
+    changedRows()
+   }
+   if(owner){
+    const title=shortcutGroups[owner.group]+'「'+owner.name+'」'
+    prompt(shortcutText(code)+' 已用於'+title+'，改給「'+row.name+'」嗎？','移到這裡',apply)
+   }else apply()
+  }
+  find('hkNo').onclick=cancel
+  for(const btn of panel.querySelectorAll('[data-code]'))btn.onclick=()=>accept(btn.dataset.code)
+  shortcutCapture={host,cancel,accept,warn:()=>{panel.querySelector('b').textContent='請用英文字母、數字、方向鍵、功能鍵或 Shift、Alt 組合鍵'}}
+  if(single)panel.scrollIntoView({block:'nearest'})
+ }
+ function paint(){
+  let items
+  if(single)items=[byID.get(single)]
+  else{
+   for(const btn of host.querySelectorAll('[data-section]'))btn.setAttribute('aria-pressed',String(btn.dataset.section===group))
+   const query=fold(find('hkFind').value)
+   items=rows.filter(r=>query?fold([r.name,r.hint,...r.keys.map(shortcutText)].join(' ')).includes(query):r.group===group)
+   const groupInfo={main:'切回 Candy Live 分頁即可使用。輸入文字、設定按鍵時不會觸發播放。',music:'音樂鍵 · '+S.bank,fx:'音效鍵 · '+S.fxBank,lists:'常用歌單 · 按一次開始，再按可暫停。切換歌單前先結束輪播。'}
+   find('hkContext').textContent=query?'全部類別 · '+items.length+' 筆':groupInfo[group]+(['fx','music'].includes(group)?'　自訂鍵跟著按鍵，可跨頁使用。預設鍵跟著當頁位置。':'')
+  }
+  const oldScroll=box.scrollTop
+  box.replaceChildren()
+  for(const row of items){
+   const div=document.createElement('div')
+   div.className='hkRow';div.dataset.action=row.id;div.title=row.name+(row.hint?' · '+row.hint:'')
+   const label=single?'快捷鍵':row.name
+   const text=single?'':row.hint||''
+   div.innerHTML='<div class="hkLabel"><strong>'+esc(label)+'</strong>'+(text?'<small>'+esc(text)+'</small>':'')+'</div><div class="hkKeys"></div>'
+   const buttons=div.lastElementChild
+   for(const value of row.keys){
+    const chip=document.createElement('div'),name=shortcutText(value)
+    chip.className='hkChip'
+    chip.innerHTML='<button class="hkSet" type="button"><kbd>'+esc(name)+'</kbd></button><button class="hkRemove" type="button">×</button>'
+    const replace=chip.firstElementChild,remove=chip.lastElementChild
+    replace.title='更換「'+row.name+'」的快捷鍵 '+name
+    replace.setAttribute('aria-label',replace.title)
+    remove.title='移除「'+row.name+'」的快捷鍵 '+name;remove.setAttribute('aria-label',remove.title)
+    replace.onclick=()=>record(row,value,replace)
+    remove.onclick=()=>{set(row,row.keys.filter(x=>x!==value));changedRows()}
+    buttons.append(chip)
+   }
+   const add=document.createElement('button')
+   add.className='hkAdd';add.type='button'
+   add.textContent=row.keys.length?'＋':'＋ 設定'
+   add.title='為「'+row.name+'」新增快捷鍵';add.setAttribute('aria-label',add.title)
+   add.onclick=()=>record(row,null,add)
+   buttons.append(add);box.append(div)
+  }
+  if(!items.length)box.innerHTML='<p class="blank">'+(find('hkFind').value?'找不到這個操作或按鍵':'這裡還沒有可設定的按鍵')+'</p>'
+  box.scrollTop=oldScroll
+ }
+ if(!single){
+  find('hkEnabled').onchange=e=>{enabled=e.target.checked;cancel()}
+  find('hkFind').onfocus=cancel
+  find('hkFind').oninput=()=>{cancel();box.scrollTop=0;paint()}
+  for(const btn of host.querySelectorAll('[data-section]'))btn.onclick=()=>{cancel();group=btn.dataset.section;find('hkFind').value='';box.scrollTop=0;paint()}
+  find('hkReset').onclick=()=>{
+   cancel()
+   prompt('恢復所有快捷鍵的預設值？所有按鍵組的自訂快捷鍵都會清除，歌曲與版面會保留。','恢復預設',()=>{
+    reset=true;changed.clear()
+    for(const row of rows)row.assigned=undefined
+    enabled=find('hkEnabled').checked=true
+    changedRows()
+   })
+  }
+ }
+ paint()
+ return ()=>{
+  cancel()
+  if(reset){
+   for(const bank of [...Object.values(S.banks),...Object.values(S.fxBanks)])for(const p of bank)if(p)delete p.shortcuts
+   delete S.shortcuts
+  }
+  if(!changed.size&&enabled===(S.shortcuts?.enabled!==false))return
+  const prefs=S.shortcuts??={commands:{}}
+  prefs.enabled=enabled
+  for(const row of changed){
+   if(!row.track){prefs.commands[row.id]=row.assigned;continue}
+   const p=(row.fx?soundBankForEdit():S.banks[S.bank])[row.k]
+   if(p)p.shortcuts=row.assigned
+  }
+ }
+}
+function openShortcuts(){
+ let commit
+ modal('鍵盤快捷鍵','<section id="hkEditor" class="hkEditor"></section>','儲存快捷鍵',()=>{
+  commit();closeBox();drawPads()
+  if(save())note(S.shortcuts?.enabled===false?'快捷鍵已停用':'快捷鍵已儲存',1500)
+ })
+ commit=shortcutEditor($('hkEditor'))
 }
 
 let busy=false,listenPlayer=new Audio(),listenId='',listenButton=null,listenSeq=0
@@ -3967,22 +4423,24 @@ function manage(){
  $('appendq').onclick=()=>{let n=$('listname').value,ids=S.banks[n]?.filter(p=>get(p?.id)).map(p=>p.id)||tracks.filter(t=>!t.fx&&t.group===n).map(t=>t.id);S.queue.push(...ids);save();queue();closeBox();note('已加入 '+ids.length+' 首')}
  $('clearq').onclick=()=>modal('清空待播清單？','<p class="hint">保留目前歌曲和已儲存的按鍵組。</p>','清空',()=>{S.queue=[];save();queue();closeBox()})
 }
-function editPad(fx,k,draft){
+function editPad(fx,k,draft,changes=new Map()){
  let p={...(draft||(fx?soundPads():bankPads())[k])}
  p.color??=k%12;p.symbol??=fx?'fx':symbols[k%12]
  let t=get(p.id)
  if(!t)return pick(fx,fx?'選擇音效 · 按鍵 '+pad(k+1):'選擇按鍵音檔',s=>editPad(fx,k,fx?soundPad(s,k):{...p,id:s.id,label:cue(s).tag||s.title}))
  let icons=[...symbols,...fxSymbols,'flag','fx','star']
  modal((fx?'音效鍵 ':'音樂鍵 ')+pad(k+1),`<div class="row"><strong class="flex ellipsis">${esc(t.title)}</strong><button class="sub" id="change">${fx?"更換音效":"更換音檔"}</button><button id="clip" class="sub">設定片段</button></div><label class="field">按鍵用途<input id="label" maxlength="30" value="${esc(p.label)}" placeholder="例如　謝謝禮物"></label>
+ <div class="hkEditor hkSingle" id="padShortcut"></div>
  <details id="singleStyle"><summary>單鍵字體與圖示　<small id="keyMode"></small></summary>
  <div id="singleDemo" class="free"><div class="pad sample" id="sampleKey" data-id="preview"><span class="symbol"></span><b></b><span class="name"></span></div>
  <div class="fontControls" id="singleFonts"></div></div></details>
  <div class="row wrap" id="palette">${color.map((v,i)=>`<button title="顏色 ${i+1}" style="--t:${v}" class="swatch"></button>`).join('')}</div><div class="row wrap" id="icons">${icons.map(s=>`<button class="chip" title="${s}">${icon(s,22)}</button>`).join('')}</div><button class="red" id="emptyPad">清除此鍵</button>`,'儲存按鍵',()=>{p.label=$('label').value.trim()||t.title;put(p)})
+ const commitKeys=shortcutEditor($('padShortcut'),{fx,k,pad:p,changes})
  function put(newPad){
   if(!fx&&!S.banks[S.bank])S.banks[S.bank]=bankPads()
   const arr=fx?soundBankForEdit():S.banks[S.bank]
   while(arr.length<=k)arr.push(null)
-  arr[k]=newPad;save();drawPads();closeBox();if(newPad)warm(get(newPad.id))
+  arr[k]=newPad;commitKeys();save();drawPads();closeBox();if(newPad)warm(get(newPad.id))
  }
  const updatePreview=singleKeyForm(p,fx,t)
  function mark(){
@@ -3992,8 +4450,8 @@ function editPad(fx,k,draft){
  }
  mark()
  $('emptyPad').onclick=()=>{closeBox();(fx?soundLayout:musicLayout).clearSlot(k)}
- $('change').onclick=()=>{p.label=$('label').value;pick(fx,fx?'更換音效':'更換音檔',s=>editPad(fx,k,{...p,id:s.id,label:(fx||p.label===t.title)?(cue(s).tag||s.title):p.label}))}
- $('clip').onclick=()=>{if(!fx&&S.rotation)return rotationLock();if(needsSource(t))return unavailable();p.label=$('label').value;trim(t,()=>editPad(fx,k,p))}
+ $('change').onclick=()=>{p.label=$('label').value;pick(fx,fx?'更換音效':'更換音檔',s=>editPad(fx,k,{...p,id:s.id,label:(fx||p.label===t.title)?(cue(s).tag||s.title):p.label},changes))}
+ $('clip').onclick=()=>{if(!fx&&S.rotation)return rotationLock();if(needsSource(t))return unavailable();p.label=$('label').value;trim(t,()=>editPad(fx,k,p,changes))}
 }
 function showDesk(){endListen();drawRotation();tab='desk';$('library').hidden=true;$('desk').hidden=false;navState();arrange()}
 function navState(){applyModules();document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}
@@ -4406,6 +4864,7 @@ function checkedDesk(packet){
   if(p===null)return null
   check(obj(p)&&str(p.label,1024)&&int(p.color,11)&&str(p.symbol)&&Object.hasOwn(paths,p.symbol))
   const pad={id:resolve(p.id,fx),label:p.label,symbol:p.symbol,color:p.color}
+  if(p.shortcuts!==undefined)pad.shortcuts=checkKeyList(p.shortcuts)
   if(p.look!==undefined){
    check(obj(p.look))
    const {font,icon,detail,fill}=p.look
@@ -4440,6 +4899,7 @@ function checkedDesk(packet){
   check(Array.isArray(s.playlistPins)&&s.playlistPins.every(key=>key===null||str(key,350)))
   result.playlistPins=s.playlistPins;result.fixedPlaylists=!!s.fixedPlaylists
  }
+ if(s.shortcuts!==undefined)result.shortcuts=checkShortcuts(s.shortcuts)
  if(s.dj){
   const {mode,grid,seconds}=s.dj
   check(typeof mode==='string'&&Object.hasOwn(transitions,mode)&&[1,4].includes(grid)&&num(seconds,12)&&seconds>=.5)
@@ -5494,7 +5954,26 @@ function lessons(){
    ['#djGrid [data-grid="1"]','選下一拍，四個燈顯示目前歌曲的節拍。'],
    ['#djSnap','把進歌位置貼齊最近的拍點。'],['#djGo','按下一拍接，略過原先的 A 切點。'],
    ['#dj','再打開 DJ，看看如何關閉。'],['#djCalibration summary','拍點不準時可以手動校拍。'],['.beatHere','把目前的位置設為第 1 拍。'],
-   ['#djModes [data-mode=off]','選關閉可停用自動銜接。'],['#djDone','確認關閉 DJ 並返回。'],['#panic','全停會同時停止音樂和音效。']]]
+   ['#djModes [data-mode=off]','選關閉可停用自動銜接。'],['#djDone','確認關閉 DJ 並返回。'],['#panic','全停會同時停止音樂和音效。']]],
+  ['設定電腦快捷鍵','#shortcuts',[
+   ['#settings','點右上角設定。寬螢幕也能按上方的鍵盤圖示。'],
+   ['#shortcutSettings','打開「鍵盤快捷鍵」，可看到每項操作目前用的鍵。'],
+   ['[data-action="next"] .hkSet','點切歌右邊的 Shift，準備改鍵。'],
+   ['#hkPrompt','在鍵盤上按 Z。這裡只會記錄，不會真的切歌。','key','KeyZ'],
+   ['[data-action="next"] .hkAdd','想讓兩個鍵都能切歌，再按同一列的加號。'],
+   ['#hkPrompt [data-code="Shift"]','加入 Shift。單獨按下再放開才會切歌。'],
+   ['[data-section="music"]','切到音樂鍵，按歌曲名稱確認要改的是哪一格。'],
+   ['[data-action="m:0"] .hkSet','按第一個音樂鍵旁的數字，換成英文字母。'],
+   ['#hkPrompt','在鍵盤上按 A。自訂鍵會跟著這個音樂鍵移動。','key','KeyA'],
+   ['[data-section="fx"]','音效鍵也能分開設定。'],
+   ['[data-action="f:0"] .hkSet','更換第一個音效鍵的快捷鍵。'],
+   ['#hkPrompt','按下 S。如果按鍵已在使用，會先請你確認。','key','KeyS'],
+   ['#confirm','儲存後回到導播台。現在試用剛剛的快捷鍵。'],
+   ['#keys .pad','按 A，觸發第一個音樂鍵。','key','KeyA'],
+   ['#sounds .pad','按 S，播放第一個音效。','key','KeyS'],
+   ['#play','按空白鍵，暫停或繼續播放。','key','Space'],
+   ['#next','按 Z 切到下一首。若開啟 DJ，會沿用銜接方式。','key','KeyZ'],
+   ['#panic','按 Esc 全停。教學中的改動不會寫入你的台面。','key','Escape']]]
  ]
 }
 
@@ -5617,7 +6096,7 @@ function startGuide(){
   $('guideTitle').textContent=tool
   $('guidePrev').disabled=!i
   next.querySelector('span').textContent=i===steps.length-1?'完成':'下一章'
-  use.textContent=({songs:'去音樂庫',sounds:'去音效庫',imports:'去匯入','#settings':'去設定','#arrangeDesk':'去排版'})[target]||'去操作'
+  use.textContent=({songs:'去音樂庫',sounds:'去音效庫',imports:'去匯入','#settings':'去設定','#shortcuts':'設快捷鍵','#arrangeDesk':'去排版'})[target]||'去操作'
   const ticket=++serial
   frame?.remove();focusTarget=null;spot.hidden=pointer.hidden=true
   frame=document.createElement('iframe')
@@ -5673,7 +6152,10 @@ function startGuide(){
    const r=el.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2
    if(!reduced)pointer.animate([{transform:'scale(1)'},{transform:'scale(.55)'},{transform:'scale(1)'}],{duration:285})
    const emit=type=>el.dispatchEvent(new w.Event(type,{bubbles:true}))
-   if(kind==='slide'){
+   if(kind==='key'){
+    const key=value==='Space'?' ':value.startsWith('Key')?value.slice(3).toLowerCase():value
+    for(const type of ['keydown','keyup'])el.dispatchEvent(new w.KeyboardEvent(type,{key,code:value,bubbles:true,cancelable:true}))
+   }else if(kind==='slide'){
     const start=+el.value
     for(let k=1;k<=12;k++){
      el.value=start+(value-start)*k/12
@@ -5721,6 +6203,7 @@ function startGuide(){
   else if(['songs','sounds'].includes(target))showLib(target==='sounds')
   else{
    if(tab!=='desk')showDesk()
+   if(target==='#shortcuts')return openShortcuts()
    if(target==='#settings')return settings()
    if(target==='#arrangeDesk')return openModules()
    if(target==='#trim'||target==='#insert'&&!S.rotation)return document.querySelector(target).click()
@@ -5758,6 +6241,7 @@ function practicePause(on){
 
 function settings(){
  modal(live?'導播台設定':'設定與離線使用',`${live?'<section class="deskTransfer"><h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="8" height="15" rx="2"/><path d="M6 18.5h.1M6 4V2h16v14h-9m-1 4h7m-3-4v4M13 9h5m-2-2 2 2-2 2"/></svg>跨裝置轉移</h3><p class="hint">把音樂鍵、音效鍵、收藏和歌單帶到另一台裝置，免重新選歌。</p><div class="row"><button class="primary" id="sendDesk">傳送我的台面</button><button class="sub" id="receiveDesk">接收台面</button></div></section>':''}
+ <button id="shortcutSettings" class="sub">${icon('keyboard',20)}鍵盤快捷鍵<span class="flex"></span><small>設定播放、音樂鍵與音效鍵　›</small></button>
  <section class="guideSetting">
   <h3>${icon('list',19)}操作教學</h3><button class="sub" id="reviewGuide">重看教學</button>
   ${guideChoice('startMode')}
@@ -5769,12 +6253,13 @@ function settings(){
  <div class="starBackup"><div class="row"><strong>我的收藏</strong><span class="flex"></span><small id="starCount"></small></div><p class="hint">收藏會在此瀏覽器自動保存，網站更新時會沿用。換裝置或清除網站資料前，先備份收藏。</p><div class="row"><button class="sub flex" id="exportStars">備份收藏</button><button class="sub flex" id="importStars">匯入收藏</button></div></div>
  <div id="progress" class="accent" role="status"></div>
  <div class="row wrap"><button class="sub flex" id="backup">備份台面設定</button><button class="sub flex" id="recover">還原設定</button></div>
- <p class="hint">備份包含歌單曲序、常用歌單、自訂歌單、按鍵、段落、音量、收藏與待播順序，不含音檔。還原時請選用相同曲庫。</p>
+ <p class="hint">備份包含歌單曲序、常用歌單、自訂歌單、按鍵、快捷鍵、段落、音量、收藏與待播順序，不含音檔。還原時請選用相同曲庫。</p>
  <h3>輪播預點與 DJ 銜接</h3><p class="hint">輪播時，點歌名會立即換歌。點旁邊的「預點」，可拖到想要的秒數或點選副歌。這首播完或按「切歌」，就從指定位置開始，之後照歌單順序播。</p>
  <p class="hint">想提早換歌，按「DJ 銜接」。藍色 A 設定目前這首在哪裡開始交接，綠色 B 設定下一首從哪裡進。例如 A 01:20、B 00:42、交叉淡化 3 秒，A 到 01:20 時 B 從 00:42 淡入，A 於 01:23 停止。卡點硬切則直接換歌。試聽會暫停主台並從同一裝置出聲，結束後恢復。按「排定銜接」才會等到 A 切點，「現在接」或「下一拍接」會略過 A 的切點。勾選「後續切歌也用這個模式」可沿用模式，切點只用一次。選「關閉」再按「關閉 DJ」可停用。</p>
  <h3>直播操作</h3><p class="hint">輕點歌單開始輪播。上下滑可捲動畫面，長按歌單或歌名拖到綠線，就能插入排序，原本播放和預點的歌曲會保留，點「復原」可放回。輪播中點曲目直接跳播，接著照歌單順序循環。輪播中按音樂鍵即可插播，歌單保持展開。插播結束、再按同一個音樂鍵或按總控暫停，都會從原曲中斷的秒數繼續。連按不同音樂鍵也會保留第一次的接回位置。點其他曲目可直接改播。點「關閉歌單」可取消接回並回到待播清單。音效鍵可照常使用。未輪播時，點一下音樂鍵播放，再點一次暫停。長按音樂鍵或音效鍵，拖到綠線排序，原地放開可編輯。音樂鍵和音效鍵可分別編輯、新增頁面，並調整每頁 1 到 256 鍵，拖動按鍵移位、拉右下角改大小，開啟磁吸可貼齊其他鍵的邊緣。音效鍵旁的星號可打開常用收藏。左右滑動音量條調整音樂或音效音量，輕點不會改變音量。按住波形左右拖曳即可定位。插歌排在下一首，切歌立即換歌。拖動清單左邊的六點可排序，輕點可指定位置。音效會在獨立聲道播放，再點一次即停。</p>
- <p class="hint">鍵盤　1 到 0、-、= 觸發音樂，Q 到 Y 觸發音效，空白鍵播放或暫停，Esc 全停。</p>`)
+ <p class="hint">鍵盤預設值　空白鍵播放或暫停，單按 Shift 切歌，Esc 全停。1 到 0、-、= 觸發當頁音樂，Q 到 Y 觸發當頁音效。可在「鍵盤快捷鍵」自訂或停用。</p>`)
  personalTools();deskTools()
+ $('shortcutSettings').onclick=openShortcuts
  bindGuideChoice('startMode')
  $('reviewGuide').onclick=()=>{closeBox();startGuide()}
  if($('sendlink'))$('sendlink').onclick=copyStudio
