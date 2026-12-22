@@ -1,4 +1,4 @@
-const name='livecue-app-11',root=new URL('./',self.location).href
+const name='livecue-app-12',root=new URL('./',self.location).href
 self.addEventListener('install',ev=>ev.waitUntil(caches.open(name).then(c=>c.addAll([root,'./manifest.webmanifest','./icon.svg'])).then(()=>self.skipWaiting())))
 self.addEventListener('activate',ev=>ev.waitUntil((async()=>{for(const n of await caches.keys())if(n.startsWith('livecue-app-')&&n!==name)await caches.delete(n);await self.clients.claim()})()))
 self.addEventListener('fetch',ev=>{
