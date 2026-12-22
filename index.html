@@ -1142,11 +1142,35 @@ html.signingOff{overflow:hidden}
 @media(max-width:365px){.bar #status{display:none}.bar .brand{gap:2px}}
 @media(max-height:430px){.endRule{margin:12px 0 6px}.signedOff p{margin:5px 0 14px}.signedOff{padding:12px}}
 #passAnchor{touch-action:none;user-select:none;-webkit-user-select:none}
+#pullGuide{background:linear-gradient(180deg,#080c1066,#080c1099 64%,#080c10d1)}
+.passLine{border-top:3px solid currentColor;box-shadow:0 -6px 38px 4px currentColor}
+.passLine span{bottom:calc(12px + env(safe-area-inset-bottom));font-size:14px;background:#15181c}
+.passHint{top:clamp(20px,calc(var(--edge) * .25),230px);padding:18px 24px;gap:15px}
+.passHint strong{font-size:clamp(21px,3vw,34px)}
+.passHint small{font-size:15px}
+.passHint svg{width:44px;height:44px}
+#pullGuide.ready{--signal:#ff948c;background:linear-gradient(180deg,#0d0c1099,#080a0fbf 60%,#62171ee6)}
+.ready .passHint{background:#301d24;border:2px solid;box-shadow:0 0 52px #fb61542b}
+#offAir{height:100%;height:100dvh;isolation:isolate;background:radial-gradient(ellipse 65% 80% at 50% 35%,#21352a 0%,#10161a 55%,#0b0e12 100%)}
+.signedOff{width:100%;padding:20px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.signedOff h1{max-width:100%;font-size:clamp(65px,min(15vw,15vh),142px);white-space:nowrap;font-weight:900;letter-spacing:.04em;margin:0;color:#f5ffe9;text-shadow:0 0 64px #c0f48a29}
+.signedOff p{margin:10px 0 36px;font-size:clamp(15px,2vw,20px);color:#ced9d9}
+.outMark{font-size:clamp(20px,3vw,32px)}
+.endRule{font-size:14px;margin:24px 0 3px}
+#backOnAir{min-height:50px;font-size:17px;font-weight:750;padding-inline:30px}
+.outWave{display:flex;align-items:center;justify-content:space-between;position:absolute;z-index:-1;left:0;right:0;top:24%;height:52%;opacity:.48;mask-image:linear-gradient(90deg,black,transparent 33%,transparent 67%,black)}
+.outWave i{width:.67%;border-radius:8px;background:linear-gradient(#a9eaaa,#83dac2 50%,#586582)}
+@media(prefers-reduced-motion:no-preference){
+ .outWave i{animation:waveSettle 1.25s cubic-bezier(.16,.8,.24,1) both}
+ @keyframes waveSettle{0%{transform:scaleY(.03)}50%{transform:scaleY(1.35)}100%{transform:scaleY(1)}}
+}
+@media(max-width:600px){.outWave{opacity:.27;mask-image:linear-gradient(90deg,black,transparent 19%,transparent 81%,black)}.passHint{padding:12px 14px}}
+@media(max-height:440px){.signedOff{padding:8px}.signedOff h1{font-size:48px}.signedOff p{margin:4px 0 14px}.endRule{margin:6px 0}}
 .songTools{display:flex;align-items:center;gap:7px;min-width:0;flex-shrink:0}
 #singToggle{color:#ffeb9a;border-color:#59533c;gap:5px}
 #singToggle[aria-pressed=true]{background:#443e24;border-color:#877738;color:#ffea7b}
 #singToggle:hover{border-color:#ffe36b}
-#singStage{grid-area:sing;min-width:0;width:100%;padding:6px 14px 12px;position:relative;text-align:center;align-self:stretch;overflow:hidden;isolation:isolate;border:1px solid #393b40;border-radius:14px;background:linear-gradient(180deg,#111216,#090a0c);color:#fff;--singSize:72px;--nextSize:32px;--rise:0px}
+#singStage{grid-area:sing;min-width:0;width:100%;padding:4px 12px;position:relative;text-align:center;align-self:stretch;overflow:hidden;isolation:isolate;border:1px solid #393b40;border-radius:14px;background:linear-gradient(180deg,#111216,#090a0c);color:#fff;--singSize:72px;display:flex;flex-direction:column}
 #singStage .singHead{display:flex;gap:4px;align-items:center;color:#c4c8d3;font-size:13px;line-height:1.35;white-space:nowrap}
 .singHead button{padding:2px 7px;min-height:32px;gap:6px;color:#edeef3;letter-spacing:0}
 .singHead button:is(:hover,:focus-visible){background:#34363e;color:#fff}
@@ -1155,17 +1179,8 @@ html.signingOff{overflow:hidden}
 #wordsSize{font-weight:650;color:#ffe570;font-variant-numeric:tabular-nums}
 #wordsBigger,#wordsSmaller{background:#26282e;border:1px solid #373a45;font-size:14px}
 #wordsBigger:hover,#wordsSmaller:hover{border-color:#ffe570}
-#lyricLine,#nextLyric{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;white-space:pre;letter-spacing:0;line-height:1.3;min-width:0}
-#lyricLine{font-size:var(--singSize);font-weight:900;min-height:1.3em;display:flex;align-items:center;justify-content:center;margin-top:var(--rise);-webkit-text-stroke:.012em;filter:drop-shadow(0 3px 2px #000)}
-#sungText{position:relative;display:inline-block}
-#sungText:after{content:attr(data-words);position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--sung,0%)) 0 0);color:#ffe24e;pointer-events:none}
-#nextLyric{font-size:var(--nextSize);min-height:1.3em;font-weight:700;color:#bbc1cd;margin-top:2px}
-#singStage.notice #sungText{font-size:min(.68em,5.9vw,52px);color:#f2f4f7}
-#singStage.notice #nextLyric{font-size:min(var(--nextSize),4.6vw,26px);min-height:calc(1.3 * var(--nextSize))}
-#singStage.notice #lyricLine{min-height:calc(1.3 * var(--singSize))}
 #playerModule.singing .player{grid-template-areas:"art info" "art wave" "sing sing" "transport transport"}
 #playerModule.singing #cover{max-height:142px;width:clamp(95px,10vw,144px);aspect-ratio:1}
-main>#singStage{display:block;margin:0 0 14px}
 #desk.wordsScroll{overflow:auto;overscroll-behavior:contain;align-content:start;scroll-padding:12px;scrollbar-width:thin;scrollbar-color:#49505e transparent;padding:4px;margin-left:-4px;margin-right:-4px}
 #singEditor .readjust{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #singEditor .readjust button{flex:1;padding:7px 9px}
@@ -1189,7 +1204,6 @@ main>#singStage{display:block;margin:0 0 14px}
  #syncWords{padding:1px 3px}
  #syncKind{font-size:11px}
  #hideWords svg{width:17px}
- #singStage.notice #sungText{font-size:min(.64em,6.4vw)}
 }
 @media(max-height:740px){
  #playerModule.singing .player{grid-template-areas:"art info" "sing sing" "wave wave" "transport transport";gap:7px;padding:9px}
@@ -1211,8 +1225,6 @@ main>#singStage{display:block;margin:0 0 14px}
  .songTools button#vocalSwitch,.songTools button#singToggle,.songTools button#trim{font-size:12px;padding:2px 8px;min-height:30px}
  .info .timer{grid-area:1/2/3/3;flex-wrap:wrap;justify-content:flex-end}
  #artist{grid-area:2/1/3/2}
- #singStage{display:flex;flex-direction:column}
- #singStage .singHead{order:2;margin-top:5px}
  .info #state{display:none}
  #playerModule.singing .player{grid-template-areas:"art info" "sing sing" "wave wave" "transport transport"}
 }
@@ -1222,8 +1234,6 @@ main>#singStage{display:block;margin:0 0 14px}
 @container(max-width:740px){.customDesk .info .songTools{grid-area:3/1/4/3;justify-content:flex-start}.customDesk .info .timer{grid-area:1/2/3/3}.customDesk #artist{grid-area:2/1/3/2}}
 @container(max-width:270px){.customDesk .info .timer{grid-area:3/1/4/3}.customDesk .info .songTools{grid-area:4/1/5/3}.customDesk #artist{grid-area:2/1/3/3}}
 @media(max-width:740px) and (min-height:741px){
- #singStage .singHead{order:0;margin-top:0}
- #singStage{display:block}
 }
 @media(min-width:971px){
  #desk.wordsScroll>#songPanel{position:sticky;top:0;max-height:inherit;align-self:start;height:calc(var(--deskRoom) - 8px)}
@@ -1237,12 +1247,70 @@ main>#singStage{display:block;margin:0 0 14px}
 @media(max-width:740px) and (min-height:800px){
  #playerModule.singing .player{grid-template-areas:"art info" "wave wave" "sing sing" "transport transport";gap:7px}
  #playerModule.singing #timeline .rail{height:37px}
- #singStage{display:flex;flex-direction:column;padding-bottom:5px}
- #singStage .singHead{order:2;margin-top:2px}
  #playerModule.singing #cover{height:57px;width:57px}
  .singing .transport .volume{margin-top:0}
  #consoleSurface:has(.singing) #desk{margin-top:10px}
 }
+/* The same lyric panel can sit in the default player or anywhere in the user's layout. */
+#lyricsModule{grid-area:sing;align-self:stretch}
+#lyricsModule>.partBody{container-type:inline-size;overflow:hidden}
+#singStage{padding:4px 10px;display:flex;flex-direction:column;background:radial-gradient(ellipse at 20% 110%,#20313855,transparent 64%),linear-gradient(135deg,#111419,#0c0d10)}
+#singStage .singHead{flex:none;margin:0;order:0}
+#lyricHint{color:#a1aab8;font-size:12px;margin-right:10px}
+#followLyrics{color:var(--lime);background:#26301f}
+#singStage.browsing :is(#syncKind,#lyricHint),#singStage.notice #lyricHint{display:none}
+#lyricWindow{position:relative;flex:1;min-height:0;overflow:hidden}
+#lyricViewport,#lyricNotice,#lyricChoice{position:absolute;inset:0;display:flex;align-items:center}
+#lyricViewport{cursor:ns-resize;touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:var(--singSize);line-height:1.19;font-weight:900;letter-spacing:0;white-space:pre;outline-offset:-2px}
+#lyricViewport:focus-visible{outline:2px solid #c1f56aa8;border-radius:9px}
+.lyricRow{display:flex;position:absolute;align-items:center;justify-content:center;width:100%;pointer-events:none;color:#e0e6ef}
+.lyricRow span{position:relative;display:block;flex:none;-webkit-text-stroke:.012em}
+.lyricRow.pointed{color:white;text-shadow:0 2px 5px #0008}
+#sungText:after{content:attr(data-words);position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--sung,0%)) 0 0);color:#ffe24e;pointer-events:none}
+#singStage.browsing{border-color:#9acb66;background:radial-gradient(ellipse at 50% 50%,#1c2d26,#0d1112)}
+.browsing #sungText:after{display:none}
+.browsing .lyricRow.pointed{color:#ddffa6}
+#lyricChoice{justify-content:space-between;pointer-events:none;color:var(--lime)}
+#lyricStamp{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#playLine{pointer-events:auto;width:42px;height:42px;color:#192305;background:var(--lime);padding:0 0 0 2px;border-radius:50%;box-shadow:0 0 20px #acff5922}
+#playLine:hover{background:#d7ff96}
+#lyricNotice{justify-content:center;flex-direction:column;font-size:min(6.4cqw,42px);line-height:1.3}
+#lyricNotice small{color:#adb6c5;font-size:min(4.4cqw,19px)}
+#lyricsLayout{color:#bec9d6}
+@media(max-width:740px),(max-height:660px){#singStage .singHead{order:2}}
+@container(max-width:575px){#singStage{padding:3px 6px}#lyricHint{display:none}#singStage .singHead{font-size:12px;gap:3px}#syncKind{font-size:11px}.singHead button,#wordsSmaller,#wordsBigger{font-size:12px;min-width:26px;padding:2px 5px;min-height:31px;gap:3px}}
+@container(max-width:380px){#syncWords svg{display:none}#syncKind{max-width:6em}.browsing #syncWords{display:none}}
+@container(max-width:300px){#syncKind,#wordsSize{display:none}#wordsBigger,#wordsSmaller{padding:2px 3px}#playLine{width:36px;height:36px}}
+@container(max-width:216px){#wordsBigger,#wordsSmaller{display:none}#lyricStamp{font-size:10px}#playLine{width:30px;height:30px;min-height:30px;min-width:30px}#singStage{padding:2px}}
+@container(max-width:145px){#lyricsLayout,#hideWords,#lyricStamp{display:none}#lyricChoice{justify-content:flex-end}.browsing #lyricViewport{margin-right:23px}}
+#singStage.tiny .singHead{display:none}
+#singStage.tiny.browsing .singHead{position:absolute;top:1px;left:1px;display:flex;z-index:2}
+#singStage.tiny.browsing .singHead>:not(#followLyrics){display:none}
+#singStage.tiny #followLyrics{min-height:20px;font-size:10px;padding:1px 4px}
+/* A live needle and a separate green destination make the pending jump explicit. */
+#timeline .rail.scrubbing .needle{width:2px;background:white}
+#timeline .rail.scrubbing .needle:before{box-shadow:none}
+.seekProposal{display:none;position:absolute;pointer-events:none;inset-block:-3px;width:3px;background:var(--lime);box-shadow:0 0 7px #bbff6599}
+.scrubbing .seekProposal{display:block}
+.seekProposal:before{content:"";position:absolute;top:-2px;left:-5px;border-top:7px solid var(--lime);border-inline:6px solid transparent}
+#timeline .seekBubble{max-width:100%;top:-38px;text-overflow:ellipsis;overflow:hidden;font-weight:700}
+#timeline .bars .nowSection{color:#131a17;background:var(--t);font-weight:750}
+#playerModule,#singStage{--scene:var(--lime)}
+#playerModule.lit #play{box-shadow:0 0 17px #beff682c}
+#playerModule.lit .player{background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--scene) 12%,transparent),transparent 59%),linear-gradient(110deg,#202226,#191b20 74%);border-color:color-mix(in srgb,var(--scene) 24%,#292e33)}
+#singStage.lit:not(.browsing){background:radial-gradient(ellipse at 0 100%,color-mix(in srgb,var(--scene) 11%,transparent),transparent 52%),radial-gradient(ellipse at 100% 0,#49456d33,transparent 58%),#0c0e12}
+#liveLevels{display:flex;align-items:center;gap:2px;height:21px;width:26px}
+#liveLevels i{border-radius:4px;background:var(--scene);width:2px;height:100%;transform:scaleY(.16);transition:transform 60ms linear}
+@media(max-width:1110px){#liveLevels{display:none}}
+@container(max-width:945px){#liveLevels{display:none}}
+@media(prefers-reduced-motion:no-preference){#timeline .bars button{transition:background .18s,color .18s}}
+@media(min-width:360px) and (max-width:740px){
+ #playerModule.singing #liveLevels{display:flex;height:14px;width:19px;gap:1px}
+}
+@container(min-width:342px) and (max-width:575px){
+ #singStage:not(.browsing,.notice) #lyricHint{display:block;font-size:11px;margin:0}
+}
+@media(max-width:740px){main:has(.singing){padding-top:9px}}
 </style>
 </head>
 <body>
@@ -1250,7 +1318,7 @@ main>#singStage{display:block;margin:0 0 14px}
 <header><div class="bar">
 <div class="brand">
  <span id="passAnchor">
-  <button id="endPass" aria-label="下播工牌，向下拉過線後放手，或按 Enter 確認下播" title="下拉工牌，越線放手下播" disabled>
+  <button id="endPass" aria-label="下播工牌，拉到畫面最底再放手下播，鍵盤按 End 拉到底，Enter 下播，Esc 取消" title="拉到畫面最底才下播，途中放手會彈回" disabled>
    <svg aria-hidden="true" viewBox="0 0 48 60" fill="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
      <linearGradient id="passPaper" x2="0.7" y2="1"><stop stop-color="#ebffaf"/><stop offset=".44" stop-color="#c6f86a"/><stop offset="1" stop-color="#a4de42"/></linearGradient>
@@ -1276,20 +1344,27 @@ main>#singStage{display:block;margin:0 0 14px}
 <div class="deskPart" id="playerModule"><div class="partBody">
 <section class="player panel">
 <img id="cover" alt="">
-<div class="info"><h1 id="title"></h1><span id="artist"></span><div id="state"></div><div class="timer"><strong id="now">00:00</strong><span id="total"></span></div>
+<div class="info"><h1 id="title"></h1><span id="artist"></span><div id="state"></div><div class="timer"><span id="liveLevels" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><strong id="now">00:00</strong><span id="total"></span></div>
 <div class="songTools"><button id="vocalSwitch" class="sub" aria-pressed="false"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6"/><path class="micSlash" d="m3 3 18 18"/></svg><span>去人聲</span></button><button class="sub" id="singToggle" aria-controls="singStage" aria-pressed="false" title="顯示或收起繁體歌詞"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M6 10h5m4 0h3M6 15h2m4 0h6"/></svg>歌詞</button><button id="trim" class="sub"><i data-i="cut"></i><span>設定片段</span></button></div></div>
 <div id="timeline"></div>
+<div id="lyricsModule" class="deskPart" hidden><div class="partBody">
 <section id="singStage" aria-label="繁體同步歌詞" hidden>
  <div class="singHead">
   <button id="syncWords" title="調整歌詞時間、位置或匯入 LRC"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M2 6h9m4 0h3M2 14h3m4 0h9"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg>歌詞設定</button>
   <span id="syncKind"></span>
+  <button id="followLyrics" hidden>回到播放</button>
   <span class="flex"></span>
+  <span id="lyricHint">上下滑動選句</span>
+  <button id="lyricsLayout" title="調整字幕版面" aria-label="調整字幕版面"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5M5 5l5 5m4 4 5 5"/></svg></button>
   <button id="wordsSmaller" aria-label="縮小歌詞">字−</button><output id="wordsSize"></output><button id="wordsBigger" aria-label="放大歌詞">字＋</button>
   <button id="hideWords" aria-label="收起歌詞" title="收起歌詞" data-i="close"></button>
  </div>
- <div id="lyricLine" lang="zh-Hant"><span id="sungText"></span></div>
- <div id="nextLyric" lang="zh-Hant"></div>
-</section>
+ <div id="lyricWindow">
+  <div id="lyricViewport" tabindex="0" role="slider" aria-label="上下滑動選歌詞，按播放從這句開始" aria-orientation="vertical" lang="zh-Hant"></div>
+  <div id="lyricChoice" hidden><time id="lyricStamp"></time><button id="playLine" aria-label="從這句播放" data-i="play"></button></div>
+  <div id="lyricNotice" hidden><strong><span></span></strong><small></small></div>
+ </div>
+</section></div></div>
 <div class="transport">
 <button id="prev" title="上一首" data-i="prev"></button><button id="play" title="播放"></button><button id="stop" title="停止並回到起點" data-i="stop"></button><button id="next" title="切歌"><i data-i="next"></i>切歌</button>
 <span class="sep"></span>
@@ -1364,22 +1439,23 @@ main>#singStage{display:block;margin:0 0 14px}
 </main>
 </div>
 <div id="pullGuide" aria-hidden="true" hidden>
- <div class="passLine"><span>下播線</span></div>
+ <div class="passLine"><span>拉到底再放手</span></div>
  <div class="passHint">
   <svg viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
    <circle cx="18" cy="18" r="15" opacity=".22"/><circle id="pullMeter" cx="18" cy="18" r="15" pathLength="1" stroke-dasharray="1" transform="rotate(-90 18 18)"/>
    <path stroke-linecap="round" stroke-linejoin="round" d="M18 11v13m-6-6 6 6 6-6"/>
   </svg>
-  <div><strong>往下拉過線</strong><small>先放手，工牌就會彈回</small></div>
+  <div><strong>拉到畫面最底</strong><small>先放手，工牌就會彈回</small></div>
  </div>
 </div>
 <svg id="passCord" aria-hidden="true" hidden><defs><path id="passCurve" fill="none"/></defs><use href="#passCurve" stroke="#1c2319" stroke-width="11"/><use href="#passCurve" stroke="#b9ee60" stroke-width="8"/><use href="#passCurve" stroke="#668f35" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
 <section id="offAir" role="region" aria-label="Candy Live 已下播" hidden>
  <div class="signedOff">
+  <div class="outWave" aria-hidden="true"></div>
   <div class="outMark"><span class="logo"><i></i><i></i><i></i><i></i><i></i></span>Candy Live</div>
   <div class="endRule"><span>OFF AIR</span></div>
   <h1>已下播</h1>
-  <p>音樂與音效已停止</p>
+  <p>辛苦了，音樂與音效已停止</p>
   <button class="primary" id="backOnAir"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h12a6 6 0 0 1 6 6v4"/></svg>回到導播台</button>
  </div>
 </section>
@@ -2263,6 +2339,10 @@ function lights(){
  if(!S)return
  if($('modal').open&&$('djPanel'))syncDjPanel()
  $('play').innerHTML=icon(want?'pause':'play',23);$('play').title=want?'暫停':'播放'
+ const playing=want&&!held&&!loading
+ $('playerModule').classList.toggle('lit',playing)
+ $('singStage').classList.toggle('lit',playing)
+ if(!playing)$('liveLevels').hidden=true
  $('state').textContent=loading?'載入中':failed?'點按重試':held?'音效中':want?(parked?.autoReturn?'插播中':'播放中'):'待命';$('state').classList.toggle('on',want)
  $('loop').classList.toggle('on',!S.rotation&&!parked?.autoReturn&&S.loop)
  $('loop').title=S.rotation?'歌單輪播中':parked?.autoReturn?'插播結束後自動接回歌單':'循環目前片段'
@@ -2275,14 +2355,44 @@ function lights(){
   let n=b.querySelector('.num');if(n)n.innerHTML=(fx?soundEdit:editMode)?icon('edit',15):active?icon(fx||want?'pause':'play',14):n.dataset.num
  })
 }
+// Read-only tap on the music bus. No microphone, added outputs or changes to the mix.
+let levelMeter,levelData,lastLevel=0
+const calmDesk=matchMedia('(prefers-reduced-motion: reduce)')
+function updateAmbience(pos){
+ const level=$('liveLevels'),running=want&&!loading&&!held&&!music.paused
+ const timeline=$('timeline'),sections=timeline.querySelectorAll('.bars button')
+ const parts=playbackCue().parts
+ const index=parts.findLastIndex(p=>p[1]<=pos)
+ const current=sections[index]
+ if(current&&!current.classList.contains('nowSection')){
+  for(const el of sections)el.classList.toggle('nowSection',current===el)
+  const color=partColors[parts[index][0]]||'#c1f56a'
+  for(const el of [$('singStage'),$('playerModule')])el.style.setProperty('--scene',color)
+ }
+ level.hidden=!running||calmDesk.matches||!musicGain
+ if(level.hidden||performance.now()-lastLevel<55)return
+ lastLevel=performance.now()
+ if(!levelMeter){
+  levelMeter=ctx.createAnalyser();levelMeter.fftSize=512;levelMeter.smoothingTimeConstant=.73
+  musicGain.connect(levelMeter)
+  levelData=new Uint8Array(levelMeter.frequencyBinCount)
+ }
+ levelMeter.getByteFrequencyData(levelData)
+ const bands=[1,3,6,10,17,31,57]
+ for(let i=0;i<bands.length;i++){
+  const v=levelData[bands[i]]/255
+  level.children[i].style.transform='scaleY('+(0.14+.86*v*v).toFixed(2)+')'
+ }
+}
 function updateTime(){
- if(!S||scrubbing())return
+ if(!S)return
  const t=get(S.current),pos=loading?seekAfter:music.currentTime||0
  $('now').textContent=clock(pos)
  const seek=$('timeline').querySelector('input')
  if(seek)seek.value=pos
  let marker=$('timeline').querySelector('.needle')
  if(marker)marker.style.left=clamp(pos/t.dur*100,0,100)+'%'
+ updateAmbience(pos)
 }
 function tick(){
  if(S){
@@ -2306,38 +2416,71 @@ function watchDeck(deck){
  }
 }
 effect.onended=()=>stopFX()
+// A scrub is only a proposal. Keep both the audible deck and its clock running.
+function playFromPosition(at,allowOutside=false){
+ unlockAudio()
+ const c=playbackCue(),outside=at<c.start||at>=c.end
+ if(allowOutside&&outside){
+  note('這次從選取的歌詞播到曲終，已存片段不變')
+  return loadTrack(S.current,true,false,at)
+ }
+ at=clamp(at,c.start,Math.max(c.start,c.end-.05))
+ if(failed)return loadTrack(S.current,true,false,at)
+ cancelDJ();seekAfter=at
+ if(!loading)music.currentTime=at
+ paintLyrics?.(at);updateTime()
+ if(loading||held){want=true;lights()}
+ else if(!want||music.paused)safePlay(true)
+}
 function makeDraggable(rail,t,c,onseek,master){
  const range=rail.querySelector('input'),marker=rail.querySelector('.needle')
  const bubble=document.createElement('span')
  bubble.className='seekBubble';rail.append(bubble)
- let id=null,origin=0,here=0,frame=0
+ const proposal=master?document.createElement('span'):marker
+ if(master){proposal.className='seekProposal';rail.append(proposal)}
+ let id=null,origin=0,here=0,frame=0,version
  function point(clientX){
   const rect=rail.getBoundingClientRect()
-  const min=master?c.start:0,max=master?c.end:t.dur
-  const v=clamp((clientX-rect.left)/rect.width*t.dur,min,max)
-  here=v;range.value=v
-  const percent=clamp(v/t.dur*100,0,100)
-  marker.style.left=percent+'%';bubble.style.left='clamp(44px,'+percent+'%,calc(100% - 44px))'
-  const part=c.parts.filter(p=>p[1]<=v).pop()?.[0]||''
-  bubble.textContent=clock(v)+' '+part
-  range.setAttribute('aria-valuetext',clock(v))
-  if(master)$('now').textContent=clock(v)
-  if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(id!==null&&rail.isConnected)onseek(here)})
+  const v=clamp((clientX-rect.left)/rect.width*t.dur,master?c.start:0,master?c.end:t.dur)
+  here=v
+  const percent=clamp(v/t.dur*100,0,100),part=c.parts.filter(p=>p[1]<=v).pop()?.[0]||''
+  proposal.style.left=percent+'%'
+  if(master){
+   const text=$('singStage').hidden?'':previewLyric?.(v)
+   bubble.textContent=clock(v)+' '+part+' · 放開播放'+(text?'　'+text:'')
+   const half=Math.ceil(bubble.offsetWidth/2)
+   bubble.style.left='clamp('+half+'px,'+percent+'%,calc(100% - '+half+'px))'
+  }else{
+   range.value=v
+   bubble.style.left='clamp(44px,'+percent+'%,calc(100% - 44px))'
+   bubble.textContent=clock(v)+' '+part
+   if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(id!==null&&rail.isConnected)onseek(here)})
+  }
+  range.setAttribute('aria-valuetext',clock(v)+' '+part)
  }
+ function escape(e){if(e.key==='Escape'){e.preventDefault();up()}}
  function up(e){
-  if(e.pointerId!==id)return
-  if(e.type==='pointerup')point(e.clientX)
-  else if(e.type==='pointercancel')here=origin
+  if(id===null||e?.pointerId!=null&&e.pointerId!==id)return
+  const commit=e?.type==='pointerup'
+  if(commit)point(e.clientX)
   const key=id
   id=null;cancelAnimationFrame(frame);frame=0
+  window.removeEventListener('blur',up);window.removeEventListener('keydown',escape,true)
   rail.classList.remove('scrubbing')
+  range.removeAttribute('aria-valuetext')
   if(rail.hasPointerCapture(key))rail.releasePointerCapture(key)
-  if(rail.isConnected)onseek(here)
+  if(!rail.isConnected)return
+  if(!master){onseek(commit?here:origin);return}
+  if(commit&&version===seq&&$('offAir').hidden&&!moduleDraft)playFromPosition(here)
+  else updateTime()
  }
  rail.onpointerdown=e=>{
   if(e.button!==0||id!==null||!e.isPrimary)return
-  e.preventDefault();id=e.pointerId;origin=+range.value
-  rail.classList.add('scrubbing');rail.setPointerCapture(id);point(e.clientX)
+  e.preventDefault();id=e.pointerId;origin=+range.value;version=seq
+  rail.classList.add('scrubbing')
+  if(e.isTrusted)rail.setPointerCapture(id)
+  window.addEventListener('blur',up);window.addEventListener('keydown',escape,true)
+  point(e.clientX)
  }
  rail.onpointermove=e=>{if(e.pointerId===id){e.preventDefault();point(e.clientX)}}
  rail.onpointercancel=rail.onpointerup=rail.onlostpointercapture=up
@@ -2349,7 +2492,7 @@ function wave(el,t,c,pos,onseek,onpart){
  el.innerHTML=`<div class="rail"><canvas></canvas><span class="needle"></span><input type="range" step="0.01" aria-label="拖動播放位置" min="0" max="${t.dur}" value="${pos}"></div><div class="bars">${c.parts.map(([name,v],i)=>`<button title="${esc(name)} ${clock(v)}" style="--t:${partColors[name]||'#ffa999'};flex:${(c.parts[i+1]?.[1]??t.dur)-v}" class="${c.start===v&&c.end===(c.parts[i+1]?.[1]??t.dur)?'chosen':''}">${esc(name)}</button>`).join('')}</div>`
  const marker=el.querySelector('.needle'),range=el.querySelector('input'),cv=el.querySelector('canvas')
  marker.style.left=100*pos/t.dur+'%'
- range.oninput=()=>{marker.style.left=100*range.value/t.dur+'%';onseek(+range.value)}
+ range.oninput=()=>{if(el===$('timeline')&&scrubbing())return;marker.style.left=100*range.value/t.dur+'%';onseek(+range.value)}
  range.onchange=()=>range.blur()
  makeDraggable(el.querySelector('.rail'),t,c,onseek,el===$('timeline'))
  el.querySelectorAll('.bars button').forEach((b,i)=>b.onclick=()=>onpart(i))
@@ -5556,7 +5699,7 @@ function initDeskTransfer(){
 // Fractional X and width keep the legacy 0..12 coordinate system. No rounding to columns.
 // Explicit Y and height use screen pixels. The most recently moved box gets its exact location.
 // Legacy desks have no height or y, so their panels still flow and grow with their content.
-const partNames={player:'播放器',rotation:'歌單輪播',music:'音樂鍵',effects:'音效鍵'}
+const partNames={player:'播放器',lyrics:'滾動字幕',rotation:'歌單輪播',music:'音樂鍵',effects:'音效鍵'}
 const moduleNarrow=matchMedia('(max-width:970px)')
 const moduleMode=()=>moduleNarrow.matches?'phone':'desktop'
 const defaultModules=()=>Object.keys(partNames).map(id=>({id,scale:100,span:12,x:0}))
@@ -5566,11 +5709,19 @@ let moduleDraft=null,moduleHistory=[],cancelPartDrag=null,moduleEdits=null,selec
 const editState=()=>Object.values(moduleEdits).find(edit=>edit.parts===moduleDraft)
 const chosenPart=()=>moduleDraft.find(p=>p.id===selectedPart)
 function validModules(parts){
- return Array.isArray(parts)&&parts.length===4&&parts.every(p=>p&&typeof p.id==='string'&&Object.hasOwn(partNames,p.id)&&
+ return Array.isArray(parts)&&(parts.length===5||parts.length===4&&!parts.some(p=>p?.id==="lyrics"))&&parts.every(p=>p&&typeof p.id==='string'&&Object.hasOwn(partNames,p.id)&&
   Number.isInteger(p.scale)&&p.scale>=65&&p.scale<=135&&Number.isFinite(p.span)&&p.span>=.5&&p.span<=12&&
   Number.isFinite(p.x)&&p.x>=0&&p.x+p.span<=12.00001&&
   (p.height===undefined||Number.isInteger(p.height)&&p.height>=partMinH&&p.height<=partMaxH)&&
-  (p.y===undefined||Number.isInteger(p.y)&&p.y>=0&&p.y<=partMaxY))&&new Set(parts.map(p=>p.id)).size===4
+  (p.y===undefined||Number.isInteger(p.y)&&p.y>=0&&p.y<=partMaxY))&&new Set(parts.map(p=>p.id)).size===parts.length
+}
+// Preserve the four original panels when opening a previously saved layout.
+function withLyrics(parts){
+ if(parts.length===5)return parts
+ const plan=parts.slice()
+ const pinned=parts.some(p=>p.y!==undefined)
+ plan.splice(pinned?0:parts.findIndex(p=>p.id==='player')+1,0,{id:'lyrics',scale:100,span:12,x:0})
+ return plan
 }
 function moduleMetrics(){
  const width=$('pads').clientWidth||innerWidth-28,pitch=(width+partGap)/12
@@ -5592,10 +5743,14 @@ function packModules(){
  const plan=moduleDraft||S.modules?.[moduleMode()]
  if(!plan)return
  const {min,pitch}=moduleMetrics(),placed=[]
- const sorted=[...plan].sort((a,b)=>Number(a.y===undefined)-Number(b.y===undefined))
+ const sorted=withLyrics(plan).filter(p=>!partNode(p.id).hidden)
+ // A full-width top lyric strip on an older pinned desk sits above its original coordinates.
+ const banner=sorted[0]?.id==='lyrics'&&sorted[0].span===12&&sorted[0].y===undefined
+ const rank=p=>banner&&p.id==='lyrics'?-1:Number(p.y===undefined)
+ sorted.sort((a,b)=>rank(a)-rank(b))
  for(const p of sorted){
   const el=partNode(p.id),span=Math.max(min,p.span),h=el.offsetHeight
-  const start=clamp(p.x,0,12-span),floor=p.y||0
+  const start=clamp(p.x,0,12-span),floor=(p.y||0)+(banner&&p.id!=='lyrics'?placed[0].bottom:0)
   const xs=p.x||p.y!==undefined?[start]:[0,...placed.map(b=>b.right)].sort((a,b)=>a-b)
   const ys=[floor,...placed.map(b=>b.bottom).filter(y=>y>floor)].sort((a,b)=>a-b)
   let x=start,y=floor
@@ -5614,11 +5769,13 @@ function applyModules(){
  const grid=$('pads'),player=partNode('player'),editing=!!moduleDraft
  const plan=moduleDraft||S.modules?.[moduleMode()]
  const custom=tab==='desk'&&validModules(plan)
- const parts=custom?plan:defaultModules()
+ const parts=custom?withLyrics(plan):defaultModules(),lyrics=partNode('lyrics')
  grid.classList.toggle('customDesk',custom)
  $('desk').classList.toggle('canvasDesk',custom)
  if(custom&&player.parentElement!==grid)grid.prepend(player)
  if(!custom&&player.parentElement===grid)$('desk').before(player)
+ if(custom&&lyrics.parentElement!==grid)player.after(lyrics)
+ if(!custom&&lyrics.parentElement===grid)player.querySelector('.transport').before(lyrics)
  if(!custom)grid.style.height=''
  const m=moduleMetrics()
  for(const part of parts){
@@ -5660,8 +5817,8 @@ function updateModuleTools(){
  if(fonts.dataset.owner!==part.id)fontControls(fonts,part.id)
  else syncFontControls(fonts)
  const tiles=$('partTiles')
- tiles.hidden=part.id==='player'||!fonts.hidden
- if(part.id!=='player'){
+ tiles.hidden=['player','lyrics'].includes(part.id)||!fonts.hidden
+ if(!['player','lyrics'].includes(part.id)){
   if(tiles.dataset.owner!==part.id)tileControls(tiles,part.id)
   else tiles.refreshTiles()
  }
@@ -5728,15 +5885,15 @@ function verticalList(){
  rememberParts()
  const byId=Object.fromEntries(moduleDraft.map(p=>[p.id,p]))
  const span=Math.min(pixelsToSpan(185),5)
- const preset=[byId.player,byId.rotation,byId.music,byId.effects]
+ const preset=[byId.player,byId.lyrics,byId.rotation,byId.music,byId.effects]
  for(const [i,p] of preset.entries()){
   delete p.y
-  p.span=[12,span,12-span,12-span][i];p.x=i>1?span:0
+  p.span=[12,12,span,12-span,12-span][i];p.x=i>2?span:0
  }
  byId.rotation.height=byId.rotation.height||820
  selectedPart='rotation'
  draftLooks.rotation={...draftLooks.rotation,[listWidthKey()]:1}
- moduleDraft.splice(0,4,...preset)
+ moduleDraft.splice(0,moduleDraft.length,...preset)
  applyModules();selectPart('rotation',true)
 }
 function zoomSelected(delta){
@@ -5750,7 +5907,7 @@ function partControls(id){
  const el=partNode(id),name=partNames[id]
  const bar=document.createElement('div')
  bar.className='partBar'
- bar.innerHTML=`<button class="partGrip" aria-label="長按移動${name}"></button>`
+ bar.innerHTML=`<button class="partGrip" aria-label="長按移動${name}">${name}</button>`
  const corner=document.createElement('button')
  corner.className='partCorner';corner.setAttribute('aria-label','拖曳縮放'+name)
  corner.innerHTML='<svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 16L16 4M10 16l6-6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>'
@@ -5760,7 +5917,7 @@ function partControls(id){
  // a deliberate long press only on non-interactive backgrounds, never on pads or sliders.
  el.addEventListener('pointerdown',e=>{
   if(moduleDraft||tab!=='desk'||editMode||soundEdit||!e.isPrimary||e.button!==0||
-     e.target.closest('button,input,select,label,a,.rail,.fader,[contenteditable]'))return
+     e.target.closest('.deskPart')!==el||e.target.closest('button,input,select,label,a,.rail,.fader,#lyricViewport,[contenteditable]'))return
   const x=e.clientX,y=e.clientY
   function cancel(){clearTimeout(timer);for(const k of events)window.removeEventListener(k,track,true)}
   function track(ev){
@@ -5858,10 +6015,10 @@ function bindPartDrag(el,id){
    if(!ghost)return
    ghost.remove();el.classList.remove('partMoving')
    const result=ok&&moved?moduleDraft.slice():null
-   moduleDraft.splice(0,4,...snapshot)
+   moduleDraft.splice(0,moduleDraft.length,...snapshot)
    if(result){
     rememberParts()
-    moduleDraft.splice(0,4,...result)
+    moduleDraft.splice(0,moduleDraft.length,...result)
    }
    applyModules()
   }
@@ -5883,7 +6040,7 @@ function bindPartDrag(el,id){
 }
 function loadModuleDraft(){
  const mode=moduleMode(),saved=S.modules?.[mode]
- const edit=moduleEdits[mode]??={parts:(validModules(saved)?saved:defaultModules()).map(p=>({...p})),history:[],snap:S.moduleSnap?.[mode]!==false}
+ const edit=moduleEdits[mode]??={parts:(validModules(saved)?withLyrics(saved):defaultModules()).map(p=>({...p})),history:[],snap:S.moduleSnap?.[mode]!==false}
  moduleDraft=edit.parts;moduleHistory=edit.history
 }
 function openModules(){
@@ -5930,7 +6087,7 @@ function toggleTypography(show){
  controls.append($('partStop'))
  $('partFontTab').setAttribute('aria-pressed',String(show))
  $('partPositionTab').setAttribute('aria-pressed',String(!show))
- $('partTiles').hidden=show||selectedPart==='player'
+ $('partTiles').hidden=show||['player','lyrics'].includes(selectedPart)
 }
 function installModules(){
  $('arrangeDesk').onclick=openModules
@@ -5969,9 +6126,9 @@ function installModules(){
   if(!moduleHistory.length||cancelPartDrag)return
   const prior=moduleHistory.pop()
   selectedPart=prior.selectedPart;editState().snap=prior.snap;draftLooks=prior.looks;draftPads=prior.pads
-  moduleDraft.splice(0,4,...prior.parts);applyModules()
+  moduleDraft.splice(0,moduleDraft.length,...prior.parts);applyModules()
  }
- $('partReset').onclick=()=>{if(!cancelPartDrag){rememberParts();draftLooks={};editState().snap=true;moduleDraft.splice(0,4,...defaultModules());applyModules()}}
+ $('partReset').onclick=()=>{if(!cancelPartDrag){rememberParts();draftLooks={};editState().snap=true;moduleDraft.splice(0,moduleDraft.length,...defaultModules());applyModules()}}
  moduleNarrow.addEventListener('change',()=>{
   if(moduleDraft){
    cancelPartDrag?.();loadModuleDraft()
@@ -5986,7 +6143,7 @@ function installModules(){
 
 // Text styling never changes the boxes saved in a pad layout.
 let draftLooks=null,draftPads=null,fitRequest=0
-const lookKeys={font:[8,96],icon:[0,148],detail:[0,32],tileHeight:[38,400],phoneAcross:[0,Number.MAX_SAFE_INTEGER],desktopAcross:[0,Number.MAX_SAFE_INTEGER]}
+const lookKeys={largeType:[20,180],phoneType:[20,180],font:[8,96],icon:[0,148],detail:[0,32],tileHeight:[38,400],phoneAcross:[0,Number.MAX_SAFE_INTEGER],desktopAcross:[0,Number.MAX_SAFE_INTEGER]}
 const looks=()=>draftLooks||S.looks||{}
 const lookOf=id=>looks()[id]||{}
 const listWidthKey=()=>moduleMode()+'Across'
@@ -6009,6 +6166,20 @@ function fontControls(host,id,local){
  host.readStyle=local?local.get:()=>fontValues(id)
  const label=id==='player'?'歌名字級':id==='rotation'?'歌單字級':'名稱字級'
  const range=(key,name,min,max)=>'<label class="fontRange">'+name+'<input aria-label="'+partNames[id]+name+'" type="range" data-look="'+key+'" min="'+min+'" max="'+max+'"><output></output></label>'
+ if(id==='lyrics'){
+  const key=lyricFontKey()
+  host.dataset.owner=id;host.dataset.screen=key
+  host.innerHTML=range(key,'歌詞字級',20,180)+'<div class="lookButtons"><button data-original>自動字級</button></div>'
+  const field=host.querySelector('input')
+  let moving=false
+  field.oninput=()=>{
+   if(!moving)rememberParts()
+   moving=true;change({[key]:+field.value});syncFontControls(host)
+  }
+  field.onchange=()=>{moving=false}
+  host.querySelector('button').onclick=()=>{rememberParts();change({[key]:undefined});syncFontControls(host)}
+  syncFontControls(host);return
+ }
  host.innerHTML=range('font',label,8,96)+range('icon',id==='player'?'封面':'圖示',0,id==='player'?148:48)+
   (id==='effects'?'':range('detail',id==='player'?'段落':'小字',0,32))+
   '<div class="lookButtons"><button data-fill>文字填滿</button><button data-original>原樣</button></div>'
@@ -6041,6 +6212,14 @@ function fontValues(id){
  return {...baseAppearance(id),...prefs.fill?{icon:0,detail:0}:{},...prefs}
 }
 function syncFontControls(host){
+ if(host.dataset.owner==='lyrics'){
+  const key=lyricFontKey()
+  if(key!==host.dataset.screen)return fontControls(host,'lyrics')
+  const field=host.querySelector('input')
+  field.value=lookOf('lyrics')[key]||lyricBaseSize()
+  field.nextElementSibling.textContent=field.value
+  return
+ }
  const values=host.readStyle()
  for(const input of host.querySelectorAll('input')){
   const key=input.dataset.look
@@ -6063,6 +6242,7 @@ function styleName(el,v,enabled){
 }
 function applyLooks(){
  for(const id of Object.keys(partNames)){
+  if(id==='lyrics'){positionLyrics?.();continue}
   const el=partNode(id),v=fontValues(id),prefs=lookOf(id)
   const enabled=prefs.fill||['font','icon','detail'].some(k=>prefs[k]!=null)
   if(id==='music'||id==='effects'){
@@ -6239,7 +6419,7 @@ function lessons(){
  zoom.push(['#partDone','按完成，回到導播台。'])
  return [
   ['播放總控','#play',[
-   ['#play','按綠色播放鍵，看上方時間開始走動。'],['#timeline input','拖動波形，跳到第 15 秒。','slide',15],
+   ['#play','按綠色播放鍵，看上方時間開始走動。'],['#timeline input','拖動波形，白線繼續播放，綠線移到第 15 秒，放手才跳播。','slide',15],
    ['#timeline .bars button:nth-child(3)','點第一個副歌，跳到 00:24。'],['#level','左右滑動音量條，降低音樂音量。','slide',34],
    ['#mute','按喇叭靜音。'],['#mute','再按一次恢復音量。'],['#play','按暫停，保留現在的位置。'],['#play','再按一次繼續。'],
    ['#loop','開啟單曲循環。'],['#loop','關閉循環。'],['#next','切到待播清單的下一首。'],['#prev','回到上一首。'],['#stop','停止並回到起點。']]],
@@ -6376,6 +6556,8 @@ function lessons(){
    ['#singToggle','展開繁體歌詞。這裡先用示範文字練習。'],
    ['#play','播放時，黃色會跟著進度走。'],
    ['#wordsBigger','按字＋放大歌詞，其他按鍵照常操作。'],
+   ['#lyricViewport','往上滑選下一句，原本的音樂繼續播放。','drag',[0,-64]],
+   ['#playLine','按選定歌詞旁的播放鍵，從這一句開始。'],
    ['#vocalSwitch','按去人聲，降低主唱聲音，播放不中斷。'],
    ['#vocalSwitch','再按恢復原唱，回到原本的音樂。'],
    ['#syncWords','開啟歌詞設定，可以微調時間、位置或匯入自己的 LRC。'],
@@ -6385,7 +6567,7 @@ function lessons(){
   ['拉工牌下播','#endPass',[
    ['#play','先播放音樂，試試下播前後的差別。'],
    ['#endPass','輕輕拉一下就放手，工牌會彈回，音樂繼續播放。','drag',[72,57]],
-   ['#endPass','往下拉過線，看到「放手下播」就鬆手。拉回線上方可以取消。','drag',[44,199]],
+   ['#endPass','拉到畫面最底，看到「放手下播」再放手。往回拉可以取消。','drag',[44,'bottom']],
    ['#backOnAir','音樂與音效都停了。點「回到導播台」可以繼續使用，直播平台需另外關閉。']]]
  ]
 }
@@ -6569,6 +6751,17 @@ function startGuide(){
    if(kind==='key'){
     const key=value==='Space'?' ':value.startsWith('Key')?value.slice(3).toLowerCase():value
     for(const type of ['keydown','keyup'])el.dispatchEvent(new w.KeyboardEvent(type,{key,code:value,bubbles:true,cancelable:true}))
+   }else if(kind==='slide'&&el.closest('#timeline')){
+    const start=+el.value
+    const seek=(type,time)=>{
+     const xx=r.x+r.width*time/el.max
+     finger(xx,y)
+     el.dispatchEvent(new w.PointerEvent(type,{bubbles:true,button:0,isPrimary:true,pointerType:'touch',pointerId:42,clientX:xx,clientY:y}))
+    }
+    seek('pointerdown',start)
+    for(let k=1;k<=12;k++){seek('pointermove',start+(value-start)*k/12);await wait(36)}
+    await wait(600)
+    seek('pointerup',value)
    }else if(kind==='slide'){
     const start=+el.value
     for(let k=1;k<=12;k++){
@@ -6583,7 +6776,7 @@ function startGuide(){
     event('pointerdown',x,y)
     if(kind==='hold')await wait(595)
     const to=typeof value==='string'?doc.querySelector(value).getBoundingClientRect():null
-    const dx=to?to.x+to.width/2-x:value[0],dy=to?to.y+to.height/2-y:value[1]
+    const dx=to?to.x+to.width/2-x:value[0],dy=to?to.y+to.height/2-y:value[1]==='bottom'?w.innerHeight-y-1:value[1]
     spot.hidden=true
     for(let k=1;k<=12;k++){
      const xx=x+dx*k/12,yy=y+dy*k/12
@@ -6659,6 +6852,14 @@ function installEndPass(){
  const surface=$('consoleSurface'),out=$('offAir'),back=$('backOnAir')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let drag,frame,origin,ending=false,ready=false,returnY=0
+ // A pair of fading waves frames the end card, independent of the audio engine.
+ const wave=out.querySelector('.outWave')
+ for(let i=0;i<81;i++){
+  const bar=document.createElement('i'),d=Math.abs(i-40)/40
+  bar.style.height=(8+88*Math.sin(d*3.14)**2*(.2+.8*Math.abs(Math.sin(2.6*i)*Math.cos(i*.58))))+'%'
+  bar.style.animationDelay=(.006*Math.abs(i-40))+'s'
+  wave.append(bar)
+ }
  pass.disabled=false
  function reset(){
   cancelAnimationFrame(frame)
@@ -6675,31 +6876,36 @@ function installEndPass(){
  function showEdge(armed){
   ready=armed
   guide.classList.toggle('ready',ready)
-  guide.querySelector('strong').textContent=ready?'放手下播':'往下拉過線'
-  guide.querySelector('small').textContent=ready?'拉回線上方就能取消':'先放手，工牌就會彈回'
+  const keys=drag?.id===-1
+  guide.querySelector('strong').textContent=ready?(keys?'Enter 確認下播':'放手下播'):'拉到畫面最底'
+  guide.querySelector('small').textContent=keys?'Esc 取消':ready?'往上拉回就能取消':'現在放手只會彈回'
+  guide.querySelector('.passLine span').textContent=ready?'已到底':'拉到底再放手'
  }
  function move(e){
   if(drag?.id!==e.pointerId)return
   const x=e.clientX-drag.startX,y=e.clientY-drag.startY
-  drag.x=clamp(x,-origin.x+3,innerWidth-origin.right-3)
-  drag.y=clamp(y,-origin.y,Math.max(drag.limit,innerHeight-origin.bottom))
+  drag.x=clamp(x,-origin.x+6,innerWidth-origin.right-6)
+  const progress=clamp(y/drag.limit,0,1)
+  const edge=y>=drag.limit-drag.slop&&y>5
+  drag.y=clamp(y,-origin.y,Math.max(0,drag.bottom-origin.bottom-3))
   if(Math.hypot(x,y)>5)drag.moved=true
   if(drag.moved)guide.hidden=false
-  const progress=clamp(drag.y/drag.limit,0,1)
-  if(ready!==(progress===1))showEdge(progress===1)
-  $('pullMeter').style.strokeDashoffset=1-progress
-  paint(drag.x,drag.y,-5+clamp(-drag.x*.16,-25,25),1+.23*progress)
+  if(edge!==ready)showEdge(edge)
+  $('pullMeter').style.strokeDashoffset=edge?0:1-progress
+  paint(drag.x,drag.y,(-5+clamp(-drag.x*.16,-25,25))*(1-progress),1+.16*Math.sin(progress*Math.PI))
  }
  function rebound(x,y){
   if(reduced.matches)return reset()
   const start=performance.now()
   function spring(now){
-   const t=(now-start)/1000
-   if(t>=1.28)return reset()
-   // Independent lateral swing and vertical spring. Cushion the top of the travel.
-   const a=x*Math.exp(-5*t)*Math.cos(12*t)
-   const b=y*Math.exp(-5.3*t)*Math.cos(19*t)
-   paint(a,b<0?Math.max(-origin.y-3,b*.35):b,-5+clamp(-a*.2,-20,20)+13*Math.sin(16*t)*Math.exp(-4*t),1+.16*Math.exp(-8*t))
+   const t=Math.max(0,(now-start)/1000)
+   if(t>=1.65)return reset()
+   const swing=Math.exp(-3.45*t),pulse=Math.cos(10.8*t),stretch=Math.exp(-3.15*t)
+   const a=clamp(x*swing*Math.cos(9*t),-origin.x+4,innerWidth-origin.right-4)
+   // The clip is anchored to the top edge. Bounce off the anchor, then settle.
+   const b=y*stretch*Math.abs(pulse)
+   const w=Math.sin(19*t)*Math.exp(-2.7*t)
+   paint(a,b,-5+clamp(-a*.17,-22,22)+w*20,1+.14*w)
    frame=requestAnimationFrame(spring)
   }
   frame=requestAnimationFrame(spring)
@@ -6730,8 +6936,7 @@ function installEndPass(){
   reset()
   back.disabled=false
   back.focus({preventScroll:true})
-  // Ordinary browser tabs remain on the silent screen. Only dismiss a scripted popup.
-  if(!practiceMode&&window.self===window.top&&window.opener)window.close()
+
  }
  back.onclick=()=>{
   if(back.disabled)return
@@ -6741,7 +6946,7 @@ function installEndPass(){
   window.scrollTo(0,returnY)
   pass.focus({preventScroll:true})
   pass.blur()
-  timeline();arrange()
+  timeline();arrange();applyModules()
  }
  function release(e){
   if(!drag||e&&drag.id!==e.pointerId)return
@@ -6749,10 +6954,10 @@ function installEndPass(){
   if(released)move(e)
   const {x,y,id,moved}=drag
   drag=null
-  if(pass.hasPointerCapture(id))pass.releasePointerCapture(id)
+  if(id!==-1&&pass.hasPointerCapture(id))pass.releasePointerCapture(id)
   guide.hidden=true
   if(released&&ready&&moved&&!$('modal').open&&!$('guide').open&&!document.hidden)return signOff(x,y)
-  if(released&&!moved)note('下拉工牌，越過下播線再放手。拉回線上方可取消。',3400)
+  if(released&&!moved)note('拉到畫面最底再放手才會下播。',3400)
   rebound(x,moved?y:17)
  }
  anchor.onpointerdown=e=>{
@@ -6761,9 +6966,12 @@ function installEndPass(){
   e.preventDefault()
   reset()
   origin=anchor.getBoundingClientRect()
-  const limit=clamp(innerHeight*.19,100,164)
-  drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,limit,x:0,y:0,moved:false}
-  guide.style.setProperty('--edge',origin.y+origin.height/2+limit+'px')
+  const vv=window.visualViewport
+  const bottom=vv?Math.min(innerHeight,vv.offsetTop+vv.height):innerHeight
+  const limit=bottom-e.clientY
+  if(limit<10)return
+  drag={id:e.pointerId,startX:e.clientX,startY:e.clientY,bottom,limit,slop:e.pointerType==='touch'?5:2,x:0,y:0,moved:false}
+  guide.style.setProperty('--edge',bottom-drag.slop+'px')
   showEdge(false)
   anchor.classList.add('moving')
   pass.style.left=origin.x+'px'
@@ -6776,21 +6984,182 @@ function installEndPass(){
  anchor.onpointerup=anchor.onpointercancel=anchor.onlostpointercapture=release
  pass.oncontextmenu=e=>e.preventDefault()
  pass.onclick=e=>{
-  if(e.pointerType||e.sourceCapabilities?.firesTouchEvents||e.detail||ending||drag||moduleDraft||!e.isTrusted)return
-  modal('確認下播？','<p>停止這台裝置的音樂、音效和輪播，收起導播台。直播平台需要另外結束直播。</p>','確認下播',()=>{closeBox();signOff()})
-  $('cancel').focus()
+  if(!e.detail&&!drag&&!ending&&e.isTrusted)note('請拉到最底，或按 End 拉到底後按 Enter 下播。')
  }
+ pass.onkeydown=e=>{
+  if(e.key!=='End'||e.repeat||drag||ending)return
+  e.preventDefault()
+  const b=anchor.getBoundingClientRect()
+  const clientX=b.left+b.width/2
+  anchor.onpointerdown({isPrimary:true,button:0,preventDefault(){},pointerId:-1,clientX,clientY:b.top+b.height/2})
+  if(drag)move({clientX,clientY:drag.bottom,pointerId:-1})
+ }
+ pass.onblur=()=>{if(drag?.id===-1)release()}
  for(const ev of ['blur','pagehide','resize','scroll'])window.addEventListener(ev,()=>{if(drag)release()},{passive:true})
  document.addEventListener('visibilitychange',()=>{if(document.hidden)release()})
  document.addEventListener('keydown',e=>{
   if(!drag)return
-  if(e.key==='Escape')release()
+  if(e.key==='Escape'||e.key==='ArrowUp'||e.key==='Tab')release()
+  else if(drag.id===-1&&e.key==='Enter'&&!e.repeat)release({type:'pointerup',pointerId:-1,clientX:drag.startX,clientY:drag.bottom})
   e.preventDefault();e.stopImmediatePropagation()
  },true)
 }
 
+// A browsing cursor never writes to the deck. Only the adjacent play button commits it.
+// Keep a small moving window even when the source contains thousands of timestamps.
+const lyricFontKey=()=>moduleMode()==='phone'?'phoneType':'largeType'
+const lyricBaseSize=()=>Math.round(innerWidth<=740?clamp(innerWidth*.14,43,74):clamp(innerWidth*.059,59,108))
+function createLyricScroller(onPlay){
+ const view=$('lyricViewport'),stage=$('singStage'),choice=$('lyricChoice'),follow=$('followLyrics')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let headRoom=0,rows=[],slots=new Map(),size=0,step=0,radius=0,scale=1,offset=0
+ let actual=-1,selected=-1,cursor=0,drag,frame,timer,browsing=false,stain='0%',lastAria=-1
+ const bound=x=>clamp(x,0,rows.length-1)
+ const time=i=>clamp((rows[i].start-offset)/1000,0,get(S.current).dur-.05)
+ function stopMotion(){cancelAnimationFrame(frame);clearTimeout(timer)}
+ function browse(active){
+  browsing=active
+  choice.hidden=follow.hidden=!active
+  stage.classList.toggle('browsing',active)
+  lastAria=-1
+ }
+ function render(pos){
+  if(!rows.length)return
+  cursor=pos
+  const center=Math.round(pos),lo=Math.max(0,center-radius),hi=Math.min(rows.length-1,center+radius)
+  for(const [i,el] of slots)if(i<lo||i>hi){el.remove();slots.delete(i)}
+  for(let i=lo;i<=hi;i++){
+   let line=slots.get(i)
+   if(!line){
+    line=document.createElement('div');line.className='lyricRow';line.dataset.line=i
+    const span=document.createElement('span')
+    span.textContent=span.dataset.words=rows[i].text
+    line.append(span);view.append(line);slots.set(i,line)
+   }
+   const text=line.firstChild,delta=i-pos,d=Math.abs(delta),near=Math.max(0,1-d)
+   const y=step*delta-(browsing?0:Math.max(0,headRoom-step*pos))+Math.sign(delta)*size*.30*(1-near)
+   line.style.transform='translateY('+y.toFixed(2)+'px)'
+   text.style.transform='scale('+((.50+.50*near)*(browsing?scale:1)).toFixed(3)+')'
+   line.style.opacity=String(clamp(1-d*(delta<0?.51:.31),.33,1))
+   line.classList.toggle('pointed',center===i)
+   line.id=i===actual?'lyricLine':i===actual+1?'nextLyric':''
+   text.id=i===actual?'sungText':''
+   if(i===actual)text.style.setProperty('--sung',stain)
+  }
+  if(browsing)selected=bound(center)
+  const i=browsing?selected:bound(actual)
+  if(lastAria!==i){
+   lastAria=i
+   const stamp=clock(time(i))
+   view.setAttribute('aria-valuenow',i+1)
+   view.setAttribute('aria-valuetext',stamp+' '+rows[i].text)
+   if(browsing){
+    $('lyricStamp').textContent=stamp
+    $('playLine').setAttribute('aria-label','從 '+stamp+' 播放 '+rows[i].text)
+   }
+  }
+ }
+ function glide(to,duration){
+  stopMotion()
+  if(reduced.matches||Math.abs(to-cursor)<.005||!duration)return render(to)
+  const from=cursor,start=performance.now()
+  function animate(now){
+   const t=clamp((now-start)/duration,0,1)
+   render(from+(to-from)*(1-(1-t)**3))
+   if(t<1)frame=requestAnimationFrame(animate)
+  }
+  frame=requestAnimationFrame(animate)
+ }
+ function resume(){
+  drag=null;stopMotion();browse(false)
+  if(rows.length)render(bound(actual))
+ }
+ function commit(){
+  if(!browsing||!rows[selected])return
+  const seconds=time(selected)
+  resume();onPlay(seconds)
+ }
+ function move(n,ms=160){
+  if(!rows.length)return
+  stopMotion()
+  if(!browsing)browse(true)
+  glide(bound(n),ms)
+ }
+ view.onpointerdown=e=>{
+  if(!rows.length||e.button!==0||!e.isPrimary||drag)return
+  e.preventDefault();stopMotion()
+  drag={id:e.pointerId,y:e.clientY,pos:cursor,moved:false,zoom:view.getBoundingClientRect().height/view.clientHeight}
+  if(e.isTrusted)view.setPointerCapture(e.pointerId)
+ }
+ view.onpointermove=e=>{
+  if(drag?.id!==e.pointerId)return
+  const dy=drag.y-e.clientY
+  if(!drag.moved&&Math.abs(dy)<4)return
+  drag.moved=true
+  move(drag.pos+dy/(step*drag.zoom),0)
+ }
+ view.onpointerup=view.onpointercancel=view.onlostpointercapture=e=>{
+  if(drag?.id!==e.pointerId)return
+  const {moved}=drag;drag=null
+  if(e.type!=='pointerup')return resume()
+  let index=Math.round(cursor),distance=Infinity
+  if(!moved)for(const [i,el] of slots){
+   const r=el.getBoundingClientRect(),d=Math.abs(e.clientY-r.top-r.height/2)
+   if(d<distance){distance=d;index=i}
+  }
+  move(index)
+ }
+ view.addEventListener('wheel',e=>{
+  if(!rows.length||e.ctrlKey||!e.deltaY||drag)return
+  e.preventDefault()
+  const amount=e.deltaMode===2?radius*step:e.deltaMode?step:1
+  move(cursor+clamp(e.deltaY*amount/step,-4,4),0)
+  timer=setTimeout(()=>move(Math.round(cursor)),105)
+ },{passive:false})
+ view.onkeydown=e=>{
+  if(!rows.length)return
+  const shift={ArrowUp:-1,ArrowDown:1,PageUp:-5,PageDown:5,Home:-rows.length,End:rows.length}[e.key]
+  if(shift)move(Math.round(cursor)+shift,0)
+  else if(e.key==='Enter')browsing?commit():move(bound(actual),0)
+  else if(e.key==='Escape')resume()
+  else return
+  e.preventDefault();e.stopPropagation()
+ }
+ $('playLine').onclick=commit
+ follow.onclick=resume
+ window.addEventListener('blur',()=>{if(drag)resume()})
+ return {
+  reset(data,px,ms){
+   stopMotion();drag=null;rows=data;offset=ms;size=px;step=px*.64
+   actual=selected=-1;slots.clear();view.replaceChildren();browse(false)
+   const notice=$('lyricNotice')
+   view.hidden=!rows.length;notice.hidden=!!rows.length
+   notice.firstChild.id=rows.length?'':'lyricLine'
+   notice.firstChild.firstChild.id=rows.length?'':'sungText'
+   if(!rows.length)return
+   view.setAttribute('aria-valuemin','1');view.setAttribute('aria-valuemax',rows.length)
+   headRoom=Math.max(0,view.clientHeight/2-size*.64)
+   radius=Math.ceil(view.clientHeight/step/2)+2
+   scale=Math.max(.32,1-(view.clientWidth<225?72:110)/view.clientWidth)
+  },
+  sync(i,value,jump){
+   stain=value
+   if(i!==actual||jump){
+    const smooth=i===actual+1&&actual>=0&&!jump
+    if(jump){drag=null;browse(false)}
+    actual=i
+    if(!browsing&&!drag)glide(bound(i),smooth?225:0)
+    else render(cursor)
+   }
+   const label=slots.get(actual)?.firstChild
+   if(label&&label.style.getPropertyValue('--sung')!==value)label.style.setProperty('--sung',value)
+  },
+  resume
+ }
+}
+
 // The music element is the sole clock. No wall timers, separate playback, or microphone.
-let paintLyrics,positionLyrics
+let paintLyrics,positionLyrics,previewLyric
 function traditionalLine(s){
  let out=''
  for(let i=0;i<s.length;){
@@ -6832,7 +7201,8 @@ function parseTimedLyrics(text,duration){
 }
 function installLyrics(){
  const stage=$('singStage'),player=$('playerModule'),toggle=$('singToggle'),desk=$('desk')
- const label=$('sungText'),next=$('nextLyric'),kind=$('syncKind')
+ const panel=$('lyricsModule'),kind=$('syncKind'),view=$('lyricViewport')
+ const scroller=createLyricScroller(time=>{if(current===S.current)playFromPosition(time,true)})
  const ns=storeKey+'.sing.',settingsKey=ns+'view'
  const pref=remember(settingsKey,{})||{}
  let enabled=typeof pref.enabled==='boolean'?pref.enabled:!!(live||native)&&!practiceMode
@@ -6841,17 +7211,18 @@ function installLyrics(){
  const measure=document.createElement('canvas').getContext('2d')
  const saveView=()=>{if(!practiceMode)try{localStorage.setItem(settingsKey,JSON.stringify({...pref,enabled}))}catch{note('歌詞偏好暫時無法儲存')}}
  const short=()=>innerWidth<=740
- const device=()=>short()?'phone':'large'
+ let dimensions='',source=0
  function display(message,hint=''){
   stage.classList.add('notice')
-  label.textContent=message;label.dataset.words='';label.style.removeProperty('--sung')
-  next.textContent=hint;lastRow=-1
+  scroller.reset([],size,offset)
+  $('lyricNotice').firstChild.firstChild.textContent=message
+  $('lyricNotice').lastChild.textContent=hint
  }
  function renderEntry(){
   entry=custom||pack[current]||[!ready?'pending':live&&!Object.keys(pack).length?'offline':'none',[]]
   kind.textContent=kindName[entry[0]]
   if(offset)kind.textContent+=' '+(offset>0?'+':'')+(offset/1000).toFixed(1)+'s'
-  refreshRows()
+  source++;layout()
  }
  function trackChanged(){
   current=S.current;custom=null
@@ -6872,9 +7243,10 @@ function installLyrics(){
    return
   }
   stage.classList.remove('notice')
-  const font=getComputedStyle($('lyricLine'))
+  view.hidden=false;$('lyricNotice').hidden=true
+  const font=getComputedStyle(view)
   measure.font='900 '+size+'px '+font.fontFamily
-  const max=Math.max(1,$('lyricLine').clientWidth-10)
+  const max=Math.max(1,view.clientWidth-12)
   const width=s=>measure.measureText(s).width
   for(const [start,end,words,marks=[]] of entry[1]){
    const chars=Array.from(words)
@@ -6901,56 +7273,68 @@ function installLyrics(){
      if(br>a+(b-a)*.42) b=br
      else if(chars.length-b<=2&&b-a>=4)b=a+Math.ceil((chars.length-a)/2)
     }
+    if(b<chars.length&&/[a-z0-9]/i.test(chars[b])){
+     let word=b
+     while(word>a&&/[a-z0-9]/i.test(chars[word-1]))word--
+     if(word>a)b=word
+    }
     const text=chars.slice(a,b).join('').trimEnd(),full=width(text)||1,stops=[]
     for(const [i,t] of points)if(i>a&&i<b)stops.push([t,100*width(chars.slice(a,i).join(''))/full])
     rows.push({start:timeAt(a),end:timeAt(b),text,stops:[[timeAt(a),0],...stops,[timeAt(b),100]]})
     a=b
    }
   }
+  const tail=rows.at(-1)?.end+650,end=get(current).dur*1000+offset
+  if(end-tail>2500)rows.push({start:tail,end,text:'♪',stops:[[tail,0],[end,0]]})
+  scroller.reset(rows,size,offset)
   draw(true)
  }
- function draw(force=false,at){
-  if(!rows.length||stage.hidden)return
-  const pos=(at??(loading?seekAfter:music.currentTime))*1000+offset
-  if(!force&&draw.previous===pos&&lastRow>=0)return
-  draw.previous=pos
+ function indexAt(pos){
   let left=0,right=rows.length
   while(left<right){const mid=(left+right)>>1;if(rows[mid].start<=pos)left=mid+1;else right=mid}
   let i=left-1
   if(i<0||pos>rows[i].end+650)i++
-  const row=rows[i]
-  if(i!==lastRow||force){
-   lastRow=i
-   label.textContent=label.dataset.words=row?.text||'♪'
-   next.textContent=rows[i+1]?.text||''
-  }
-  if(!row)return
+  return i
+ }
+ previewLyric=seconds=>current===S.current&&rows.length?rows[indexAt(seconds*1000+offset)]?.text||'':''
+ function draw(force=false,at){
+  if(!rows.length||stage.hidden)return
+  const pos=(at??(loading?seekAfter:music.currentTime))*1000+offset
+  if(!force&&at==null&&draw.previous===pos&&lastRow>=0)return
+  const jump=force||at!=null||Math.abs(pos-draw.previous)>450
+  draw.previous=pos
+  const i=indexAt(pos),row=rows[i]
+  lastRow=i
+  if(!row){scroller.sync(rows.length-1,'100%',jump);return}
   const p=row.stops
   let j=1
   while(j<p.length-1&&pos>=p[j][0])j++
   const [t,a]=p[j-1],[u,b]=p[j]
   const value=(a+(b-a)*clamp((pos-t)/Math.max(1,u-t),0,1)).toFixed(2)+'%'
-  if(label.style.getPropertyValue('--sung')!==value)label.style.setProperty('--sung',value)
+  scroller.sync(i,value,jump)
  }
  paintLyrics=at=>{if(current!==S.current)trackChanged();else draw(false,at)}
+ const rangeMax=()=>Math.max(20,Math.min(180,Math.floor(stage.clientWidth*.39)))
+ const panelKey=()=>moduleMode()+'Panel'
  function layout(){
   layoutFrame=0
   if(stage.hidden||!stage.clientWidth)return
-  const max=Math.min(180,Math.floor(stage.clientWidth*.39))
-  size=clamp(Number(pref[device()])||Math.round(short()?clamp(innerWidth*.14,43,74):clamp(innerWidth*.059,64,108)),28,max)
-  stage.style.setProperty('--singSize',size+'px')
-  stage.style.setProperty('--nextSize',Math.max(17,Math.round(size*.49))+'px')
+  const fixed=panel.classList.contains('sized')
+  const max=rangeMax(),key=lyricFontKey()
+  size=clamp(lookOf('lyrics')[key]||Number(pref[short()?'phone':'large'])||lyricBaseSize(),20,max)
   $('wordsSize').textContent=size
-  $('wordsSmaller').disabled=size<=28;$('wordsBigger').disabled=size>=max
-  stage.style.setProperty('--rise','0px')
-  refreshRows()
-  const r=$('lyricLine').getBoundingClientRect()
-  const target=(Number(pref.height)||40)*innerHeight/100
-  const space=target-(r.top+scrollY+r.height/2)
-  stage.style.setProperty('--rise',Math.max(0,Math.round(space))+'px')
-  // Keep the lyric and transport in view while the soundboard scrolls independently.
+  $('wordsSmaller').disabled=size<=20;$('wordsBigger').disabled=size>=max
+  const auto=Math.round(size*(entry?.[1]?.length?2.52:1.78))+42
+  const height=fixed?panel.querySelector('.partBody').clientHeight:clamp(Number(pref[panelKey()])||auto,96,1200)
+  stage.style.height=height+'px'
+  stage.classList.toggle('tiny',height<86)
+  const room=$('lyricWindow').clientHeight
+  const px=Math.max(14,Math.min(size,Math.floor(room/1.26)))
+  stage.style.setProperty('--singSize',px+'px')
+  const shape=[source,px,stage.clientWidth,room].join('/')
+  if(dimensions!==shape){dimensions=shape;refreshRows()}
   const free=innerHeight-(desk.getBoundingClientRect().top+scrollY)-10
-  const retain=free>=(innerWidth>970?280:145)&&tab==='desk'&&!moduleDraft
+  const retain=player.classList.contains('singing')&&free>=(innerWidth>970?245:135)&&tab==='desk'&&!moduleDraft
   desk.classList.toggle('wordsScroll',retain)
   desk.style.maxHeight=retain?Math.floor(free)+'px':''
   desk.style.setProperty('--deskRoom',Math.floor(free)+'px')
@@ -6960,40 +7344,43 @@ function installLyrics(){
   layoutFrame=requestAnimationFrame(layout)
  }
  positionLyrics=()=>{
-  const on=enabled&&!moduleDraft
+  const on=enabled||!!moduleDraft
   const onPlayer=player.parentElement!==$('pads')
-  const parent=onPlayer?player.querySelector('.player'):desk.parentElement
-  if(stage.parentElement!==parent)parent.insertBefore(stage,onPlayer?parent.querySelector('.transport'):desk)
   player.classList.toggle('singing',on&&onPlayer)
-  stage.hidden=!on
-  toggle.setAttribute('aria-pressed',String(on))
-  if(!on||tab!=='desk'){desk.classList.remove('wordsScroll');desk.style.maxHeight=''}
+  panel.hidden=stage.hidden=!on
+  toggle.setAttribute('aria-pressed',String(enabled))
+  if(!on||!onPlayer||tab!=='desk'){desk.classList.remove('wordsScroll');desk.style.maxHeight=''}
   if(on){
    if(current!==S.current)trackChanged()
    scheduleLayout()
-  }
+  }else {dimensions='';scroller.resume()}
  }
+ new ResizeObserver(scheduleLayout).observe(panel.querySelector('.partBody'))
+ $('lyricsLayout').onclick=e=>{e.stopPropagation();selectedPart='lyrics';openModules();selectPart('lyrics',true)}
  function changeSize(n){
-  pref[device()]=clamp(size+n,28,Math.min(180,Math.floor(stage.clientWidth*.39)))
-  saveView();layout()
+  writeLook('lyrics',{[lyricFontKey()]:clamp(size+n,20,rangeMax())})
+  layout()
  }
  $('wordsBigger').onclick=()=>changeSize(8)
  $('wordsSmaller').onclick=()=>changeSize(-8)
  toggle.onclick=$('hideWords').onclick=()=>{
   enabled=!enabled;saveView();positionLyrics();timeline()
-  if(enabled)window.scrollTo(0,0)
+  packModules()
+  if(enabled)panel.scrollIntoView({block:'nearest'})
  }
  $('syncWords').onclick=()=>{
   const id=S.current,t=get(id)
   const fileKey=ns+'line.'+id,timeKey=ns+'time.'+id
-  const height=Number(pref.height)||40
+  const height=stage.clientHeight+2,locked=panel.classList.contains('sized')
   modal('歌詞設定',`<div id="singEditor">
    <b>${esc(traditionalLine(t.title))}</b>　<small>${kindName[entry[0]]}</small>
    <h3>這首歌的時間</h3><p class="hint">字比人聲慢就按「提早」，字太快就按「延後」。只調整本曲，不會跳動音樂。</p>
    <div class="readjust"><button id="sooner" class="sub">提早 0.2 秒</button><output id="syncOffset"></output><button id="later" class="sub">延後 0.2 秒</button></div>
    <div class="readjust"><button class="sub" id="alignNow">現在對齊第一句</button><button class="sub" id="offsetReset">歸零</button></div>
-   <label class="field">畫面高度　<output id="heightLabel"></output><input aria-label="歌詞高度" id="singHeight" type="range" min="30" max="48" value="${height}"></label>
-   <p class="hint">預設由上往下 40%。空間較小時會自動避開播放器按鍵。</p>
+   <h3>字幕版面</h3>
+   <div ${locked?'hidden':''}><label class="field">字幕框高度　<output id="heightLabel"></output><input aria-label="字幕框高度" id="singHeight" type="range" min="96" max="${Math.max(600,height)}" value="${height}"></label></div>
+   <div class="readjust"><button id="autoSing" class="sub" ${locked?'hidden':''}>自動高度</button><button id="placeSing" class="sub">移動與縮放字幕框</button></div>
+   <p class="hint">${locked?'目前已在「版面」固定寬高。':''}上下滑動歌詞，按右側 ▶ 從選定的那句開始。按「回到播放」繼續跟唱。</p>
    <h3>自己的時間軸</h3><div class="readjust"><button class="sub" id="chooseLrc">匯入 LRC</button><input type="file" id="lrcFile" accept=".lrc,text/plain" hidden><button class="sub" id="resetLrc" ${custom?'':'hidden'}>恢復內建版本</button></div>
    <p class="hint" role="status" id="lrcNote">匯入後自動轉繁體，僅儲存在本機。支援逐句與逐字 LRC。</p>
    <p class="credit">時間來源　${custom?'個人匯入':entry[2]?'LRCLIB #'+esc(entry[2]):kindName[entry[0]]}　·　繁體轉換 OpenCC</p>
@@ -7013,8 +7400,10 @@ function installLyrics(){
   $('offsetReset').onclick=()=>adjust(0)
   $('alignNow').disabled=!rows.length
   $('alignNow').onclick=()=>{if(active()&&rows.length)adjust(rows[0].start-1000*music.currentTime)}
-  $('heightLabel').textContent=height+'%'
-  $('singHeight').oninput=e=>{pref.height=+e.target.value;$('heightLabel').textContent=pref.height+'%';saveView();scheduleLayout()}
+  $('heightLabel').textContent=pref[panelKey()]?height+' px':'自動'
+  $('singHeight').oninput=e=>{pref[panelKey()]=+e.target.value;$('heightLabel').textContent=e.target.value+' px';saveView();scheduleLayout()}
+  $('autoSing').onclick=()=>{delete pref[panelKey()];saveView();layout();$('singHeight').value=stage.offsetHeight;$('heightLabel').textContent='自動'}
+  $('placeSing').onclick=()=>{closeBox();$('lyricsLayout').click()}
   $('chooseLrc').onclick=()=>$('lrcFile').click()
   async function use(data){
    if(!active())return
@@ -7247,8 +7636,9 @@ function settings(){
  <h3>輪播預點與 DJ 銜接</h3><p class="hint">輪播時，點歌名會立即換歌。點旁邊的「預點」，可拖到想要的秒數或點選副歌。這首播完或按「切歌」，就從指定位置開始，之後照歌單順序播。</p>
  <p class="hint">想提早換歌，按「DJ 銜接」。藍色 A 設定目前這首在哪裡開始交接，綠色 B 設定下一首從哪裡進。例如 A 01:20、B 00:42、交叉淡化 3 秒，A 到 01:20 時 B 從 00:42 淡入，A 於 01:23 停止。卡點硬切則直接換歌。試聽會暫停主台並從同一裝置出聲，結束後恢復。按「排定銜接」才會等到 A 切點，「現在接」或「下一拍接」會略過 A 的切點。勾選「後續切歌也用這個模式」可沿用模式，切點只用一次。選「關閉」再按「關閉 DJ」可停用。</p>
  <h3>去人聲</h3><p class="hint">按「去人聲」降低音樂中置主唱，再按「恢復原唱」即時切回。換歌時沿用目前模式，音效不受影響。單聲道、和聲或混響可能留下人聲，部分置中的樂器也會變小。</p>
- <h3>繁體同步歌詞</h3><p class="hint">按「歌詞」可展開或收起。在歌詞區按「字＋」放大，長句會自動分段。「歌詞設定」可以調整高度、校正每首歌的時間或匯入 LRC。逐句版的塗色速度為估算，自動聽寫可能有誤。中文轉繁體，外語保留原文。</p>
- <h3>下播工牌</h3><p class="hint">從左上角往下拉，看到「放手下播」再鬆手。想取消就拉回線上方再放手。下播只會關閉這台裝置的導播台並停止聲音，直播平台需另外結束直播。</p>
+ <h3>繁體同步歌詞</h3><p class="hint">上下滑動歌詞或捲動滑鼠滾輪，讓想唱的那句停在中間，按右側 ▶ 才會跳播。按「回到播放」可取消選句。拖動波形時白線照常前進，綠線標出新位置，放手才從該處播放。</p>
+ <p class="hint">點「版面」選取「滾動字幕」，長按拖曳、拉邊角調整寬高。「字＋」能放大歌詞，長句會自動分段。「歌詞設定」可以調整高度、校正每首歌的時間或匯入 LRC。逐句版的塗色速度為估算，自動聽寫可能有誤。中文轉繁體，外語保留原文。</p>
+ <h3>下播工牌</h3><p class="hint">從左上角拉到畫面最底，看到紅色「放手下播」再鬆手。途中鬆手或往上拉回，工牌就會彈回。用鍵盤時，選取工牌後按 End 拉到底，再按 Enter 下播或 Esc 取消。下播只會關閉這台裝置的導播台並停止聲音，直播平台需另外結束直播。</p>
  <h3>直播操作</h3><p class="hint">輕點歌單開始輪播。上下滑可捲動畫面，長按歌單或歌名拖到綠線，就能插入排序，原本播放和預點的歌曲會保留，點「復原」可放回。輪播中點曲目直接跳播，接著照歌單順序循環。輪播中按音樂鍵即可插播，歌單保持展開。插播結束、再按同一個音樂鍵或按總控暫停，都會從原曲中斷的秒數繼續。連按不同音樂鍵也會保留第一次的接回位置。點其他曲目可直接改播。點「關閉歌單」可取消接回並回到待播清單。音效鍵可照常使用。未輪播時，點一下音樂鍵播放，再點一次暫停。長按音樂鍵或音效鍵，拖到綠線排序，原地放開可編輯。音樂鍵和音效鍵可分別編輯、新增頁面，並調整每頁 1 到 256 鍵，拖動按鍵移位、拉右下角改大小，開啟磁吸可貼齊其他鍵的邊緣。音效鍵旁的星號可打開常用收藏。左右滑動音量條調整音樂或音效音量，輕點不會改變音量。按住波形左右拖曳即可定位。插歌排在下一首，切歌立即換歌。拖動清單左邊的六點可排序，輕點可指定位置。音效會在獨立聲道播放，再點一次即停。</p>
  <p class="hint">鍵盤預設值　空白鍵播放或暫停，單按 Shift 切歌，Esc 全停。1 到 0、-、= 觸發當頁音樂，Q 到 Y 觸發當頁音效。可在「鍵盤快捷鍵」自訂或停用。</p>`)
  personalTools();deskTools()
