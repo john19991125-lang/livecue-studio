@@ -143,7 +143,7 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 #rotationStrip .sub{height:40px;font-size:13px;gap:5px;padding:4px 9px}
 #exitRotation{color:#ffaaaa;border-color:#71444a;background:#3d282e}#exitRotation svg{width:13px}
 #playlistList{max-height:55dvh;overflow:auto;overscroll-behavior:contain}.listChoice{padding:5px;border-bottom:1px solid #ffffff12}.listChoice:last-child{border-bottom:none}.listChoice.selectedChoice{background:#303b29;border-radius:10px}.listLaunch{justify-content:flex-start;min-width:0;text-align:left;flex:1;min-height:55px;gap:13px;padding:6px}.listLaunch b{font-size:15px}.listLaunch small{margin-top:3px;font-weight:450}.listLaunch>svg{color:var(--lime)}.pinList{width:42px;min-height:42px;color:#a5abba;flex-shrink:0}.pinList[aria-pressed=true]{color:var(--lime)}
-.playlistNote{color:#b4b9c6;font-size:13px}#playlistSearch{width:100%}.rotationNow{font-size:13px;padding:10px 12px;color:var(--lime);background:#283220}.rotationNumber{font-size:12px;color:var(--soft);width:27px;font-variant-numeric:tabular-nums}.rotationRow .btitle small{max-width:100%}.pad.sourceWait .name{color:#ffbd95}
+.playlistNote{color:#b4b9c6;font-size:13px}#playlistSearch{width:100%}.pad.sourceWait .name{color:#ffbd95}
 @container(max-width:950px){#playlistKeys .playlistKey{flex-basis:calc((100% - 16px)/3);max-width:calc((100% - 16px)/3)}#rotationStrip{gap:8px}#exitRotation span{display:none}.playlistHeading{max-width:110px}}
 @container(max-width:705px){#rotationStrip,#rotationStrip.running{grid-template-columns:minmax(0,1fr) auto auto;gap:6px;padding:8px 9px;margin-bottom:13px}.playlistHeading{display:flex;align-items:center;max-width:none;gap:9px}.playlistHeading h2{font-size:16px}.playlistHeading h2 svg{width:16px}#playlistHint{margin:0;min-width:0}#playlistKeys{grid-row:2;grid-column:1/-1;scrollbar-width:none}#playlistKeys::-webkit-scrollbar{display:none}#rotationStrip .sub{height:34px;min-height:34px;padding:4px 6px;font-size:12px}#allPlaylists{grid-column:3}#exitRotation{grid-column:2}#exitRotation span{display:inline}}
 @container(max-width:485px){#playlistKeys .playlistKey{flex-basis:calc((100% - 12px)/2.45);max-width:calc((100% - 12px)/2.45);padding:4px 7px;gap:6px;height:48px}.playlistKey b{font-size:13px}.playlistKey i{width:19px;height:19px}.playlistKey svg{width:13px}.playlistHeading h2{font-size:15px}.playlistHeading h2 i,#allPlaylists i{display:none}#playlistHint{font-size:11px}}
@@ -168,7 +168,7 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 #playlistKeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
 #rotationStrip.running #playlistKeys{grid-template-columns:minmax(0,1fr)}
 #playlistKeys .playlistKey{max-width:none;width:100%;-webkit-touch-callout:none}
-#playlistKeys .playlistKey[data-slot],.listGrip,.slotFace{touch-action:none;-webkit-touch-callout:none}
+#playlistKeys .playlistKey[data-slot],.listGrip,.slotFace,.listLaunch{touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #playlistKeys .playlistKey.vacant{background:#181b22;color:#9eacc2;border:1px dashed #505967;justify-content:center;font-size:13px}
 #playlistKeys button.vacant:hover{border-color:#91cdfb;color:#b3dfff}
 #playlistKeys button.dropOver,.listSlot.dropOver{color:#f7ffea!important;background:#36452a!important;border-color:var(--lime)!important;box-shadow:0 0 0 2px #bcef6f66}
@@ -227,7 +227,8 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 }
 @container(max-width:530px){
  #playlistKeys{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
- #rotationStrip:not(.running) #playlistHint{display:none}
+ #rotationStrip:not(.running) #playlistHint{font-size:11px}
+ #rotationStrip:not(.running) .playlistHeading{gap:6px}
  #rotationStrip:not(.running) .playlistKey{height:46px}
  #playlistTools .sub{min-height:36px;padding:4px 9px;font-size:13px}
 }
@@ -255,6 +256,49 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
  #listRemove{min-height:32px;font-size:12px;margin:2px 0}
  #listPanel #playlistSearch{min-height:34px;height:34px}
  #listPanel #playlistList{margin-top:4px}
+}
+
+/* Track order stays fixed even when the presenter skips to another song. */
+.showSongs #queue{position:relative;overflow-y:auto;overflow-x:hidden;overflow-anchor:none}
+#queue .rotationRow{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-width:0;padding:11px 14px;border-radius:0;border:0;border-bottom:1px solid #ffffff0e;min-height:58px;text-align:left}
+#queue .rotationRow[aria-current]{background:#313e28;color:var(--lime);box-shadow:inset 3px 0 var(--lime)}
+#queue .rotationRow:focus-visible{outline-offset:-2px}
+#queue .rotationNumber{flex:none;width:23px;font:600 13px/1.1 ui-monospace,monospace;color:#9099a8;text-align:center}
+#queue .songInfo{min-width:0;flex:1}
+#queue .songInfo b,#queue .songInfo small{display:block}
+#queue .songInfo b{font-size:15px;line-height:1.35}
+#queue .songInfo small{font-size:12px;font-weight:450;margin-top:3px;color:#a4aab7}
+#queue .songState:not(:empty){margin-right:6px;color:#a9d8ff;font-weight:600}
+#queue [aria-current] .rotationNumber,#queue [aria-current] .songState{color:var(--lime)}
+#queue [aria-current] .songInfo small{color:#c8d9b9}
+#queue .songDuration{font-size:12px;font-variant-numeric:tabular-nums;font-weight:450}
+#musicHeading{scroll-margin-top:12px}
+#songPanel.inlineSongs{grid-column:1/-1;grid-row:3;min-width:0;max-height:none;background:none;border:0;box-shadow:none;border-radius:0;gap:5px;overflow:visible}
+#songPanel.inlineSongs>.row{position:sticky;top:0;z-index:2;background:#1a1c22;padding:3px 0;gap:6px;border:0}
+#songPanel.inlineSongs>.qfoot{display:none}
+.inlineSongs #qcount{background:none;padding:0;font-size:12px;white-space:nowrap}
+.inlineSongs h2{font-size:14px;letter-spacing:0}
+.inlineSongs h2 i{display:none}
+.inlineSongs #expandSongs,.inlineSongs #goToPads{font-size:13px;min-height:35px;padding:4px 7px;gap:3px}
+.inlineSongs #expandSongs{color:#aad9ff}
+.inlineSongs #goToPads{background:#2a2d35;color:#e1e6ee}
+#goToPads svg{width:14px;height:14px}
+.inlineSongs #queue{--n:2;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px;overflow:visible;touch-action:pan-y pinch-zoom}
+.inlineSongs.folded #queue{display:none}
+.inlineSongs .rotationRow{scroll-margin-top:46px}
+#rotationStrip .inlineSongs .rotationRow{background:#252831;border:1px solid #343943;border-radius:9px;min-height:51px;height:51px;gap:7px;padding:5px 8px}
+#rotationStrip .inlineSongs .rotationRow[aria-current]{border-color:#98be64;background:#303d26;color:var(--lime);box-shadow:none}
+.inlineSongs .songDuration{display:none}
+.inlineSongs #queue .rotationNumber{width:18px;font-size:12px}
+.inlineSongs #queue .songInfo b{font-size:14px}
+.inlineSongs #queue .songInfo small{margin-top:1px;font-size:11px}
+@media(min-width:610px){.inlineSongs #queue{--n:3}}
+@media(min-width:805px){.inlineSongs #queue{--n:4}}
+@media(max-width:360px){
+ #rotationStrip:not(.running) #playlistHint{display:none}
+ .inlineSongs #expandSongs,.inlineSongs #goToPads{font-size:12px;padding:4px}
+ #rotationStrip .inlineSongs .rotationRow{gap:4px;padding:4px 5px}
+ .inlineSongs #queue .songInfo b{font-size:13px}
 }
 .deskTransfer{display:grid;gap:12px;border:1px solid #465538;background:linear-gradient(112deg,#272f22,#202523 75%);border-radius:14px;padding:16px}
 .deskTransfer h3{display:flex;align-items:center;gap:9px;color:var(--lime);font-size:17px}
@@ -312,7 +356,7 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 <div id="playlistTools"><button id="arrangeLists" class="sub" title="排列常用歌單"><i data-i="edit"></i>排列</button><button id="allPlaylists" class="sub" title="全部歌單"><i data-i="list"></i>全部歌單</button></div>
 <div id="deskUnpin" hidden>拖到這裡移出常用，保留歌單</div>
 </section>
-<div class="row heading"><h2><i data-i="deck"></i>音樂鍵</h2><label class="select" id="bankbox"><span id="bankName">直播常用</span><i data-i="down"></i><select id="bank" aria-label="按鍵組"></select></label>
+<div id="musicHeading" class="row heading"><h2><i data-i="deck"></i>音樂鍵</h2><label class="select" id="bankbox"><span id="bankName">直播常用</span><i data-i="down"></i><select id="bank" aria-label="按鍵組"></select></label>
 <span class="flex"></span><button id="pgPrev" title="上一頁" data-i="left"></button><small id="pages"></small><button id="pgNext" title="下一頁" data-i="right"></button>
 <button class="sub" id="edit"><i data-i="edit"></i><span>編輯按鍵</span></button></div>
 <div id="layoutBar" hidden>
@@ -343,9 +387,9 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 <div id="fxKeysFrame"><div class="keygrid" id="sounds"></div><i id="fxLineX" hidden></i><i id="fxLineY" hidden></i></div>
 
 </div>
-<aside class="panel">
-<div class="row"><h2><i data-i="list"></i><span id="queueLabel">待播清單</span></h2><small id="qcount"></small><span class="flex"></span><button id="manage" title="清單選項" class="muted">•••</button></div>
-<div id="queue"></div>
+<aside class="panel" id="songPanel" aria-labelledby="queueLabel">
+<div class="row"><h2><i data-i="list"></i><span id="queueLabel">待播清單</span></h2><small id="qcount"></small><span class="flex"></span><button id="manage" title="清單選項" class="muted">•••</button><button id="expandSongs" aria-expanded="false" aria-controls="queue" hidden>展開全部</button><button id="goToPads" hidden>音樂鍵<i data-i="down"></i></button></div>
+<div id="queue" aria-labelledby="queueLabel"></div>
 <div class="row qfoot"><button id="add"><i data-i="plus"></i>加入歌曲</button><button id="auto"></button></div>
 </aside>
 </div>
@@ -957,7 +1001,7 @@ function lights(){
  $('loop').setAttribute('aria-label',$('loop').title)
  rotationLights()
  document.querySelectorAll('.pad[data-id]').forEach(b=>{
-  const fx=b.parentNode.id==='sounds',active=b.dataset.id===(fx?fid:S.current)
+  const fx=b.parentNode.id==='sounds',active=fx?b.dataset.id===fid:!S.rotation&&b.dataset.id===S.current
   b.classList.toggle('current',active&&!fx);b.classList.toggle('playing',active&&(fx||want))
   let n=b.querySelector('.num');if(n)n.innerHTML=(fx?soundEdit:editMode)?icon('edit',15):active?icon(fx||want?'pause':'play',14):n.dataset.num
  })
@@ -1095,6 +1139,14 @@ function initRotation(){
  $('allPlaylists').onclick=()=>showPlaylists()
  $('arrangeLists').onclick=()=>showPlaylists(true)
  $('exitRotation').onclick=endRotation
+ $('goToPads').onclick=()=>$('musicHeading').scrollIntoView({block:'start'})
+ $('expandSongs').onclick=()=>{
+  const top=$('songPanel').getBoundingClientRect().top
+  $('songPanel').classList.toggle('folded')
+  updateSongPanelControls()
+  if(top<0)$('rotationStrip').scrollIntoView({block:'start'})
+ }
+ narrowDesk.addEventListener('change',()=>{if(S.rotation)placeSongPanel()})
 }
 function upcoming(){
  const r=S.rotation
@@ -1115,7 +1167,18 @@ function endRotation(){
  if(!S.rotation)return
  S.rotation=null;historyIDs=[];stop();render();save()
 }
-function rotationLock(){note('只輪播「'+S.rotation.name+'」，換歌單或插歌前請先結束輪播',2800)}
+function rotationLock(){note('目前只輪播「'+S.rotation.name+'」。可點歌名跳播，或按音樂鍵切換。',2800)}
+// A deliberate pad press hands playback to the normal desk. The manual queue stays intact.
+function playMusicPad(id){
+ if(!S.rotation)return selectMusic(id)
+ if(!usableSong(id))return unavailable()
+ const top=$('musicHeading').getBoundingClientRect().top
+ S.rotation=null;historyIDs=[]
+ $('toast').hidden=true
+ loadTrack(id,true,false)
+ // Removing a long inline list must not scroll the pad the presenter just hit out of view.
+ if(narrowDesk.matches&&top<innerHeight)window.scrollBy(0,$('musicHeading').getBoundingClientRect().top-top)
+}
 function selectMusic(id){
  if(!usableSong(id))return unavailable()
  if(S.current===id)return toggle()
@@ -1124,9 +1187,13 @@ function selectMusic(id){
 }
 function rotate(direction=1){
  const r=S.rotation
- if(!r)return
- r.index=(r.index+direction+r.ids.length)%r.ids.length
- loadTrack(r.ids[r.index],true,false)
+ if(r)playRotationSong((r.index+direction+r.ids.length)%r.ids.length)
+}
+function playRotationSong(index){
+ const r=S.rotation
+ if(!r||!usableSong(r.ids[index]))return
+ r.index=index
+ loadTrack(r.ids[index],true,false)
 }
 function saveAsPlaylist(){
  const ids=S.queue.filter(usableSong)
@@ -1171,7 +1238,7 @@ function drawRotation(){
  $('playlistTools').hidden=!!r
  $('insert').disabled=$('loop').disabled=!!r
  $('insert').title=r?'結束輪播後可插歌':'插入下一首'
- $('playlistHint').textContent=r?'下一首　'+(nextAudio()?.title||''):'點歌單，依序循環'
+ $('playlistHint').textContent=r?'下一首　'+(nextAudio()?.title||''):'長按可拖曳'
  $('playlistHint').title=$('playlistHint').textContent
  for(const b of tray.querySelectorAll('.playlistKey:not(.active) i'))b.innerHTML=icon('play',15)
  rotationLights()
@@ -1180,51 +1247,132 @@ function rotationLights(){
  const r=S.rotation,b=$('playlistKeys').querySelector('.active')
  if(!r||!b)return
  b.classList.toggle('playingList',want)
+ updateSongState()
  b.querySelector('i').innerHTML=icon(want?'pause':'play',16)
  b.setAttribute('aria-label',(want?'暫停輪播 ':'繼續輪播 ')+r.name)
 }
+// Keep one ordered list in both layouts. On phones it sits immediately under the playlist button.
+const narrowDesk=matchMedia('(max-width:970px)')
+let displayedRotation=null,displayedIndex=-1
+function restoreQueuePanel(){
+ if(!displayedRotation)return
+ displayedRotation=null;displayedIndex=-1
+ const panel=$('songPanel')
+ panel.classList.remove('showSongs','folded','inlineSongs')
+ $('expandSongs').hidden=$('goToPads').hidden=true
+ if(panel.parentElement!==$('desk'))$('desk').append(panel)
+ $('queue').scrollTop=0
+}
+function updateSongPanelControls(){
+ const panel=$('songPanel'),inline=panel.classList.contains('inlineSongs'),expanded=!panel.classList.contains('folded')
+ const expand=$('expandSongs')
+ $('goToPads').hidden=!inline||!expanded
+ expand.hidden=!inline
+ expand.textContent=expanded?'收起':'展開全部'
+ expand.setAttribute('aria-expanded',String(expanded))
+}
+function placeSongPanel(){
+ if(!S?.rotation)return
+ const inline=narrowDesk.matches,panel=$('songPanel'),parent=$(inline?'rotationStrip':'desk')
+ if(panel.parentElement!==parent)parent.append(panel)
+ panel.classList.toggle('inlineSongs',inline)
+ updateSongPanelControls()
+ revealSong()
+}
+function revealSong(){
+ const box=$('queue'),row=box.children[displayedIndex]
+ if(narrowDesk.matches||!row||!box.clientHeight)return
+ const top=row.offsetTop,bottom=top+row.offsetHeight
+ if(top<box.scrollTop)box.scrollTop=top
+ else if(bottom>box.scrollTop+box.clientHeight)box.scrollTop=bottom-box.clientHeight
+}
+function updateSongState(){
+ const r=S.rotation
+ if(!r||r!==displayedRotation||displayedIndex!==r.index)return
+ const btn=$('queue').children[r.index]
+ if(!btn)return
+ const action=failed?'重試':want?'暫停':'繼續'
+ btn.querySelector('.songState').textContent=failed?'重試':loading?'載入中':want?'播放中':'已暫停'
+ btn.setAttribute('aria-label',action+'第 '+(r.index+1)+' 首 '+get(r.ids[r.index]).title)
+}
 function rotationQueue(){
- const r=S.rotation,list=upcoming(),box=$('queue')
- box.replaceChildren()
- $('queueLabel').textContent='輪播順序'
- $('qcount').textContent=(r.index+1)+' / '+r.ids.length
- $('manage').hidden=true
+ const r=S.rotation,box=$('queue'),panel=$('songPanel')
+ $('queueLabel').textContent='歌單曲目'
+ $('qcount').textContent=r.ids.length+' 首'
+ $('manage').hidden=$('add').hidden=true
  $('auto').innerHTML=icon('loop',15)+'結束輪播';$('auto').classList.add('on')
- $('add').hidden=true
- const intro=document.createElement('div')
- intro.className='rotationNow ellipsis'
- intro.textContent=r.name+' · '+get(S.current).title
- box.append(intro)
- list.forEach((id,i)=>{
-  const t=get(id),n=(r.index+i+1)%r.ids.length
-  const row=document.createElement('div')
-  row.className='row track rotationRow'
-  row.innerHTML='<span class="rotationNumber">'+pad(n+1)+'</span><button class="btitle" title="播放 '+esc(t.title)+'"><b>'+esc(t.title)+'</b><small><span>'+(!i?'下一首　':'')+(!n?'回到開頭　':'')+'</span>'+esc(t.artist||t.group)+'</small></button><small>'+clock(cue(t).end-cue(t).start)+'</small>'
-  row.querySelector('.btitle').onclick=()=>{unlockAudio();rotate(i+1)}
-  box.append(row)
- })
- box.scrollTop=0
+ if(displayedRotation!==r){
+  displayedRotation=r;displayedIndex=-1
+  panel.classList.add('showSongs')
+  panel.classList.remove('folded')
+  const rows=document.createDocumentFragment()
+  r.ids.forEach((id,i)=>{
+   const t=get(id),row=document.createElement('button'),c=cue(t)
+   row.type='button';row.className='rotationRow';row.dataset.index=i
+   row.title=t.title+' · '+(t.artist||t.group)
+   row.innerHTML='<span class="rotationNumber">'+pad(i+1)+'</span><span class="songInfo"><b class="ellipsis">'+esc(t.title)+'</b><small class="ellipsis"><span class="songState"></span>'+esc(t.artist||t.group)+'</small></span><small class="songDuration">'+clock(c.end-c.start)+'</small>'
+   row.onclick=()=>{
+    if(S.rotation!==r)return
+    if(i===r.index)return toggle()
+    unlockAudio();playRotationSong(i)
+   }
+   rows.append(row)
+  })
+  box.replaceChildren(rows)
+  box.scrollTop=0
+  placeSongPanel()
+ }
+ if(displayedIndex!==r.index){
+  displayedIndex=r.index
+  for(let i=0;i<r.ids.length;i++){
+   const btn=box.children[i],next=i!==r.index&&i===(r.index+1)%r.ids.length
+   if(i===r.index)btn.setAttribute('aria-current','true')
+   else btn.removeAttribute('aria-current')
+   btn.setAttribute('aria-label','播放第 '+(i+1)+' 首 '+get(r.ids[i]).title)
+   btn.querySelector('.songState').textContent=next?'下一首':''
+  }
+  revealSong()
+ }
+ updateSongState()
  warm(nextAudio())
 }
 
-// Four stable positions, including deliberately empty positions. Only the shortcuts change.
+// Match the live pads: scroll freely unless the finger stays put through the hold.
+const padHoldMs=450,padMoveThreshold=10
+const playlistUndo=[]
 function placePlaylist(key,to){
  const pins=S.playlistPins,from=pins.indexOf(key)
  if(S.rotation||!key||from===to||to< -1||to>=4)return false
+ playlistUndo.push(pins.slice())
+ if(playlistUndo.length>30)playlistUndo.shift()
  if(from!==-1)pins[from]=to===-1?null:pins[to]
  if(to!==-1)pins[to]=key
  save();drawRotation()
  return true
 }
+function undoPlaylist(){
+ if(S.rotation||!playlistUndo.length)return
+ S.playlistPins=playlistUndo.pop()
+ save();drawRotation()
+}
 function deskDrop(key,to){
- if(placePlaylist(key,to))note(to===-1?'已移出常用，可從「全部歌單」放回':'已調整常用歌單',1500)
+ if(!placePlaylist(key,to))return
+ note(to===-1?'已移出常用，歌單仍保留':'已調整常用歌單',7000)
+ const toast=$('toast'),btn=document.createElement('button')
+ toast.className='padUndo'
+ btn.id='undoPlaylistDrop';btn.textContent='復原'
+ btn.onclick=()=>{undoPlaylist();note('已復原歌單位置',1400)}
+ toast.append(btn)
 }
 let cancelListDrag=null
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelListDrag?.()})
 document.addEventListener('pointerdown',e=>{if(!e.isPrimary)cancelListDrag?.()},true)
 function bindListDrag(el,list,from,onDrop,desk=false){
  const root=desk?document.body:$('modal')
- let suppress=false
+ let suppress=false,lifted=false
+ el.addEventListener('touchmove',e=>{
+  if(lifted&&e.cancelable)e.preventDefault()
+ },{passive:false})
  el.addEventListener('click',e=>{
   if(suppress&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppress=false}
  },true)
@@ -1232,9 +1380,8 @@ function bindListDrag(el,list,from,onDrop,desk=false){
  el.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0||cancelListDrag||S.rotation)return
   suppress=false
-  if(e.pointerType!=='mouse'&&el.classList.contains('listLaunch'))return
   const id=e.pointerId,startX=e.clientX,startY=e.clientY,zone=desk?$('deskUnpin'):$('listRemove')
-  let ghost=null,over=null,timer
+  let ghost=null,over=null,timer,moved=false
   const pinned=from>=0
   function start(){
    if(ghost)return
@@ -1242,7 +1389,7 @@ function bindListDrag(el,list,from,onDrop,desk=false){
    ghost=document.createElement('div');ghost.className='listGhost ellipsis';ghost.textContent=list.name
    root.append(ghost)
    el.classList.add('lifting')
-   suppress=true
+   lifted=suppress=true
    if(desk){
     const rect=$('playlistKeys').getBoundingClientRect()
     zone.classList.toggle('above',rect.bottom+70>innerHeight)
@@ -1256,30 +1403,30 @@ function bindListDrag(el,list,from,onDrop,desk=false){
   function move(ev){
    if(ev.pointerId!==id)return
    const x=ev.clientX,y=ev.clientY
+   moved ||= Math.hypot(x-startX,y-startY)>=padMoveThreshold
    if(!ghost){
-    if(Math.hypot(x-startX,y-startY)<7)return
-    start()
-    if(!ghost)return
+    if(moved){suppress=true;clear()}
+    return
    }
    ev.preventDefault()
    ghost.style.left=clamp(x-ghost.offsetWidth/2,4,innerWidth-ghost.offsetWidth-4)+'px'
    ghost.style.top=(y<68?y+18:y-57)+'px'
    const target=document.elementFromPoint(x,y)
    const cell=target?.closest(desk?'#playlistKeys [data-slot]':'#listSlots [data-slot]')
-   const hit=cell||(pinned&&target&&zone.contains(target)?zone:null)
+   const hit=moved?(cell||(pinned&&target&&zone.contains(target)?zone:null)):null
    if(over!==hit){over?.classList.remove('dropOver');over=hit;over?.classList.add('dropOver')}
   }
   function release(ev){
    if(ev.pointerId!==id)return
    if(!el.isConnected||!el.offsetWidth||S.rotation||desk&&$('modal').open)return clear()
-   if(ghost)move(ev)
-   const drop=ghost&&over, index=over===zone?-1:Number(over?.dataset.slot)
+   move(ev)
+   const drop=ghost&&moved&&over, index=over===zone?-1:Number(over?.dataset.slot)
    clear()
    if(drop)onDrop(list.key,index)
   }
   function clear(){
    if(cancelListDrag!==clear)return
-   clearTimeout(timer)
+   clearTimeout(timer);lifted=false
    ghost?.remove();el.classList.remove('lifting');over?.classList.remove('dropOver')
    if(desk)zone.hidden=true
    else{$('listPanel')?.classList.remove('sorting');zone.classList.remove('removable')}
@@ -1297,13 +1444,14 @@ function bindListDrag(el,list,from,onDrop,desk=false){
   window.addEventListener('blur',clear)
   window.addEventListener('keydown',escape,true)
   $('modal').addEventListener('close',clear)
-  if(desk)timer=setTimeout(start,380)
+  timer=setTimeout(start,padHoldMs)
  }
 }
 function showPlaylists(edit=false,initial=-1){
  if(S.rotation)return rotationLock()
  const lists=playlistChoices(),byKey=new Map(lists.map(x=>[x.key,x]))
- let slot=initial,picked='',undo=[]
+ let slot=initial,picked=''
+ if($('undoPlaylistDrop'))$('toast').hidden=true
  modal(edit?'排列常用歌單':'全部歌單',
   '<section id="listPanel"><div class="row slotTop"><strong>常用歌單</strong><small class="flex" id="slotCount"></small><button id="listUndo" disabled>復原</button></div>'+
   '<div id="listSlots"></div><div id="listRemove"><span id="listHelp" aria-live="polite"></span><span id="removeHint">放開移出常用，歌單仍會保留</span></div>'+
@@ -1312,13 +1460,11 @@ function showPlaylists(edit=false,initial=-1){
  done.textContent='完成';done.className='doneLists';done.title='完成'
  const search=$('playlistSearch'),box=$('playlistList'),slots=$('listSlots')
  function change(key,to){
-  const before=S.playlistPins.slice()
-  if(placePlaylist(key,to)){undo.push(before);if(undo.length>30)undo.shift()}
+  placePlaylist(key,to)
   slot=-1;picked='';paint()
  }
  $('listUndo').onclick=()=>{
-  if(!undo.length)return
-  S.playlistPins=undo.pop();slot=-1;picked='';save();drawRotation();paint()
+  undoPlaylist();slot=-1;picked='';paint()
  }
  function pickList(list){
   if(slot!==-1)return change(list.key,slot)
@@ -1333,9 +1479,9 @@ function showPlaylists(edit=false,initial=-1){
  }
  function paint(){
   const pins=S.playlistPins
-  $('listUndo').disabled=!undo.length
+  $('listUndo').disabled=!playlistUndo.length
   $('slotCount').textContent=pins.filter(Boolean).length+' / 4'
-  $('listHelp').textContent=slot>=0?'點下方歌單放入第 '+(slot+1)+' 格':picked?'點上方格子放入「'+byKey.get(picked).name+'」':edit?'拖曳下方六點到常用格，格子互拖可交換':'點歌單播放，拖曳左側六點可排入常用'
+  $('listHelp').textContent=slot>=0?'點下方歌單放入第 '+(slot+1)+' 格':picked?'點上方格子放入「'+byKey.get(picked).name+'」':edit?'長按歌單再拖到常用格，也可輕點兩格交換':'點歌單播放，長按再拖曳可排入常用'
   slots.replaceChildren()
   pins.forEach((key,i)=>{
    const l=byKey.get(key),cell=document.createElement('div')
@@ -1366,7 +1512,7 @@ function showPlaylists(edit=false,initial=-1){
    const row=document.createElement('div'),i=S.playlistPins.indexOf(list.key)
    row.className='row listChoice'+(picked===list.key?' selectedChoice':'')
    row.dataset.key=list.key
-   row.innerHTML='<button class="listGrip" aria-label="拖曳 '+esc(list.name)+'">'+icon('grip',24)+'</button>'+
+   row.innerHTML='<button class="listGrip" aria-label="長按拖曳 '+esc(list.name)+'">'+icon('grip',24)+'</button>'+
      '<button class="listLaunch"><span><b class="ellipsis">'+esc(list.name)+'</b><small class="ellipsis">'+list.kind+' · '+list.songs.length+' 首'+(list.skipped?' · 略過待換音源':'')+'　'+esc(list.songs.slice(0,3).map(id=>get(id).title).join('、'))+'</small></span></button>'+
      '<button class="pinList" aria-pressed="'+(i>=0)+'" aria-label="'+(i>=0?'移出常用 ':'選擇位置 ')+esc(list.name)+'">'+(i>=0?pad(i+1):icon('plus',19))+'</button>'
    const [grip,launch,pin]=row.children
@@ -1599,14 +1745,14 @@ function attachDrag(b,idx,k){
   const timer=!resizing&&b.dataset.id?setTimeout(()=>{
    if(!b.isConnected||!b.offsetWidth||$('modal').open)return cancelPadGesture?.()
    blocked=true;trash=showTrash(b,e)
-  },450):null
+  },padHoldMs):null
   b.onpointermove=ev=>{
    if(ev.pointerId!==e.pointerId)return
    if(trash){
     moved ||= dist(ev)>10
     trash.move(ev,moved);return
    }
-   if(!dragged&&dist(ev)<(editing?5:10))return
+   if(!dragged&&dist(ev)<(editing?5:padMoveThreshold))return
    clearTimeout(timer);blocked=true
    if(!editing)return
    dragged=true;b.classList.add('moving')
@@ -1793,7 +1939,7 @@ function drawPads(){
     if(fx&&i<12)warm(t)
    }
    b.oncontextmenu=e=>e.preventDefault()
-   b.onclick=()=>{if(!t||editing)return editPad(fx,k);unlockAudio();if(fx)fire(t.id);else selectMusic(t.id)}
+   b.onclick=()=>{if(!t||editing)return editPad(fx,k);unlockAudio();if(fx)fire(t.id);else playMusicPad(t.id)}
    if(t||editing)cfg.attachDrag(b,i,k)
    el.append(b)
   }
@@ -1814,6 +1960,7 @@ function enqueue(id,first=false){
 }
 function queue(){
  if(S.rotation)return rotationQueue()
+ restoreQueuePanel()
  $('add').hidden=false
  $('queueLabel').textContent='待播清單';$('manage').hidden=false
  $('add').innerHTML=icon('plus',16)+'加入歌曲'
@@ -2408,7 +2555,7 @@ function settings(){
  <div id="progress" class="accent" role="status"></div>
  <div class="row wrap"><button class="sub flex" id="backup">備份台面設定</button><button class="sub flex" id="recover">還原設定</button></div>
  <p class="hint">備份包含四格常用歌單、自訂歌單、按鍵、段落、音量、收藏與待播順序，不含音檔。還原時請選用相同曲庫。</p>
- <h3>直播操作</h3><p class="hint">點「排列」後，拖曳歌單左邊的六點到四個常用位置。可互拖交換，或拖到移出區暫時收起歌單。點一下音樂鍵播放，再點一次暫停。長按可換歌、改名稱與顏色。音樂鍵和音效鍵可分別編輯、新增頁面，並調整每頁 1 到 256 鍵，拖動按鍵移位、拉右下角改大小，開啟磁吸可貼齊其他鍵的邊緣。音效鍵旁的星號可打開常用收藏。按住波形左右拖曳即可定位。插歌排在下一首，切歌立即換歌。拖動清單左邊的六點可排序，輕點可指定位置。音效會在獨立聲道播放，再點一次即停。</p>
+ <h3>直播操作</h3><p class="hint">輕點歌單開始輪播。上下滑可捲動畫面，長按歌單再拖曳可交換或移出常用，點「復原」可放回。輪播中點曲目直接跳播，接著照歌單順序循環。按下音樂鍵會直接結束輪播並播放該鍵，音效鍵可照常使用。點一下音樂鍵播放，再點一次暫停。長按可換歌、改名稱與顏色。音樂鍵和音效鍵可分別編輯、新增頁面，並調整每頁 1 到 256 鍵，拖動按鍵移位、拉右下角改大小，開啟磁吸可貼齊其他鍵的邊緣。音效鍵旁的星號可打開常用收藏。按住波形左右拖曳即可定位。插歌排在下一首，切歌立即換歌。拖動清單左邊的六點可排序，輕點可指定位置。音效會在獨立聲道播放，再點一次即停。</p>
  <p class="hint">鍵盤　1 到 0、-、= 觸發音樂，Q 到 Y 觸發音效，空白鍵播放或暫停，Esc 全停。</p>`)
  personalTools();deskTools()
  if($('sendlink'))$('sendlink').onclick=copyStudio
