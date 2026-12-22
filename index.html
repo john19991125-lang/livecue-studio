@@ -316,6 +316,36 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
  #rotationStrip .inlineSongs .rotationRow{gap:4px;padding:4px 5px}
  .inlineSongs #queue .songInfo b{font-size:13px}
 }
+
+.rotationItem{min-width:0;position:relative;container-type:inline-size}
+#queue .reserveSong{display:none;position:absolute;inset:50% 5px auto auto;transform:translateY(-50%);min-height:38px;padding:4px 8px;border-radius:9px;background:#243849;color:#bce1ff;border:1px solid #446078;font-size:13px}
+#queue.canReserve .reserveSong{display:flex}
+#queue.canReserve .rotationItem>.rotationRow{padding-right:58px}
+#queue.canReserve .songDuration{display:none}
+#queue .reserved .reserveSong{color:#102031;background:#a6d7ff}
+#queue .reserved>.rotationRow{box-shadow:inset 0 0 0 1px #94c8ec!important;background:#213548!important}
+@container(max-width:192px){#queue.canReserve .rotationNumber{display:none}#queue.canReserve .rotationItem>.rotationRow{padding-left:6px;padding-right:52px}#queue.canReserve .reserveSong{padding:3px 6px}}
+
+#reservePanel{background:#192b3d;color:#cce6ff;border:1px solid #446783;padding:9px 11px;border-radius:12px;min-width:0;flex:none;scroll-margin-top:48px;container-type:inline-size}
+#desk>#songPanel #reservePanel{margin:6px}
+#desk>#songPanel:has(#reservePanel){overflow:auto}
+#desk>#songPanel:has(#reservePanel) #queue{min-height:124px}
+.reserveTop,.reserveReadout{display:flex;align-items:center;gap:6px}
+#reserveName,#reserveTime{font-size:14px;flex:auto;min-width:0}
+#reserveTime{font-weight:650;font-variant-numeric:tabular-nums}
+#reservePanel button{font-size:13px;min-height:34px;padding:3px 7px}
+.reserveReadout button,#cancelReserve{color:#d2eaff;background:#2a4359;white-space:nowrap}
+#reserveTimeline .rail{height:42px;margin:9px 4px 6px}
+#reserveTimeline .bars{flex-wrap:wrap;margin-bottom:6px}
+#reserveTimeline .bars button{min-width:46px;flex-grow:1;min-height:32px;padding:3px;overflow:hidden}
+#reserveTimeline .bars button[aria-pressed=true]{background:var(--t);color:#152026;font-weight:700}
+#reserveNote{display:block;color:#afc7dd;font-size:12px;margin-top:4px}
+@container(max-width:220px){
+ .reserveTop,.reserveReadout{flex-wrap:wrap}
+ #reserveName,#reserveTime{flex-basis:100%}
+ #reservePanel button{flex:auto;font-size:12px;padding:2px}
+ #reserveTimeline .bars button{min-width:37px}
+}
 .deskTransfer{display:grid;gap:12px;border:1px solid #465538;background:linear-gradient(112deg,#272f22,#202523 75%);border-radius:14px;padding:16px}
 .deskTransfer h3{display:flex;align-items:center;gap:9px;color:var(--lime);font-size:17px}
 .deskTransfer .hint{color:#c3c9bf}
@@ -404,12 +434,12 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 .guideChoice{grid-column:1/-1;justify-content:space-between;color:#b5bdca;font-size:14px}
 .guideChoice select{font-size:14px;min-height:38px;color:#edf0f6;padding:5px 8px}
 .guiding{overflow:hidden;scroll-behavior:auto}
-.guiding body{padding-bottom:85vh}
+
 #guide{position:fixed;inset:0;margin:0;padding:0;width:100%;max-width:none;height:100%;max-height:none;overflow:hidden;border:0;border-radius:0;box-shadow:none;background:transparent}
 #guide::backdrop{background:transparent;backdrop-filter:none}
 #guide.welcome{background:#07090bd1;backdrop-filter:blur(5px);place-items:center}
 #guide.welcome[open]{display:grid}
-#guide.welcome :is(#guideSpot,#guideJump,.guideProgress,#guidePrev,#guideUse),#guide.touring :is(.guideDemo,.guideChoice,.guideBrand){display:none}
+#guide.welcome :is(#guideSpot,#guideJump,#guideStage,#guideReplay,#guidePause,.guideProgress,#guidePrev,#guideUse),#guide.touring :is(.guideDemo,.guideChoice,.guideBrand){display:none}
 #guideBox{background:#1c1f25;box-shadow:0 18px 65px #0009;border:1px solid #424750;border-radius:19px;width:min(422px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;padding:18px 22px}
 .guideTop{justify-content:space-between;margin:-5px 0 10px}
 .guideBrand{font-size:21px;font-weight:800;letter-spacing:-.6px}.guideBrand .logo{transform:scale(.85) skew(-8deg)}
@@ -453,6 +483,35 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
  .guideActions button{min-height:36px}
 }
 @media(prefers-reduced-motion:reduce){#guide *,#guide *::before{animation:none!important;transition:none!important}}
+
+#guide.touring[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#101216}
+#guideStage{position:relative;overflow:hidden;isolation:isolate;min-width:0;min-height:0}
+#guideStage iframe{display:block;position:absolute;inset:0;border:0;transform-origin:top left;pointer-events:none}
+#guide.touring #guideBox{position:relative;inset:auto;width:100%;padding:12px max(15px,calc((100vw - 770px)/2)) max(env(safe-area-inset-bottom),12px);max-height:45dvh;border-radius:0;border:0;border-top:1px solid #495059;box-shadow:0 -6px 22px #0005}
+.touring .guideTop{margin:0 0 6px;gap:6px}
+.touring #guideJump{min-width:0;max-width:65%;margin-right:auto}
+.touring .guideProgress{margin:0 0 8px}
+.touring #guideTitle{font-size:12px;color:#95c9f1;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.touring #guideCopy{color:#f2f5fb;font-size:16px;margin:4px 0 8px;min-height:1.45em;line-height:1.45}
+.touring #guidePause,#guideReplay{color:#d9e9f9;background:#2b323b;padding:5px 10px;font-size:14px}
+.touring #guidePause[aria-pressed=true]{color:var(--lime)}
+.touring #guideSkip{padding:4px}
+#guideStage #guideSpot{border-radius:9px;box-shadow:0 0 0 200vmax #05070a45;outline-offset:2px}
+#guideFinger{position:absolute;pointer-events:none;translate:-50% -50%;width:21px;height:21px;border:3px solid #fff;border-radius:50%;background:#a9e460aa;box-shadow:0 0 0 5px #15191c5e,0 4px 12px #0007;transition:left .22s ease-out,top .22s ease-out}
+@media(max-width:600px){
+ .touring #guideCopy{min-height:2.9em;font-size:15px}
+ .touring .guideActions{gap:5px}
+ .touring .guideActions button{padding:5px 8px;font-size:14px}
+ .touring #guideJump,.touring #guideReplay,.touring #guideSkip{font-size:13px;padding:3px 5px}
+}
+@media(max-width:370px){.touring .guideActions button,.touring #guidePause{padding:4px;font-size:12px}#guide.touring #guideBox{padding:7px 9px}.touring #guideJump{max-width:60%}}
+@media(max-height:510px) and (min-width:600px){
+ #guide.touring[open]{grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:100%}
+ #guide.touring #guideBox{display:flex;flex-direction:column;justify-content:center;gap:8px;max-height:100dvh;border-left:1px solid #434953;padding:10px}
+ .touring #guideJump{max-width:100%;flex:1 0 100%}
+ .touring .guideTop,.touring .guideActions{flex-wrap:wrap;justify-content:space-between;gap:4px}
+ .touring .guideActions button,.touring #guidePause{font-size:12px;padding:4px}
+}
 #arrangeDesk{color:#daecfa;gap:4px}
 @media(min-width:1051px) and (max-width:1270px){.bar{gap:12px}nav{gap:6px}nav button{padding:0 7px}}
 @media(max-width:1100px){#arrangeDesk span{display:none}}
@@ -462,7 +521,7 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 @media(max-width:344px){.actions #arrangeDesk{font-size:12px;padding:4px}}
 .deskPart,.partBody{min-width:0}
 .partBar,.partCorner{display:none}
-#pads.customDesk{display:grid;align-items:start;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 8px}
+#pads.customDesk{display:block;position:relative}
 #pads.customDesk .partBody{container-type:inline-size}
 .customDesk #rotationStrip{margin:0}
 .customDesk .heading.effects{margin-top:0}
@@ -472,11 +531,11 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 .partHint{justify-content:space-between}
 #moduleEditor #partStop{margin-top:5px;flex:none;padding:4px 10px;background:#3b262b;color:#ffadad;border-color:#704047}
 .editingDesk #desk{margin-top:14px}
-.editingDesk .deskPart{position:relative;border-radius:15px;outline:1px dashed #63718b;min-width:0;scroll-margin-top:122px;container-type:inline-size}
-.editingDesk .partBody{pointer-events:none;opacity:.8;max-height:min(42vh,390px);overflow:hidden}
+.editingDesk .deskPart{position:relative;border-radius:15px;outline:1px dashed #63718b;min-width:0;scroll-margin-top:196px;container-type:inline-size}
+.editingDesk .partBody{pointer-events:none;opacity:.8;overflow:hidden}
 .editingDesk .deskPart.partMoving{outline:2px solid var(--lime)}
 .editingDesk .deskPart.partTarget{outline:3px solid #93cdff;background:#93cdff18}
-.editingDesk .partBar{display:flex;align-items:center;gap:4px;background:#242d3a;border-radius:14px 14px 0 0;margin-bottom:7px;padding:4px 7px}
+.editingDesk .partBar{display:flex;align-items:center;gap:4px;background:#242d3a;border-radius:14px 14px 0 0;height:44px;padding:4px 7px}
 .partBar button,.editingDesk .partCorner{background:#344154;color:#c5e2ff;padding:4px;min-width:32px;min-height:36px}
 .partBar .partGrip{background:none;gap:3px;color:#f3f6ff;justify-content:flex-start;font-size:14px;flex:1;cursor:grab}
 .partGrip,.partCorner{touch-action:pan-y pinch-zoom;user-select:none;-webkit-touch-callout:none;-webkit-user-select:none}
@@ -527,6 +586,107 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
  #moduleEditor{padding:7px 9px}#moduleEditor .row{gap:2px}#moduleEditor strong{font-size:14px}
  #moduleEditor button{padding:4px 8px;font-size:13px}#moduleEditor p{font-size:12px}
 }
+#desk.canvasDesk{grid-template-columns:minmax(0,1fr);margin-top:12px}
+#desk.canvasDesk>#songPanel{position:static;min-height:0;max-height:425px}
+#rotationModule #songPanel.inlineSongs{position:static;min-height:0;max-height:none}
+#pads.customDesk>.deskPart{position:absolute;container-type:inline-size;min-width:0;border-radius:14px}
+.customDesk .sized .partBody{background:#191c22;overflow:auto;scrollbar-width:thin;border-radius:14px;overflow-anchor:none}
+.customDesk .sized #rotationStrip{min-height:100%;align-content:start}
+.editingDesk .sized .partBody{overflow:hidden;border-radius:0 0 14px 14px}
+.editingDesk .deskPart.selectedPart{outline:2px solid #bcf478}
+.editingDesk .selectedPart .partBar{background:#35462d}
+.partOutline{position:absolute;border:2px dashed var(--lime);background:#baff6c22;pointer-events:none;border-radius:14px;z-index:9}
+#moduleEditor{display:grid;grid-template-columns:minmax(300px,1fr) auto;gap:6px 18px}
+#moduleEditor .moduleHead strong{margin-right:auto}
+#moduleEditor .row,#partColumns,.partZoom,.partDimensions label{display:flex;gap:5px;align-items:center}
+#moduleEditor button,#moduleEditor select,#moduleEditor input{font-size:14px;min-height:35px;padding:4px 8px}
+#moduleEditor button[aria-pressed=true]{background:#374927;border-color:#718e56;color:var(--lime)}
+#moduleEditor input{width:60px;font-size:16px;font-variant-numeric:tabular-nums;padding:4px;text-align:center;appearance:textfield}
+#moduleEditor input::-webkit-inner-spin-button{-webkit-appearance:none}
+#moduleEditor .partPresets{justify-content:flex-end}
+#moduleEditor .partDimensions{font-size:14px;justify-content:space-between}
+.partZoom output{width:42px;text-align:center;font-size:14px}
+#moduleEditor p,#moduleEditor #partStop{margin:0}
+@media(max-width:890px){
+ #moduleEditor{grid-template-columns:minmax(0,1fr);padding:6px 8px;gap:4px}
+ #moduleEditor .partPresets,#moduleEditor .moduleHead{justify-content:space-between}
+ #moduleEditor .row,#partColumns,.partZoom,.partDimensions label{gap:3px}
+ #moduleEditor .moduleHead strong{font-size:14px}
+ #moduleEditor button,#moduleEditor select,#moduleEditor input{font-size:13px;padding:3px 6px;min-height:33px}
+ #moduleEditor input{width:51px;font-size:16px;padding:2px}
+ #moduleEditor .partDimensions{font-size:12px}
+ #moduleEditor p{font-size:12px;line-height:1.3;max-width:14em}
+}
+@media(max-width:380px){
+ #moduleEditor button,#moduleEditor select{padding:3px;font-size:12px}
+ #moduleEditor .row,#partColumns,.partDimensions label{gap:2px}
+ #moduleEditor .moduleHead strong{font-size:13px}
+ #moduleEditor input{width:46px}
+ #moduleEditor select{max-width:75px}
+ #moduleEditor p{font-size:11px}
+}
+@media(max-height:460px){#moduleEditor{position:relative}}
+@container(min-width:706px){.customDesk #songPanel.inlineSongs{grid-row:2}}
+@container(max-width:705px){.customDesk .inlineSongs #queue{--n:3}}
+@container(max-width:540px){.customDesk .inlineSongs #queue{--n:2}}
+@container(max-width:355px){
+ .customDesk .inlineSongs #queue{--n:1}
+ .customDesk #songPanel.inlineSongs>.row,.customDesk .fxPager,.customDesk .fxMix,.customDesk .heading,.customDesk :is(#layoutBar,#fxLayoutBar) .row{flex-wrap:wrap}
+ .customDesk .fxMix,.customDesk .fxPager{margin:0;justify-content:space-between;gap:3px;min-width:0}
+ .customDesk .fxPager{flex-basis:100%}
+ .customDesk .heading .flex{display:none}
+ .customDesk .heading .select,.customDesk .volume,.customDesk .fader{min-width:0}
+ .customDesk .fxMix .volume{flex:1 0 72px}
+ .customDesk .player{grid-template-columns:minmax(0,1fr);grid-template-areas:"info" "wave" "transport";padding:7px;gap:6px}
+ .customDesk #cover{display:none}
+ .customDesk .info{grid-template-columns:minmax(0,1fr) auto}
+ .customDesk .info h1,.customDesk #artist{grid-column:1/-1}
+ .customDesk .info #trim{grid-row:3}
+ .customDesk .transport{flex-wrap:wrap;justify-content:space-around}
+ .customDesk .volume small{display:none}
+ .customDesk .timer{margin:0}
+ .customDesk #playlistHint{display:none}
+}
+@container(max-width:295px){
+ .customDesk #rotationStrip{display:flex;flex-direction:column;align-items:stretch;padding:6px}
+ .customDesk #playlistTools{flex-wrap:wrap;justify-content:space-between;gap:3px}
+ .customDesk #rotationStrip #playlistKeys{grid-template-columns:minmax(0,1fr);gap:4px}
+ .customDesk #playlistKeys .playlistKey{width:100%;max-width:none}
+ .customDesk #rotationStrip.running .playlistKey i{width:20px;height:20px}
+ .customDesk .playlistHeading,.customDesk #songPanel.inlineSongs>.row{justify-content:space-between}
+ .customDesk .inlineSongs>.row .flex,.customDesk .inlineSongs h2{display:none}
+ .customDesk .inlineSongs #goToPads svg{display:none}
+ .customDesk .inlineSongs #goToPads,.customDesk .inlineSongs #expandSongs{font-size:12px;padding:3px}
+ .customDesk #playlistHint{display:block}
+ .customDesk .partBar [data-part],.customDesk .partBar output{display:none}
+ .customDesk .partBar .partGrip{justify-content:center}
+ .customDesk :is(#layoutBar,#fxLayoutBar) .row{max-width:100%;min-width:0}
+ .customDesk :is(#bigger,#fxBigger){width:70px}
+}
+@container(max-width:180px){
+ .customDesk .fxMix #fxstop span,.customDesk #trim i,.customDesk #playlistHint,.customDesk .playlistKey i{display:none!important}
+ .customDesk .timer{white-space:nowrap}
+ .customDesk .info{display:flex;flex-wrap:wrap}
+ .customDesk #playlistTools .sub{padding:3px;flex:auto}
+ .customDesk .heading{justify-content:space-between}
+ .customDesk .heading :is(#bankbox,#fxBankbox){max-width:100%}
+ .customDesk #songPanel.inlineSongs>.row #qcount{display:none}
+}
+@container(max-width:209px){
+ .customDesk .timer{white-space:normal;flex-wrap:wrap;gap:1px;font-size:11px}
+ .customDesk .timer strong{font-size:12px}
+ .customDesk .info h1,.customDesk #artist{width:100%;min-width:0}
+ .customDesk #timeline .bars{flex-wrap:wrap}
+ .customDesk #timeline .bars button{min-width:36px}
+ .customDesk .transport .volume,.customDesk .transport .fader{min-width:0}
+ .customDesk .transport .fader{width:40px}
+ .customDesk .fxMix .volume .fader{width:37px}
+}
+/* Keep the done action visible even where phone headers collapse the edit label. */
+.heading #edit.on span,.heading #fxEdit.on span{display:inline!important;font-size:0}
+.heading #edit.on span:after,.heading #fxEdit.on span:after{content:'完成';font-size:13px}
+.heading #edit.on i,.heading #fxEdit.on i{display:none}
+.heading #edit.on,.heading #fxEdit.on{min-width:42px}
 </style>
 </head>
 <body>
@@ -728,7 +888,11 @@ function cueNoise(n){
  return a
 }
 function generate(t){
- const n=+t.id.slice(1),a=t.fx?cueNoise(n):example(riffs[n]),buf=new ArrayBuffer(44+a.length*2),v=new DataView(buf)
+ const n=+t.id.slice(1),a=t.fx?cueNoise(n):example(riffs[n])
+ return encodeWav(a)
+}
+function encodeWav(a){
+ const buf=new ArrayBuffer(44+a.length*2),v=new DataView(buf)
  function str(k,s){for(let j=0;j<s.length;j++)v.setUint8(k+j,s.charCodeAt(j))}
  str(0,'RIFF');v.setUint32(4,buf.byteLength-8,true);str(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,a.length*2,true)
  for(let j=0;j<a.length;j++)v.setInt16(44+2*j,Math.max(-32767,Math.min(32767,a[j]*35000)),true)
@@ -891,6 +1055,7 @@ function applyStars(v){
  S.favorites=idsFrom(v.ids.map(id=>entries.get(id)||id))
 }
 async function persistStars(changed=true){
+ if(practiceMode)return
  if(changed)favoritesRevision=Math.max(Date.now(),favoritesRevision+1)
  const v={updated:favoritesRevision,ids:S.favorites.slice(),entries:S.favorites.map(favoriteInfo)}
  let ok=false
@@ -899,6 +1064,7 @@ async function persistStars(changed=true){
  if(!ok)note('無法長期保存，請在設定中備份收藏',4600)
 }
 async function initStars(){
+ if(practiceMode)return
  const copies=[remember(personalKey,null),await storage(personalKey).catch(()=>null)].filter(validStars).sort((a,b)=>b.updated-a.updated)
  if(copies.length)applyStars(copies[0])
  else{
@@ -969,8 +1135,9 @@ function personalTools(){
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),pad=n=>String(n).padStart(2,'0'),clock=s=>pad(Math.floor(s/60))+':'+pad(Math.floor(s%60)),clamp=(v,a,b)=>Math.min(b,Math.max(a,Number(v)||0)),round=v=>Math.round(v*10)/10
 const native=!!window.LIBRARY,urls=new Map(),inflight=new Map()
 let db,remoteKey,built=native,remote=false,tracks=[],lookup=new Map(),storeKey,toastTimer
-function remember(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
+function remember(k,f){if(practiceMode)return f;try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 function save(){
+ if(practiceMode)return
  if(deskChangedElsewhere)return note('另一分頁已更新台面。請重新整理本頁再編輯。')
  try{S.musicPage=page;localStorage.setItem(storeKey,JSON.stringify(S))}catch{note('裝置無法儲存變更，請先備份設定')}
 }
@@ -1010,6 +1177,7 @@ async function soundPocket(hash){
  return entries.map(r=>({id:r.id,title:r.title,artist:r.family,hint:r.use,group:r.cat,art:r.c,dur:r.d,wave:r.wave,parts:[['音效',0]],fx:true,remote:true,file:r.file,at:r.at,size:r.size}))
 }
 function urlFor(t){
+ if(practiceMode)return practiceSource(t)
  if(t.src)return t.src
  if(urls.has(t.id))return urls.get(t.id)
  function ready(blob){if(!blob)throw Error('無法讀取音訊');let url=URL.createObjectURL(blob);urls.set(t.id,url);return url}
@@ -1018,10 +1186,11 @@ function urlFor(t){
  let r=(t.remote?(t.live?cloudFile:pocketBytes)(t.file,t.at,t.size).then(x=>new Blob([x],{type:'audio/mpeg'})):storage('file:'+t.id)).then(ready).finally(()=>inflight.delete(t.id))
  inflight.set(t.id,r);return r
 }
-function warm(t){if(!t)return;try{Promise.resolve(urlFor(t)).catch(()=>{})}catch{}}
+function warm(t){if(practiceMode||!t)return;try{Promise.resolve(urlFor(t)).catch(()=>{})}catch{}}
 function get(id){return lookup.get(id)}
 function catalog(){lookup=new Map(tracks.map(t=>[t.id,t]))}
 async function bootstrap(){
+ if(practiceMode)return startPracticeDesk()
  try{db=await openDB()}catch{}
  let songs=window.LIBRARY,sounds=window.POCKET,warning=''
  const h=location.hash.slice(1).split('~')[0]
@@ -1110,7 +1279,14 @@ function cue(t=get(S.current)){
  if(older&&c.manual)parts=parts.filter(p=>p[1]<t.dur)
  return {start,end,parts:parts.length?parts:t.parts,tag:c.tag||'',manual:!!c.manual,edition:t.edition}
 }
+// A one-off start outside a saved clip uses the full source for this pass only.
+let fullPass=false
+function playbackCue(){
+ const c=cue()
+ return fullPass?{...c,start:0,end:get(S.current).dur}:c
+}
 function unlockAudio(){
+ if(practiceMode)return
  if(!ctx&&!native&&window.AudioContext){
   try{
    ctx=new AudioContext()
@@ -1169,14 +1345,14 @@ function quiet(){want=false;held=false;music.pause();lights()}
 function safePlay(fresh=false){
  let version=seq
  want=true;held=false
- if(!fresh&&(music.currentTime>=cue().end-.03||music.currentTime<cue().start-.01))music.currentTime=cue().start
+ if(!fresh&&(music.currentTime>=playbackCue().end-.03||music.currentTime<playbackCue().start-.01))music.currentTime=playbackCue().start
  music.play().catch(e=>{if(seq===version&&e.name!=='AbortError'){quiet();note('這首音訊無法播放，請檢查檔案或再點一次播放')}})
  lights()
 }
 function toggle(){
  unlockAudio()
  // Only an intentional pause ends the insert. Internal pauses (loading, FX hold, stop) must not.
- if(want&&parked?.autoReturn)return playRotationSong(parked.rotation.index)
+ if(want&&parked?.autoReturn)return returnToList()
  if(loading){want=!want;lights();return}
  if(failed){loadTrack(S.current,true,false,seekAfter);return}
  if(want||!music.paused)quiet();else safePlay()
@@ -1188,7 +1364,9 @@ async function loadTrack(id,play=true,savePrevious=true,position){
  const version=++seq
  if(savePrevious&&S.current!==id)historyIDs.push(S.current)
  quiet();S.current=id;want=play;save()
- const c=cue(t)
+ const saved=cue(t)
+ fullPass=position!=null&&(position<saved.start||position>=saved.end)
+ const c=playbackCue()
  loading=false;failed=false;seekAfter=clamp(position??c.start,c.start,c.end)
  try{
   let src=urlFor(t)
@@ -1211,8 +1389,8 @@ async function loadTrack(id,play=true,savePrevious=true,position){
  }catch{if(seq===version){loading=false;failed=true;quiet();note('音樂暫時無法載入，點一下按鍵即可重試')}}
 }
 function stop(){
- if(parked?.autoReturn){parked.autoReturn=false;drawRotation()}
- quiet();seekAfter=cue().start;if(!loading)music.currentTime=seekAfter;updateTime()
+ if(parked?.autoReturn){delete parked.reserved;parked.autoReturn=false;drawRotation();queue()}
+ quiet();seekAfter=playbackCue().start;if(!loading)music.currentTime=seekAfter;updateTime()
 }
 function nextSong(){
  if(S.rotation)return rotate()
@@ -1227,10 +1405,10 @@ function finish(){
  advancing=true
  if(S.rotation)rotate()
  else if(parked?.autoReturn){
-  if(S.auto&&parked.inserts)nextSong()
-  else playRotationSong(parked.rotation.index)
+  if(parked.reserved==null&&S.auto&&parked.inserts)nextSong()
+  else returnToList()
  }
- else if(S.loop){music.currentTime=cue().start;safePlay()}
+ else if(S.loop){music.currentTime=playbackCue().start;safePlay()}
  else if(S.auto&&upcoming().length)nextSong()
  else stop()
  setTimeout(()=>advancing=false,80)
@@ -1263,7 +1441,7 @@ function lights(){
  $('loop').classList.toggle('on',!S.rotation&&!parked?.autoReturn&&S.loop)
  $('loop').title=S.rotation?'歌單輪播中':parked?.autoReturn?'插播結束後自動接回歌單':'循環目前片段'
  $('loop').setAttribute('aria-label',$('loop').title)
- rotationLights()
+ reservationButtons();rotationLights()
  if(tab==='imports')importLights()
  document.querySelectorAll('.pad[data-id]').forEach(b=>{
   const fx=b.parentNode.id==='sounds',active=fx?b.dataset.id===fid:!S.rotation&&b.dataset.id===S.current
@@ -1282,12 +1460,12 @@ function updateTime(){
 }
 function tick(){
  if(S){
-  if(want&&!held&&!loading){updateTime();if(music.currentTime>=cue().end-.014)finish()}
+  if(want&&!held&&!loading){updateTime();if(music.currentTime>=playbackCue().end-.014)finish()}
   if(fid&&!effect.paused&&effect.currentTime>=cue(get(fid)).end-.014)stopFX()
  }
  requestAnimationFrame(tick)
 }
-music.onended=()=>{if(music.ended)finish()};music.ontimeupdate=()=>{updateTime();if(want&&!held&&!loading&&music.currentTime>=cue().end-.01)finish()}
+music.onended=()=>{if(music.ended)finish()};music.ontimeupdate=()=>{updateTime();if(want&&!held&&!loading&&music.currentTime>=playbackCue().end-.01)finish()}
 effect.onended=()=>stopFX()
 function makeDraggable(rail,t,c,onseek,master){
  const range=rail.querySelector('input'),marker=rail.querySelector('.needle')
@@ -1345,7 +1523,7 @@ function wave(el,t,c,pos,onseek,onpart){
  }
 }
 function timeline(){
- const t=get(S.current),c=cue(t)
+ const t=get(S.current),c=playbackCue()
  $('title').textContent=t.title;$('title').title=t.title;$('artist').textContent=t.artist||t.group
  $('cover').src=cover(t.art);$('total').textContent='/ '+clock(t.dur)
  const clipped=c.start>0||c.end<t.dur-.05
@@ -1422,7 +1600,73 @@ function upcoming(){
  if(!r)return parked?S.queue.slice(0,parked.inserts):S.queue
  return [...r.ids.slice(r.index+1),...r.ids.slice(0,r.index+1)]
 }
-function nextAudio(){return get(upcoming().find(usableSong))}
+function nextAudio(){return get(parked?.rotation.ids[parked.reserved]??upcoming().find(usableSong))}
+// Store a slot, not a track ID. Repeated tracks in a saved list still have distinct successors.
+function reserveSong(r,i){
+ if(parked?.rotation!==r||!want||!usableSong(r.ids[i]))return
+ if(parked.reserved===i){
+  delete parked.reserved
+  parked.autoReturn=parked.originalReturn
+  note(parked.autoReturn?'已取消預點，插播後接回 '+clock(parked.position):'已取消預點')
+ }else{
+  if(parked.reserved==null)parked.originalReturn=parked.autoReturn
+  parked.reserved=i;parked.startAt=cue(get(r.ids[i])).start;parked.autoReturn=true
+  $('toast').hidden=true
+ }
+ drawRotation();queue();lights()
+ if(parked.reserved!=null){
+  $('songPanel').classList.remove('folded');updateSongPanelControls()
+  $('reservePanel').scrollIntoView({block:'nearest',inline:'nearest'})
+ }
+}
+function returnToList(){
+ if(parked)playRotationSong(parked.reserved??parked.rotation.index,parked.reserved!=null)
+}
+// An independent, silent cue point. Never seek the currently playing pad from this panel.
+function drawReservation(){
+ let panel=$('reservePanel')
+ const handoff=parked,i=handoff?.reserved
+ if(i==null){panel?.remove();return}
+ if(!panel){
+  panel=document.createElement('section')
+  panel.id='reservePanel';panel.setAttribute('aria-label','預點起播位置')
+  panel.innerHTML=`<div class="reserveTop"><strong id="reserveName" class="ellipsis"></strong><button id="cancelReserve">取消預點</button></div>
+   <div id="reserveTimeline"></div>
+   <div class="reserveReadout"><output id="reserveTime"></output><button id="reserveBack" aria-label="預點往前一秒">−1 秒</button><button id="reserveForward" aria-label="預點往後一秒">＋1 秒</button></div>
+   <small id="reserveNote"></small>`
+  $('queue').before(panel)
+ }
+ const t=get(handoff.rotation.ids[i]),c=cue(t),end=Math.max(0,t.dur-.1)
+ $('reserveName').textContent='預點 '+(i+1)+' · '+t.title
+ $('reserveName').title=t.title
+ const timeline=$('reserveTimeline')
+ function seek(seconds){
+  if(parked!==handoff||handoff.reserved!==i)return
+  const v=handoff.startAt=clamp(seconds,0,end)
+  const section=Math.max(0,c.parts.findLastIndex(p=>p[1]<=v))
+  const input=timeline.querySelector('input')
+  input.value=v
+  timeline.querySelector('.needle').style.left=100*v/t.dur+'%'
+  const time=clock(v)+'.'+Math.floor(v*10+1e-6)%10
+  const name=c.parts[section][0]
+  input.setAttribute('aria-valuetext',name+' '+time)
+  $('reserveTime').textContent=name+' '+time
+  $('reserveNote').textContent='插播暫停或播完，從 '+time+' 接播'+(v<c.start||v>=c.end?'至歌曲結尾':c.end<t.dur-.05?'至 '+clock(c.end):'')+'。僅這一次。'
+  timeline.querySelectorAll('.bars button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===section)))
+  const button=$('playlistKeys').querySelector('.parked small')
+  if(button)button.textContent='預點 '+(i+1)+' · '+time+' · '+t.title
+ }
+ wave(timeline,t,{...c,start:0,end:t.dur},handoff.startAt,x=>seek(round(x)),k=>seek(c.parts[k][1]))
+ timeline.querySelector('input').setAttribute('aria-label','拖動預點起播位置')
+ $('reserveBack').onclick=()=>seek(handoff.startAt-1)
+ $('reserveForward').onclick=()=>seek(handoff.startAt+1)
+ $('cancelReserve').onclick=()=>reserveSong(handoff.rotation,i)
+ seek(handoff.startAt)
+}
+function reservationButtons(){
+ if(!displayedRotation)return
+ $('queue').classList.toggle('canReserve',!!parked&&want)
+}
 function startRotation(list){
  unlockAudio()
  if(S.rotation)return S.rotation.key===list.key?toggle():rotationLock()
@@ -1443,7 +1687,7 @@ function rotationLock(){note('目前只輪播「'+S.rotation.name+'」。可點�
 function playMusicPad(id){
  if(!S.rotation)return selectMusic(id)
  if(!usableSong(id))return unavailable()
- const c=cue(),position=loading||failed?seekAfter:music.currentTime
+ const c=playbackCue(),position=loading||failed?seekAfter:music.currentTime
  parked={rotation:S.rotation,inserts:0,position:clamp(position,c.start,c.end),autoReturn:want}
  S.rotation=null;historyIDs=[]
  $('toast').hidden=true
@@ -1459,10 +1703,10 @@ function rotate(direction=1){
  const r=S.rotation
  if(r)playRotationSong((r.index+direction+r.ids.length)%r.ids.length)
 }
-function playRotationSong(index){
+function playRotationSong(index,fromStart=false){
  const r=openRotation()
  if(!r||!usableSong(r.ids[index]))return
- const position=parked&&index===r.index?parked.position:undefined
+ const position=fromStart?parked.startAt:parked&&index===r.index?parked.position:undefined
  if(parked){
   S.rotation=r;parked=null;historyIDs=[]
   endListen();$('toast').hidden=true
@@ -1503,7 +1747,8 @@ function drawRotation(){
   btn.dataset.list=key
   btn.innerHTML='<i></i><span><b class="ellipsis">'+esc(name)+'</b><small></small></span>'
   if(parked){
-   btn.querySelector('small').textContent='第 '+(r.index+1)+' 首 · '+clock(parked.position)+(parked.autoReturn?' 自動接回':' 點此接回')
+   const chosen=parked.reserved
+   btn.querySelector('small').textContent=chosen!=null?'已預點 '+(chosen+1)+' · '+get(r.ids[chosen]).title:'第 '+(r.index+1)+' 首 · '+clock(parked.position)+(parked.autoReturn?' 自動接回':' 點此接回')
    btn.title=name+' · 點此立即從 '+clock(parked.position)+' 繼續輪播'
    btn.onclick=()=>{unlockAudio();playRotationSong(r.index)}
   }else{
@@ -1524,7 +1769,7 @@ function drawRotation(){
  $('insert').disabled=!!S.rotation
  $('loop').disabled=!!(S.rotation||parked?.autoReturn)
  $('insert').title=S.rotation?'結束輪播後可插歌':'插入下一首'
- $('playlistHint').textContent=parked?(parked.autoReturn?'插播中':'輪播已停'):r?'下一首　'+(nextAudio()?.title||''):'長按可拖曳'
+ $('playlistHint').textContent=parked?(parked.reserved!=null?'預點第 '+(parked.reserved+1)+' 首':parked.autoReturn?'插播中':'輪播已停'):r?'下一首　'+(nextAudio()?.title||''):'長按可拖曳'
  $('playlistHint').title=$('playlistHint').textContent
  for(const b of tray.querySelectorAll('.playlistKey:not(.active) i'))b.innerHTML=icon('play',15)
  rotationLights()
@@ -1541,6 +1786,7 @@ function rotationLights(){
 const narrowDesk=matchMedia('(max-width:970px)')
 let displayedRotation=null,displayedIndex=-1
 function restoreQueuePanel(){
+ $('reservePanel')?.remove()
  if(!displayedRotation)return
  displayedRotation=null;displayedIndex=-1
  const panel=$('songPanel')
@@ -1559,7 +1805,7 @@ function updateSongPanelControls(){
 }
 function placeSongPanel(){
  if(!openRotation())return
- const inline=narrowDesk.matches,panel=$('songPanel'),parent=$(inline?'rotationStrip':'desk')
+ const inline=narrowDesk.matches||$('desk').classList.contains('canvasDesk'),panel=$('songPanel'),parent=$(inline?'rotationStrip':'desk')
  if(panel.parentElement!==parent)parent.append(panel)
  panel.classList.toggle('inlineSongs',inline)
  updateSongPanelControls()
@@ -1567,7 +1813,16 @@ function placeSongPanel(){
 }
 function revealSong(){
  const box=$('queue'),row=box.children[displayedIndex]
- if(narrowDesk.matches||!row||!box.clientHeight)return
+ if(!row||!box.clientHeight)return
+ if(box.closest('.inlineSongs')){
+  const scroller=box.closest('.sized .partBody')
+  if(!scroller)return
+  const item=row.getBoundingClientRect(),frame=scroller.getBoundingClientRect(),head=$('songPanel').firstElementChild.getBoundingClientRect()
+  const z=frame.width/scroller.offsetWidth||1
+  if(item.top<frame.top+head.height)scroller.scrollTop+=(item.top-frame.top-head.height)/z
+  else if(item.bottom>frame.bottom)scroller.scrollTop+=(item.bottom-frame.bottom)/z
+  return
+ }
  const top=row.offsetTop,bottom=top+row.offsetHeight
  if(top<box.scrollTop)box.scrollTop=top
  else if(bottom>box.scrollTop+box.clientHeight)box.scrollTop=bottom-box.clientHeight
@@ -1575,7 +1830,7 @@ function revealSong(){
 function updateSongState(){
  const r=S.rotation
  if(!r||r!==displayedRotation||displayedIndex!==r.index)return
- const btn=$('queue').children[r.index]
+ const btn=$('queue').children[r.index]?.firstElementChild
  if(!btn)return
  const action=failed?'重試':want?'暫停':'繼續'
  btn.querySelector('.songState').textContent=failed?'重試':loading?'載入中':want?'播放中':'已暫停'
@@ -1604,21 +1859,32 @@ function rotationQueue(){
     if(S.rotation===r&&i===r.index)return toggle()
     unlockAudio();playRotationSong(i)
    }
-   rows.append(row)
+   const item=document.createElement('div'),reserve=document.createElement('button')
+   item.className='rotationItem'
+   reserve.type='button';reserve.className='reserveSong'
+   reserve.title='插播結束或暫停時，從這首開始輪播'
+   reserve.onclick=()=>reserveSong(r,i)
+   item.append(row,reserve);rows.append(item)
   })
   box.replaceChildren(rows)
   box.scrollTop=0
   placeSongPanel()
  }
- if(displayedIndex!==current){
+ drawReservation();reservationButtons()
+ if(displayedIndex!==current||parked){
   displayedIndex=current
   for(let i=0;i<r.ids.length;i++){
-   const btn=box.children[i],next=!parked&&i!==current&&i===(current+1)%r.ids.length
+   const item=box.children[i],btn=item.firstElementChild,next=!parked&&i!==current&&i===(current+1)%r.ids.length
+   const chosen=parked?.reserved===i,reserve=item.lastElementChild
+   reserve.setAttribute('aria-pressed',String(chosen))
+   reserve.setAttribute('aria-label',(chosen?'取消預點':'預點')+'第 '+(i+1)+' 首 '+get(r.ids[i]).title)
+   reserve.textContent=chosen?'取消':'預點'
+   item.classList.toggle('reserved',chosen)
    if(i===current)btn.setAttribute('aria-current','true')
    else btn.removeAttribute('aria-current')
    const resume=parked&&i===r.index
    btn.setAttribute('aria-label',(resume?'從 '+clock(parked.position)+' 接回':'播放')+'第 '+(i+1)+' 首 '+get(r.ids[i]).title)
-   btn.querySelector('.songState').textContent=next?'下一首':resume?'接回 '+clock(parked.position):''
+   btn.querySelector('.songState').textContent=chosen?'已預點':next?'下一首':resume&&parked.reserved==null?'接回 '+clock(parked.position):''
   }
   revealSong()
  }
@@ -1727,7 +1993,7 @@ function bindListDrag(el,list,from,onDrop,desk=false){
    cancelListDrag=null
   }
   function escape(event){if(event.key==='Escape'){event.preventDefault();event.stopPropagation();clear()}}
-  el.setPointerCapture(id)
+  if(!practiceMode)el.setPointerCapture(id)
   el.onpointermove=move;el.onpointerup=release;el.onpointercancel=el.onlostpointercapture=clear
   cancelListDrag=clear
   window.addEventListener('blur',clear)
@@ -1929,7 +2195,7 @@ function changeCount(n){
 }
 function geometry(){
  const el=node('keys'),gap=parseFloat(getComputedStyle(el).columnGap)||10,W=el.clientWidth
- const small=phoneView(),defaultCols=small?3:6,max=small?Math.max(3,Math.min(5,Math.floor(W/75))):Math.min(12,Math.max(7,Math.floor(W/83)))
+ const small=phoneView(),defaultCols=small?Math.max(1,Math.min(3,Math.floor(W/88))):6,max=small?Math.max(1,Math.min(5,Math.floor(W/75))):Math.min(12,Math.max(7,Math.floor(W/83)))
  const columns=Math.round(clamp(view().columns||defaultCols,1,max)),pitch=unit/columns
  const scale=el.getBoundingClientRect().width/W||1
  const normal=(W*scale+gap)/defaultCols
@@ -2030,7 +2296,7 @@ function attachDrag(b,idx,k){
   const resizing=handle.contains(e.target),maxY=Math.max(...all.map(z=>z.y+z.h))+g.pitch*2
   const startX=e.clientX,startY=e.clientY,dist=ev=>Math.hypot(ev.clientX-startX,ev.clientY-startY)
   let newRects=all,dragged=false,moved=false
-  blocked=false;gesture=b;b.setPointerCapture(e.pointerId)
+  blocked=false;gesture=b;if(!practiceMode)b.setPointerCapture(e.pointerId)
   cancelPadGesture=()=>done({pointerId:e.pointerId,type:'abort'})
   const timer=!resizing&&b.dataset.id?setTimeout(()=>{
    if(!b.isConnected||!b.offsetWidth||$('modal').open)return cancelPadGesture?.()
@@ -2514,6 +2780,7 @@ function updateImportCount(){
  $('importCount').hidden=!count
 }
 function chooseImports(fx){
+ if(practiceMode)return addFiles([new File([practiceSilence(3)],fx?'片頭風鈴.wav':'開場配樂.wav',{type:'audio/wav'})],fx)
  if(importing)return note('正在匯入音檔，請稍候')
  if(!db)return note('瀏覽器無法儲存音檔，請確認網站儲存權限')
  const input=$('files')
@@ -2523,6 +2790,7 @@ function chooseImports(fx){
 }
 // Write both records together. A full storage device must not leave a title with no audio.
 function storeImport(track,blob){
+ if(practiceMode)return
  return new Promise((resolve,reject)=>{
   const tx=db.transaction('data','readwrite'),data=tx.objectStore('data')
   tx.oncomplete=()=>resolve()
@@ -2649,6 +2917,7 @@ function showImports(){
 
 function trim(t,back){
  let c=JSON.parse(JSON.stringify(cue(t))),pos=c.start,a=new Audio(),released=false
+ if(practiceMode){a.muted=true;practicePreview=a}
  modal('設定片段 · '+t.title,`<div id="trimwave"></div><div class="row wrap"><button class="sub" id="preview">${icon('play',14)}試聽</button><strong class="trimtime" id="where"></strong><span class="flex"></span><button class="sub" id="setA">設為起點</button><button class="sub" id="setB">設為終點</button><button class="sub" id="reset">全曲</button></div>
  <div class="row"><label class="field" id="a1">起點（秒）<input type="number" id="in" step=".1" min="0"></label><label class="field">終點（秒）<input type="number" step=".1" id="out" min="0"></label><label class="field">用途情境<input id="tag" maxlength="38" placeholder="例如　開場"></label></div>
  <div class="ranged"><small>起</small><input id="from" type="range" min="0" max="${t.dur}" step=".1" aria-label="調整起點"></div>
@@ -2656,6 +2925,7 @@ function trim(t,back){
  <div class="row"><h3 class="flex">段落標記</h3><button class="sub" id="plusPart">在游標新增</button></div>
  <p class="hint">${built&&!t.fx&&!c.manual&&t.id[0]==='g'?'主歌、副歌位置為音訊估算，請先試聽確認。':''}拖動波形定位，點段落可只播那一段。可改名稱與開始秒數，每段播到下一個標記。儲存後套用到這首音檔的所有按鍵。</p>
  <div id="parts"></div>`,'儲存片段',()=>{
+  if(S.current===t.id)fullPass=false
   S.clips[t.id]={...c,tag:$('tag').value.trim()};save()
   if(S.current===t.id&&(music.currentTime<c.start||music.currentTime>=c.end||!want))music.currentTime=c.start
   release();closeBox();render();if(back)back()
@@ -2801,8 +3071,12 @@ function checkedDesk(packet){
   result.modules={}
   for(const [mode,parts] of entries(s.modules)){
    check(['phone','desktop'].includes(mode)&&validModules(parts))
-   result.modules[mode]=parts.map(({id,scale,span,x})=>({id,scale,span,x}))
+   result.modules[mode]=parts.map(({id,scale,span,x,height,y})=>({id,scale,span,x,...height===undefined?{}:{height},...y===undefined?{}:{y}}))
   }
+ }
+ if(s.moduleSnap){
+  result.moduleSnap={}
+  for(const [key,v] of entries(s.moduleSnap)){check(['phone','desktop'].includes(key)&&isBool(v));result.moduleSnap[key]=v}
  }
  const r=s.rotation
  if(r){
@@ -2925,6 +3199,7 @@ function reviewDesk(packet,undo=false){
     state[key][bank].desktop={columns:l.phone.columns||3,pages:l.phone.pages}
    }
   }
+  if(practiceMode){closeBox();S=state;render();note('已套用至練習台');return}
   restoreDesk(state,undo,!!$('keepStars')?.checked)
  })
 }
@@ -2956,7 +3231,7 @@ async function sendDesk(){
  try{link=await makeDeskLink(packet)}
  catch{box.textContent='無法產生連結，請改用下方的設定檔。';return}
  if(!box.isConnected)return
- const share=!!navigator.share
+ const share=!practiceMode&&!!navigator.share
  box.innerHTML=(share?'<button id="shareDesk" class="primary">傳給自己</button>':'')+'<button class="'+(share?'sub':'primary')+'" id="copyDesk">複製轉移連結</button>'
  if(link.length>3500)box.insertAdjacentHTML('afterend','<small>連結較長，建議使用下方的設定檔。</small>')
  function manual(){
@@ -2970,6 +3245,7 @@ async function sendDesk(){
  }
  const btn=$('copyDesk')
  btn.onclick=async()=>{
+  if(practiceMode){practiceClipboard=link;btn.textContent='已複製示範連結';return}
   try{await navigator.clipboard.writeText(link);btn.textContent='已複製，傳給自己即可';note('請在另一台裝置開啟連結，按「套用台面」',3800)}
   catch{manual()}
  }
@@ -3006,61 +3282,175 @@ function initDeskTransfer(){
  incomingDesk()
 }
 
-// Only the layout editor can move or resize desk sections. Changes stay in a draft until Done.
+// Width and horizontal position use fractions of a twelve-column surface. Height is in CSS pixels.
+// Legacy desks have no height or y, so their panels still flow and grow with their content.
 const partNames={player:'播放器',rotation:'歌單輪播',music:'音樂鍵',effects:'音效鍵'}
 const moduleNarrow=matchMedia('(max-width:970px)')
 const moduleMode=()=>moduleNarrow.matches?'phone':'desktop'
 const defaultModules=()=>Object.keys(partNames).map(id=>({id,scale:100,span:12,x:0}))
 const partNode=id=>$(id+'Module')
-let moduleDraft=null,moduleHistory=[],cancelPartDrag=null,moduleEdits=null
+const partGap=8,partMinH=88,partMaxH=9999,partMaxY=30000
+let moduleDraft=null,moduleHistory=[],cancelPartDrag=null,moduleEdits=null,selectedPart='rotation'
+const editState=()=>Object.values(moduleEdits).find(edit=>edit.parts===moduleDraft)
+const chosenPart=()=>moduleDraft.find(p=>p.id===selectedPart)
 function validModules(parts){
- return Array.isArray(parts)&&parts.length===4&&parts.every(p=>p&&Object.hasOwn(partNames,p.id)&&
-  Number.isInteger(p.scale)&&p.scale>=65&&p.scale<=135&&Number.isInteger(p.span)&&p.span>=6&&p.span<=12&&
-  Number.isInteger(p.x)&&p.x>=0&&p.x+p.span<=12)&&new Set(parts.map(p=>p.id)).size===4
+ return Array.isArray(parts)&&parts.length===4&&parts.every(p=>p&&typeof p.id==='string'&&Object.hasOwn(partNames,p.id)&&
+  Number.isInteger(p.scale)&&p.scale>=65&&p.scale<=135&&Number.isFinite(p.span)&&p.span>=.5&&p.span<=12&&
+  Number.isFinite(p.x)&&p.x>=0&&p.x+p.span<=12.00001&&
+  (p.height===undefined||Number.isInteger(p.height)&&p.height>=partMinH&&p.height<=partMaxH)&&
+  (p.y===undefined||Number.isInteger(p.y)&&p.y>=0&&p.y<=partMaxY))&&new Set(parts.map(p=>p.id)).size===4
 }
 function moduleMetrics(){
- const width=$('pads').clientWidth||innerWidth-28
- const pitch=(width+8)/12
- return {pitch,min:Math.min(12,Math.max(6,Math.ceil(225/pitch)))}
+ const width=$('pads').clientWidth||innerWidth-28,pitch=(width+partGap)/12
+ return {width,pitch,min:Math.min(3,Math.max(.5,(86+partGap)/pitch))}
+}
+function pixelsToSpan(px){
+ const {pitch,min}=moduleMetrics()
+ return clamp((px+partGap)/pitch,min,12)
+}
+function partWidth(part,m=moduleMetrics()){return Math.round(Math.max(m.min,part.span)*m.pitch-partGap)}
+function fitPart(part){
+ const {min}=moduleMetrics()
+ part.x=clamp(part.x,0,12-Math.max(min,part.span))
+}
+// Pack around the actual edges of earlier panels, so a long narrow list can span several short rows.
+function packModules(){
+ const grid=$('pads')
+ if(!grid.classList.contains('customDesk')||!grid.clientWidth)return
+ const plan=moduleDraft||S.modules?.[moduleMode()]
+ if(!plan)return
+ const {min,pitch}=moduleMetrics(),placed=[]
+ const sorted=[...plan].sort((a,b)=>Number(a.y===undefined)-Number(b.y===undefined))
+ for(const p of sorted){
+  const el=partNode(p.id),span=Math.max(min,p.span),h=el.offsetHeight
+  const start=clamp(p.x,0,12-span),floor=p.y||0
+  const xs=p.x||p.y!==undefined?[start]:[0,...placed.map(b=>b.right)].sort((a,b)=>a-b)
+  const ys=[floor,...placed.map(b=>b.bottom).filter(y=>y>floor)].sort((a,b)=>a-b)
+  let x=start,y=floor
+  seek:for(const top of ys)for(const left of xs){
+   if(left+span>12.00001)continue
+   if(placed.some(b=>left<b.right-.00001&&left+span>b.x+.00001&&top<b.bottom&&top+h+partGap>b.y))continue
+   x=left;y=top;break seek
+  }
+  el.style.left=Math.round(x*pitch)+'px';el.style.top=y+'px'
+  placed.push({x,y,right:x+span,bottom:y+h+partGap})
+ }
+ grid.style.height=Math.max(...placed.map(b=>b.bottom))+'px'
 }
 function applyModules(){
  const grid=$('pads'),player=partNode('player'),editing=!!moduleDraft
  const plan=moduleDraft||S.modules?.[moduleMode()]
  const custom=tab==='desk'&&validModules(plan)
  const parts=custom?plan:defaultModules()
- const {min,pitch}=moduleMetrics()
  grid.classList.toggle('customDesk',custom)
+ $('desk').classList.toggle('canvasDesk',custom)
  if(custom&&player.parentElement!==grid)grid.prepend(player)
  if(!custom&&player.parentElement===grid)$('desk').before(player)
- let used=0,row=1
+ if(!custom)grid.style.height=''
+ const m=moduleMetrics()
  for(const [i,part] of parts.entries()){
-  const el=partNode(part.id),body=el.querySelector('.partBody'),span=Math.max(min,part.span)
-  let x=Math.min(part.x,12-span)
-  if(used&&x<used){
-   if(!x&&used+span<=12)x=used
-   else{row++;used=0}
-  }
-  used=x+span
-  el.style.gridArea=custom?row+' / '+(x+1)+' / span 1 / span '+span:''
-  const scale=Math.min(part.scale,Math.floor((pitch*span-8)/2.97))
-  body.style.zoom=custom?Math.max(.65,scale/100):''
+  const el=partNode(part.id),body=el.querySelector('.partBody'),width=partWidth(part,m)
+  const zoom=Math.min(width/106,part.scale/100*Math.min(1,Math.max(.68,width/196)))
+  const height=part.height
+  el.classList.toggle('sized',!!height)
+  el.classList.toggle('selectedPart',editing&&part.id===selectedPart)
+  el.style.width=custom?Math.min(width,m.width)+'px':''
+  el.style.height=height?height+'px':''
+  if(!custom){el.style.left='';el.style.top=''}
+  body.style.zoom=custom?zoom:''
+  body.style.height=height?Math.floor((height-(editing?44:0))/zoom)+'px':''
   body.inert=editing
   if(editing){
    const h=el.querySelector('.partBar')
-   h.querySelector('output').textContent=scale+'%'
+   h.querySelector('output').textContent=part.scale+'%'
    h.querySelector('[data-part="up"]').disabled=i===0
    h.querySelector('[data-part="down"]').disabled=i===3
-   h.querySelector('[data-part="smaller"]').disabled=scale<=65
-   h.querySelector('[data-part="larger"]').disabled=scale>=135||scale>=Math.floor((pitch*span-8)/2.97)
-   el.querySelector('.partCorner').title='長按拖曳調整寬度和大小，目前寬度 '+Math.round(span/12*100)+'%'
+   h.querySelector('[data-part="smaller"]').disabled=part.scale<=65
+   h.querySelector('[data-part="larger"]').disabled=part.scale>=135
+   el.querySelector('.partCorner').title='長按拖曳寬度與高度'
   }
  }
- if(editing)$('partUndo').disabled=!moduleHistory.length
+ if(openRotation())placeSongPanel()
  arrange()
+ packModules()
+ if(editing)updateModuleTools()
+}
+function updateModuleTools(){
+ const part=chosenPart(),m=moduleMetrics(),snap=editState().snap
+ $('partUndo').disabled=!moduleHistory.length
+ $('partMagnet').setAttribute('aria-pressed',String(snap))
+ $('partMagnet').textContent=snap?'磁吸開':'磁吸關'
+ $('partSelect').value=part.id
+ $('partWidth').min=Math.round(m.min*m.pitch-partGap)
+ $('partWidth').max=m.width
+ if(document.activeElement!==$('partWidth'))$('partWidth').value=partWidth(part,m)
+ if(document.activeElement!==$('partHeight'))$('partHeight').value=part.height||''
+ $('partAuto').setAttribute('aria-pressed',String(!part.height))
+ $('partScale').textContent=part.scale+'%'
+ for(const b of document.querySelectorAll('#partColumns button')){
+  const n=Number(b.dataset.cols)
+  b.setAttribute('aria-pressed',String(moduleDraft.every(p=>p.span===12/n&&!p.x&&p.y===undefined)))
+ }
+}
+function selectPart(id,scroll=false){
+ selectedPart=id
+ for(const part of moduleDraft)partNode(part.id).classList.toggle('selectedPart',part.id===id)
+ updateModuleTools()
+ if(scroll)partNode(id).scrollIntoView({block:'start'})
 }
 function rememberParts(){
- moduleHistory.push(moduleDraft.map(p=>({...p})))
+ moduleHistory.push({parts:moduleDraft.map(p=>({...p})),selectedPart,snap:editState().snap})
  if(moduleHistory.length>30)moduleHistory.shift()
+}
+function setDimension(dimension,value){
+ if(!moduleDraft||cancelPartDrag)return
+ const part=chosenPart()
+ if(value===''&&dimension==='width'){updateModuleTools();return}
+ rememberParts()
+ if(dimension==='height'){
+  if(value===''||!Number(value))delete part.height
+  else part.height=clamp(Math.round(Number(value)),partMinH,partMaxH)
+ }else{
+  const px=Math.round(Number(value)),pitch=moduleMetrics().pitch
+  part.span=pixelsToSpan(px)
+  const columns=Math.round(part.span)
+  if(columns>0&&Math.abs(columns*pitch-partGap-px)<1.01)part.span=columns
+  fitPart(part)
+ }
+ applyModules()
+}
+function applyPreset(n){
+ if(cancelPartDrag)return
+ rememberParts()
+ if(n){
+  for(const p of moduleDraft){p.span=12/n;p.x=0;delete p.y}
+ }else{
+  const byId=Object.fromEntries(moduleDraft.map(p=>[p.id,p]))
+  const span=clamp(Math.round(185/moduleMetrics().pitch),2,5)
+  const preset=[byId.player,byId.rotation,byId.music,byId.effects]
+  for(const [i,p] of preset.entries()){
+   delete p.y
+   p.span=[12,span,12-span,12-span][i];p.x=i>1?span:0
+  }
+  byId.rotation.height=byId.rotation.height||820
+  selectedPart='rotation'
+  moduleDraft.splice(0,4,...preset)
+ }
+ applyModules()
+ if(!n)selectPart('rotation',true)
+}
+function adjustPart(id,action){
+ if(!moduleDraft||cancelPartDrag)return
+ selectPart(id);rememberParts()
+ const i=moduleDraft.findIndex(x=>x.id===id),part=moduleDraft[i]
+ if(action==='up'||action==='down'){
+  const j=i+(action==='up'?-1:1),other=moduleDraft[j]
+  if(!other)return
+  for(const item of [part,other]){delete item.y;item.x=0}
+  moduleDraft.splice(j,0,...moduleDraft.splice(i,1))
+ }else part.scale=clamp(part.scale+(action==='larger'?5:-5),65,135)
+ applyModules()
+ if(action==='up'||action==='down')partNode(id).scrollIntoView({block:'nearest'})
 }
 function partControls(id){
  const el=partNode(id),name=partNames[id]
@@ -3075,17 +3465,18 @@ function partControls(id){
  corner.className='partCorner';corner.setAttribute('aria-label','長按縮放'+name)
  corner.innerHTML='<svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 16L16 4M10 16l6-6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>'
  el.prepend(bar);el.append(corner)
- for(const button of bar.querySelectorAll('[data-part]'))button.onclick=()=>{
-  if(!moduleDraft||cancelPartDrag)return
-  const i=moduleDraft.findIndex(x=>x.id===id),part=moduleDraft[i],action=button.dataset.part
-  rememberParts()
-  if(action==='up'||action==='down')moduleDraft.splice(i+(action==='up'?-1:1),0,...moduleDraft.splice(i,1))
-  else part.scale=clamp(parseInt(bar.querySelector('output').textContent)+(action==='larger'?5:-5),65,135)
-  applyModules()
-  if(action==='up'||action==='down')el.scrollIntoView({block:'nearest'})
- }
- bindPartDrag(bar.querySelector('.partGrip'),id,false)
+ for(const button of bar.querySelectorAll('[data-part]'))button.onclick=()=>adjustPart(id,button.dataset.part)
+ const grip=bar.querySelector('.partGrip')
+ grip.onclick=()=>{if(moduleDraft)selectPart(id)}
+ bindPartDrag(grip,id,false)
  bindPartDrag(corner,id,true)
+}
+// Snap in screen pixels so the attraction zone stays small at every zoom and viewport.
+function partSnap(value,points){
+ if(!editState().snap)return value
+ let result=value,distance=8
+ for(const p of points)if(Math.abs(value-p)<distance){result=p;distance=Math.abs(value-p)}
+ return result
 }
 function bindPartDrag(handle,id,resizing){
  const el=partNode(id)
@@ -3094,40 +3485,58 @@ function bindPartDrag(handle,id,resizing){
  handle.addEventListener('touchmove',e=>{if(dragging&&e.cancelable)e.preventDefault()},{passive:false})
  handle.onpointerdown=e=>{
   if(!moduleDraft||cancelPartDrag||!e.isPrimary||e.button!==0)return
-  const i=moduleDraft.findIndex(x=>x.id===id),part=moduleDraft[i],initial={...part}
-  const grid=$('pads'),{pitch,min}=moduleMetrics(),origin=el.getBoundingClientRect()
-  const startScale=parseInt(el.querySelector('output').textContent),x0=e.clientX,y0=e.clientY
-  let x=x0,y=y0,target=i,frame=0,ghost=null
+  const i=moduleDraft.findIndex(x=>x.id===id),part=moduleDraft[i]
+  const grid=$('pads'),{pitch,width}=moduleMetrics(),x0=e.clientX,y0=e.clientY,sy=scrollY
+  const start={x:el.offsetLeft,y:el.offsetTop,w:el.offsetWidth,h:el.offsetHeight}
+  const neighbors=moduleDraft.map(p=>partNode(p.id)).filter(n=>n!==el)
+  const vertical=Array.from({length:13},(_,j)=>j*pitch),horizontal=[0]
+  for(const n of neighbors){
+   vertical.push(n.offsetLeft,n.offsetLeft+n.offsetWidth+partGap)
+   horizontal.push(n.offsetTop,n.offsetTop+n.offsetHeight+partGap)
+  }
+  let x=x0,y=y0,frame=0,ghost=null,result=null,target=i,marker=null
   const timer=setTimeout(()=>{
+   selectPart(id)
    dragging=true
-   ghost=document.createElement('div');ghost.className='partGhost'
-   document.body.append(ghost)
+   ghost=document.createElement('div');ghost.className='partGhost';document.body.append(ghost)
+   marker=document.createElement('div');marker.className='partOutline';grid.append(marker)
    el.classList.add('partMoving')
    draw()
   },padHoldMs)
-  handle.setPointerCapture(e.pointerId)
+  if(!practiceMode)handle.setPointerCapture(e.pointerId)
   function draw(){
-   const dx=x-x0,dy=y-y0
+   const dx=x-x0,dy=y-y0+scrollY-sy
+   let {x:left,y:top,w,h}=start
+   const sx=vertical.map(a=>a-start.x-partGap),sh=horizontal.map(a=>a-start.y-partGap)
    if(resizing){
-    part.span=clamp(Math.max(min,initial.span)+Math.round(dx/pitch),min,12-initial.x)
-    part.scale=clamp(startScale+5*Math.round(dy/12),65,135)
-    applyModules()
-    ghost.textContent=partNames[id]+'　'+el.querySelector('output').textContent+' · 寬 '+Math.round(part.span*100/12)+'%'
+    if(Math.abs(dx)>3)w=clamp(partSnap(w+dx,sx),Math.round(moduleMetrics().min*pitch-partGap),width)
+    if(Math.abs(dy)>3)h=Math.round(clamp(partSnap(h+dy,sh),partMinH,partMaxH))
+    left=Math.min(left,width-w)
    }else{
+    left=clamp(partSnap(left+dx,vertical.concat(vertical.map(a=>a-w-partGap))),0,width-w)
+    top=Math.round(clamp(partSnap(top+dy,horizontal.concat(horizontal.map(a=>a-h-partGap))),0,partMaxY))
     const hit=document.elementFromPoint(x,y)?.closest('.deskPart')
-    if(hit)target=moduleDraft.findIndex(p=>partNode(p.id)===hit)
-    for(const node of grid.children)node.classList.toggle('partTarget',target!==i&&node===partNode(moduleDraft[target].id))
-    const left=clamp(Math.round((origin.left-grid.getBoundingClientRect().left+dx)/pitch),0,12-Math.max(min,part.span))
-    ghost.textContent=partNames[id]+'　移到第 '+(target+1)+' 格'
-    if(part.span<12)ghost.textContent+=' · '+(left===0?'靠左':left+part.span===12?'靠右':'第 '+(left+1)+' 欄')
+    target=hit?moduleDraft.findIndex(p=>partNode(p.id)===hit):i
+    if(target<0)target=i
+    for(const n of neighbors)n.classList.toggle('partTarget',target!==i&&n===hit)
    }
+   const span=Math.abs(w-start.w)<.01?part.span:pixelsToSpan(w)
+   result={...part,span}
+   if(resizing){
+    if(h!==start.h)result.height=h
+    fitPart(result)
+   }else{
+    result.x=left/pitch;result.y=top;fitPart(result)
+   }
+   Object.assign(marker.style,{left:left+'px',top:top+'px',width:w+'px',height:h+'px'})
+   ghost.textContent=partNames[id]+'　'+(resizing?Math.round(w)+' × '+h:target!==i?'移到第 '+(target+1)+' 格':'左 '+Math.round(left)+'　上 '+top)
    ghost.style.left=clamp(x-ghost.offsetWidth/2,5,innerWidth-ghost.offsetWidth-5)+'px'
    ghost.style.top=Math.max(8,y-65)+'px'
   }
   function scroll(){
-   if(!dragging||resizing)return
+   if(!dragging)return
    const line=$('moduleEditor').getBoundingClientRect().bottom
-   const delta=y<line+32?-10:y>innerHeight-50?10:0
+   const delta=y<line+20?-9:y>innerHeight-44?10:0
    if(delta){window.scrollBy(0,delta);draw()}
    frame=requestAnimationFrame(scroll)
   }
@@ -3136,17 +3545,15 @@ function bindPartDrag(handle,id,resizing){
    handle.onpointermove=handle.onpointerup=handle.onpointercancel=handle.onlostpointercapture=null
    cancelPartDrag=null;dragging=false
    if(!ghost)return
-   ghost.remove();el.classList.remove('partMoving')
-   document.querySelectorAll('.partTarget').forEach(n=>n.classList.remove('partTarget'))
-   const result={...part}
-   Object.assign(part,initial)
-   if(ok&&Math.hypot(x-x0,y-y0)>5){
+   ghost.remove();marker.remove();el.classList.remove('partMoving')
+   for(const node of neighbors)node.classList.remove('partTarget')
+   if(ok&&result&&Math.hypot(x-x0,y-y0+scrollY-sy)>5){
     rememberParts()
-    if(resizing)Object.assign(part,result)
-    else{
-     part.x=clamp(Math.round((origin.left-grid.getBoundingClientRect().left+x-x0)/pitch),0,12-Math.max(min,part.span))
+    if(!resizing&&target!==i){
+     const other=moduleDraft[target]
+     part.x=other.x;delete part.y;delete other.y;fitPart(part)
      moduleDraft.splice(target,0,...moduleDraft.splice(i,1))
-    }
+    }else Object.assign(part,result)
    }
    applyModules()
   }
@@ -3155,7 +3562,7 @@ function bindPartDrag(handle,id,resizing){
    if(ev.pointerId!==e.pointerId)return
    x=ev.clientX;y=ev.clientY
    if(!dragging){if(Math.hypot(x-x0,y-y0)>padMoveThreshold)done(false);return}
-   if(!frame&&!resizing)frame=requestAnimationFrame(scroll)
+   if(!frame)frame=requestAnimationFrame(scroll)
    draw()
   }
   handle.onpointerup=handle.onpointercancel=handle.onlostpointercapture=ev=>{
@@ -3164,9 +3571,8 @@ function bindPartDrag(handle,id,resizing){
  }
 }
 function loadModuleDraft(){
- const mode=moduleMode()
- const saved=S.modules?.[mode]
- const edit=moduleEdits[mode]??={parts:(validModules(saved)?saved:defaultModules()).map(p=>({...p})),history:[]}
+ const mode=moduleMode(),saved=S.modules?.[mode]
+ const edit=moduleEdits[mode]??={parts:(validModules(saved)?saved:defaultModules()).map(p=>({...p})),history:[],snap:S.moduleSnap?.[mode]!==false}
  moduleDraft=edit.parts;moduleHistory=edit.history
 }
 function openModules(){
@@ -3186,8 +3592,9 @@ function closeModules(commit){
  if(!moduleDraft)return
  cancelPartDrag?.()
  if(commit){
-  S.modules??={}
+  S.modules??={};S.moduleSnap??={}
   for(const [mode,edit] of Object.entries(moduleEdits)){
+   S.moduleSnap[mode]=edit.snap
    if(JSON.stringify(edit.parts)===JSON.stringify(defaultModules()))delete S.modules[mode]
    else S.modules[mode]=edit.parts
   }
@@ -3204,15 +3611,42 @@ function closeModules(commit){
 }
 function installModules(){
  $('arrangeDesk').onclick=openModules
- $('moduleEditor').innerHTML=`<div class="row"><strong>編排版面</strong><span class="flex"></span>
+ $('moduleEditor').innerHTML=`<div class="moduleHead row"><strong>編排版面</strong>
  <button id="partUndo">復原</button><button id="partReset">預設</button><button id="partCancel">取消</button><button id="partDone" class="primary">完成</button></div>
- <div class="row partHint"><p>長按標題移動。長按右下角左右調寬度，上下縮放。</p><button id="partStop">全停</button></div>`
- for(const id of Object.keys(partNames))partControls(id)
+ <div class="row partPresets"><div id="partColumns" role="group" aria-label="每排區塊數">${[1,2,3,4].map(n=>'<button data-cols="'+n+'">'+n+' 欄</button>').join('')}</div><button id="partTall">直式歌單</button><button id="partMagnet"></button></div>
+ <div class="row partDimensions">
+ <select aria-label="選取區塊" id="partSelect">${Object.entries(partNames).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')}</select>
+ <label>寬<input id="partWidth" aria-label="區塊寬度（像素）" type="number" inputmode="numeric"></label>
+ <label>高<input id="partHeight" aria-label="區塊高度（像素）" type="number" min="88" max="9999" inputmode="numeric" placeholder="自動"></label>
+ <button id="partAuto" title="恢復自動高度">自動高</button>
+ </div>
+ <div class="row partHint"><div class="partZoom"><button id="partMinus" aria-label="縮小區塊內容">−</button><output id="partScale"></output><button id="partPlus" aria-label="放大區塊內容">＋</button></div>
+ <p>長按標題移動，長按右下角調寬高</p><button id="partStop">全停</button></div>`
+ const observer=new ResizeObserver(packModules)
+ for(const id of Object.keys(partNames)){partControls(id);observer.observe(partNode(id))}
+ for(const b of document.querySelectorAll('#partColumns button'))b.onclick=()=>applyPreset(Number(b.dataset.cols))
+ $('partTall').onclick=()=>applyPreset(0)
+ $('partSelect').onchange=e=>selectPart(e.target.value,true)
+ $('partMagnet').onclick=()=>{rememberParts();editState().snap=!editState().snap;updateModuleTools()}
+ $('partAuto').onclick=()=>setDimension('height','')
+ $('partMinus').onclick=()=>adjustPart(selectedPart,'smaller')
+ $('partPlus').onclick=()=>adjustPart(selectedPart,'larger')
+ for(const key of ['Width','Height']){
+  const el=$('part'+key)
+  el.onchange=()=>setDimension(key.toLowerCase(),el.value)
+  el.onblur=()=>{if(moduleDraft)updateModuleTools()}
+  el.onkeydown=e=>{if(e.key==='Enter')el.blur()}
+ }
  $('partDone').onclick=()=>closeModules(true)
  $('partStop').onclick=panic
  $('partCancel').onclick=()=>closeModules(false)
- $('partUndo').onclick=()=>{if(moduleHistory.length&&!cancelPartDrag){moduleDraft.splice(0,4,...moduleHistory.pop());applyModules()}}
- $('partReset').onclick=()=>{if(!cancelPartDrag){rememberParts();moduleDraft.splice(0,4,...defaultModules());applyModules()}}
+ $('partUndo').onclick=()=>{
+  if(!moduleHistory.length||cancelPartDrag)return
+  const prior=moduleHistory.pop()
+  selectedPart=prior.selectedPart;editState().snap=prior.snap
+  moduleDraft.splice(0,4,...prior.parts);applyModules()
+ }
+ $('partReset').onclick=()=>{if(!cancelPartDrag){rememberParts();editState().snap=true;moduleDraft.splice(0,4,...defaultModules());applyModules()}}
  moduleNarrow.addEventListener('change',()=>{
   if(moduleDraft){
    cancelPartDrag?.();loadModuleDraft()
@@ -3225,6 +3659,142 @@ function installModules(){
  applyModules()
 }
 
+// A lesson is an ordered set of actions on an actual, disposable desk.
+function lessons(){
+ const list='#playlistKeys .playlistKey',pad='#keys .pad',fx='#sounds .pad'
+ const padEditor=(sound)=>[
+  [sound?'#fxEdit':'#edit','開啟編輯，這時點按鍵會進入設定。'],
+  [sound?fx:pad,'選第一格，打開按鍵編輯器。'],
+  ['#change',sound?'從音效庫換一個音效。':'從音樂庫換一首歌。'],
+  ['#pick .track:nth-child(2) [data-a=listen]','先試聽第二個音檔。'],
+  ['#pick .track:nth-child(2) [data-a=choose]','按「選擇」帶回編輯器。'],
+  ['#label','用直播情境當作按鍵名稱。','input',sound?'來賓登場':'聊天暖場'],
+  ['#palette button:nth-child(4)','挑一個醒目的顏色。'],
+  ['#icons button:nth-child(5)','再換成笑臉圖示。'],
+  ['#confirm','儲存，關閉編輯器。'],
+  [sound?fx:pad,'鍵名、顏色和圖示都換好了。','show'],
+  [sound?'#fxEdit':'#edit','完成編輯，現在按鍵可以直接播放。']
+ ]
+ const pages=(sound)=>{
+  const n=sound?3:6,edit=sound?'#fxEdit':'#edit',count=sound?'#fxPages':'#pages'
+  return [[edit,'開啟按鍵編輯。'],[sound?'#fxNumberKeys':'#numberKeys','每頁可放 1 到 256 鍵。這次把 '+n*2+' 鍵改成每頁 '+n+' 鍵。','blur',n],
+   [count,'自動分成兩頁，現在是第 1 頁。','show'],
+   [sound?'#fxNext':'#pgNext','翻到第 2 頁，原來的後半組按鍵都在這裡。'],
+   [sound?'#fxPrev':'#pgPrev','再回到第 1 頁。'],
+   [sound?'#fxNewPage':'#newPage','按「新增一頁」，直接跳到空白的第 3 頁。'],
+   [count,'現在是 3 / 3。需要更多頁，可以繼續新增。','show'],
+   [sound?'#sounds .empty':'#keys .empty','點空白格，選這一頁要用的音檔。'],
+   ['#pick [data-a=choose]','選擇音檔。'],['#confirm','儲存新按鍵。'],[edit,'完成編輯，鎖住位置。']]
+ }
+ const zoom=[['#arrangeDesk','按「版面」才會解鎖區塊。']]
+ for(const [key,name] of Object.entries(partNames)){
+  zoom.push(['#partSelect','選取「'+name+'」。','change',key],['#partMinus','縮小'+name+'內容，寬高可以另外設定。'],['#partPlus','再放大'+name+'。'])
+ }
+ zoom.push(['#partDone','按完成，回到導播台。'])
+ return [
+  ['播放總控','#play',[
+   ['#play','按綠色播放鍵，看上方時間開始走動。'],['#timeline input','拖動波形，跳到第 15 秒。','slide',15],
+   ['#timeline .bars button:nth-child(3)','點第一個副歌，跳到 00:24。'],['#level','左右滑動音量條，降低音樂音量。','slide',34],
+   ['#mute','按喇叭靜音。'],['#mute','再按一次恢復音量。'],['#play','按暫停，保留現在的位置。'],['#play','再按一次繼續。'],
+   ['#loop','開啟單曲循環。'],['#loop','關閉循環。'],['#next','切到待播清單的下一首。'],['#prev','回到上一首。'],['#stop','停止並回到起點。']]],
+  ['設定片段','#trim',[
+   ['#trim','開啟片段編輯器。'],['#trimwave .bars button:nth-child(3)','點副歌選取整段，範圍變成 24 到 40 秒。'],
+   ['#from','拖起點到 25 秒。','slide',25],['#to','把終點調到 38 秒。','slide',38],
+   ['#preview','試聽剪好的片段。'],['#preview','再按一次停止試聽。'],['#reset','用「全曲」取消範圍。'],
+   ['#trimwave input','拖到 12 秒，找想標記的位置。','slide',12],['#plusPart','在游標新增一個標記。'],
+   ['#parts> :nth-child(3) input','把新段落命名為「暖場」。','change','暖場'],
+   ['#tag','用情境標記這一段，方便搜尋。','input','歡迎新朋友'],['#trimwave .bars button:nth-child(4)','重新選取副歌。自動標記可再手動校正。'],['#confirm','儲存並關閉，這首歌只會播放選取的片段。'],['#play','按播放，從剛才的副歌開始。'],['#stop','停止試播。']]],
+  ['歌單輪播','#playlistKeys',[
+   [list,'點開場歌單，一次展開整份曲目。'],['.rotationRow[data-index="2"]','點歌名，立刻從第 3 首開始。'],['#next','切到這份歌單的第 4 首。'],['#next','再切到最後一首。'],['#next','最後一首之後回到第 1 首，只在這份歌單循環。'],
+   ['.playlistKey.active','再點同一份歌單暫停。'],['.playlistKey.active','再點一次恢復輪播。'],['#expandSongs','收起歌單曲目。','inline'],['#expandSongs','再展開全部，輪播順序保持不變。','inline'],['#exitRotation','結束輪播，回到常用歌單。']]],
+  ['插播與預點','#playlistKeys',[
+   [list,'先輪播開場歌單。'],['#timeline input','原曲已經播到 12 秒。','slide',12],
+   [pad,'點音樂鍵插播，輪播清單會留在原處。'],[pad,'再點一次，先示範自動接回剛才的位置。'],
+   [pad,'現在再插播一次，提前選好接下來要播的歌。'],['.rotationItem:nth-child(2) .reserveSong','按第 2 首旁的「預點」。點歌名則會立即切換。'],
+   ['#reserveTimeline .bars button:nth-child(3)','點副歌，預點時間移到 00:24。現在播的歌不受影響。'],
+   ['#reserveTimeline input','拖到 00:28。這個起點只用一次。','slide',28],['#reserveForward','加 1 秒，微調到 00:29。'],
+   ['#play','按暫停，現在接播第 2 首。讓插播自然結束也一樣。'],['#now','從剛剛選的第 29 秒開始播放。','show'],
+   [pad,'再插播一次，看看如何改選。'],['.rotationItem:nth-child(3) .reserveSong','先預點第 3 首。'],['.rotationItem:nth-child(4) .reserveSong','改選第 4 首，會取代前一次預點。'],
+   ['#cancelReserve','按取消預點，就回到原本的接回方式。'],['#panic','全停會停止音樂與音效，不會自動接播。']]],
+  ['常用歌單','#arrangeLists',[
+   [list,'長按常用歌單，再拖到第二格交換。','hold','#playlistKeys .playlistKey:nth-child(2)'],
+   ['#arrangeLists','打開常用歌單排列。'],['#listSlots .slotOff','暫時移出一份，原歌單仍會保留。'],['#listUndo','復原剛才的動作。'],
+   ['#listSlots .slotFace','點選要更換的第一格。'],['#playlistList .listChoice:nth-child(3) .listLaunch','從下面選一份歌單放進去。'],['.doneLists','按完成，關閉排列面板。'],
+   ['#allPlaylists','開啟全部歌單。'],['#playlistSearch','用名稱尋找開場歌單。','input','開場'],['#close','關閉歌單選單。']]],
+  ['音樂鍵編輯','#musicHeading',padEditor(false)],
+  ['音樂鍵頁數','#musicHeading',pages(false)],
+  ['按鍵大小與移動','#musicHeading',[
+   ['#edit','先進入編輯模式。'],['#bigger','滑動大小，整組按鍵一起調整。','slide',3],
+   ['#magnet','按磁吸關閉自動對齊。'],['#keys .handle','拖曳第一格的右下角，單獨改變大小。','drag',[32,28]],
+   ['#magnet','再開啟磁吸。'],[pad,'拖動第一格，對齊附近的按鍵。','drag',[67,38]],
+   ['#align','一鍵排整齊。'],['#undo','復原這次排列。'],['#edit','完成編輯，鎖定位置。'],
+   [pad,'長按到垃圾桶出現，再拖進去。音檔會留在曲庫。','hold','#padTrash'],['#restorePad','按復原，把清空的按鍵放回原位。']]],
+  ['音效與混音','#effectsModule',[
+   ['#play','先播放背景音樂。'],[fx,'點音效鍵，預設疊加在背景音樂上。'],['#fxlevel','單獨滑動音效音量。','slide',52],['#muteFX','只把音效靜音。'],['#muteFX','再按一次恢復音量。'],
+   ['#fxstop','只停音效，保留音樂。'],['#mix','切換成「壓低音樂」。','change','duck'],[fx,'再次播放音效，音樂自動變小聲。'],['#fxstop','停止音效，恢復音樂音量。'],
+   ['#mix','改選「暫停接回」。','change','hold'],[fx,'音效播放時，音樂暫停。'],[fx,'再點一次停止音效，音樂接著播。'],['#panic','全停會關掉兩邊的聲音。']]],
+  ['音效鍵編輯','#effectsModule',padEditor(true)],
+  ['音效鍵頁數','#effectsModule',pages(true)],
+  ['音樂庫與收藏','songs',[
+   ['[data-tab=songs]','進入音樂庫。'],['#browser input','搜尋「星光」。','input','星光'],['#browser [data-a=star]','按星號收藏。'],['#browser .favOnly','切換到我的收藏。'],
+   ['#browser [data-a=append]','加入待播清單末尾。'],['#browser [data-a=insert]','想下一首就播，按插歌。'],['#back','回到導播台。'],['#queue .btitle','這首已排在第一位。','show']]],
+  ['音效庫與收藏','sounds',[
+   ['[data-tab=sounds]','進入音效庫。'],['#browser input','輸入「風鈴」快速找音效。','input','風鈴'],['#browser [data-a=listen]','播放音效。'],['#browser [data-a=star]','加入收藏。'],
+   ['#browser [data-a=pin]','按「加到按鍵」，放入目前音效組。'],['#back','回到台面。'],['#fxStars','點星號，直接開啟收藏音效。'],['#close','關閉收藏。']]],
+  ['待播與插歌','#insert',[
+   ['#insert','開啟插歌選單。'],['#pick [data-a=choose]','選一首放在待播最前面。'],['#queue .track:nth-child(2) .grip','點第二首左側的移動鍵。','keyboard'],['#first','把這首排到下一首。'],
+   ['#auto','關閉自動接播。'],['#auto','再開啟自動接播。'],['#manage','開啟清單選項。'],['#saveList','把目前順序存為輪播歌單。'],['#playlistName','輸入歌單名稱。','input','週五暖場'],['#confirm','儲存後就能重複使用。'],['#allPlaylists','打開全部歌單，看剛建立的清單。'],['#close','關閉清單。']]],
+  ['我的匯入','imports',[
+   ['#myImports','點資料夾圖示，進入我的匯入。'],['#importMusic','選匯入音樂。示範使用內建練習檔。'],['#importFX','也可以匯入音效，最新的排在最前面。'],
+   ['[data-kind=music]','只看自己匯入的音樂。'],['#importRows .audition','先試聽確認。'],['#importRows .audition','停止試聽。'],['#importRows .assign','設為按鍵，直播時就能直接播放。'],['[data-kind=fx]','再切換至自匯音效。音檔只留在這個瀏覽器。'],['#back','回導播台。']]],
+  ['四區縮放','#arrangeDesk',zoom],
+  ['多欄與磁吸','#arrangeDesk',[
+   ['#arrangeDesk','打開版面編輯。'],['[data-cols="2"]','一排放兩個區塊。'],['[data-cols="3"]','也可以一排放三個。'],['[data-cols="4"]','按 4 欄，四個區塊一起並排。'],['[data-cols="2"]','切回兩欄，示範移動。'],
+   ['#partMagnet','關閉磁吸，自由放置。'],['#partMagnet','再打開磁吸，靠近邊緣會自動對齊。'],['#playerModule .partGrip','長按播放器標題，拖到歌單的位置交換。','hold','#rotationModule .partGrip'],
+   ['#partUndo','按復原，回到之前的順序。'],['#partDone','完成後區塊鎖定，滑動時不會誤觸。']]],
+  ['直式歌單與寬高','#arrangeDesk',[
+   ['#arrangeDesk','打開版面設定。'],['#partTall','點「直式歌單」直接排成細長欄。'],['#partWidth','輸入寬度 140 像素。','change',140],['#partHeight','設定高度 920 像素，跟歌曲數量無關。','change',920],
+   ['#partAuto','按自動高，改回跟著內容伸縮。'],['#rotationModule .partCorner','也可以長按右下角，再拖曳調整寬高。','hold',[24,66]],
+   ['#partHeight','這次固定 680 像素。','change',680],['#partDone','按完成儲存。'],[list,'打開只有 5 首的歌單，高度依然固定。'],['#exitRotation','結束輪播，保留細長欄。']]],
+  ['建立按鍵組','#musicHeading',[
+   ['#bank','開啟音樂鍵組選單，選「新增按鍵組」。','change','＋ 新增按鍵組'],
+   ['#newname','輸入這場直播的名稱。','input','週末直播'],['#confirm','儲存新的按鍵組。'],
+   ['#keys .empty','在新組別選一格。'],['#pick [data-a=choose]','選第一首歌。'],['#confirm','完成設定。'],
+   ['#bank','切回原有的直播常用組。','change','直播常用'],
+   ['#fxBank','音效也能新增獨立的按鍵組。','change','＋ 新增按鍵組'],
+   ['#newname','為這組音效取名。','input','遊戲音效'],['#confirm','建立並進入音效編輯。'],['#fxEdit','完成後鎖定新按鍵組。']]],
+  ['設定與轉移','#settings',[
+   ['#settings','打開導播台設定。'],['#startMode','選擇每次顯示教學。','change','always'],['#startMode','也可以永久關閉自動顯示。','change','never'],
+   ['#reviewGuide','需要時，按這裡就能重看教學。','show'],
+   ...(live?[['#sendDesk','打開傳送台面。正式使用時，把轉移連結傳給自己。'],['#copyDesk','複製轉移連結，只傳給自己。示範不會改動剪貼簿。'],['#close','關閉傳送面板。'],['#settings','在另一部裝置開啟設定。'],['#receiveDesk','打開接收台面。'],['#incomingLink','貼上剛才複製的連結。','paste'],['#readLink','先預覽按鍵和歌單數量。'],['#confirm','確認後，套用到練習台。'],['#settings','開啟設定，隨時可以重看。']]:[['#backup','在這裡備份台面。教學不會下載檔案。','show'],['#recover','在新裝置從設定檔還原台面。','show']]),
+   ['#close','關閉設定。示範結束，你的台面仍維持原樣。']]]
+ ]
+}
+
+// Capture only the static shell before bootstrap. No user markup, share URL or stored settings.
+const practiceMode=document.documentElement.hasAttribute('data-practice')
+function practiceTemplate(){
+ const root=document.documentElement.cloneNode(true)
+ root.setAttribute('data-practice','')
+ root.querySelectorAll('script[src],link').forEach(el=>el.remove())
+ return '<!doctype html>'+root.outerHTML
+}
+const practiceHTML=practiceMode?'':practiceTemplate()
+function practiceSilence(seconds){return encodeWav(new Float32Array(sr*seconds))}
+function practiceSource(t){
+ const length=Math.ceil(t.dur)
+ if(!urls.has(length))urls.set(length,URL.createObjectURL(practiceSilence(length)))
+ return urls.get(length)
+}
+async function startPracticeDesk(){
+ music.muted=effect.muted=listenPlayer.muted=true
+ live=window.frameElement?.dataset.live==='true'
+ tracks=examples()
+ tracks.filter(t=>!t.fx).forEach((t,i)=>{t.group=i<5?'開場歌曲':i<8?'輕鬆聊天':i<10?'遊戲時間':'晚安收播'})
+ catalog();storeKey='LiveCue.practice'
+ await init()
+ document.body.dataset.ready='true'
+}
 // Guide preferences belong to this browser, independent of the shared desk or media catalog.
 const guideModeKey='LiveCue.guide.mode',guideSeenKey='LiveCue.guide.seen'
 function guideMode(){
@@ -3240,6 +3810,7 @@ function bindGuideChoice(id){
  const control=$(id)
  control.value=guideMode()
  control.onchange=()=>{
+  if(practiceMode)return
   try{localStorage.setItem(guideModeKey,JSON.stringify(control.value))}
   catch{control.value=guideMode();control.parentElement.firstChild.textContent='無法儲存偏好'}
  }
@@ -3252,123 +3823,210 @@ function initGuide(){
 function startGuide(){
  const dialog=$('guide')
  if(dialog.open)return
- const initial={tab,y:scrollY}
- const names={desk:'導播台',songs:'音樂庫',sounds:'音效庫',imports:'我的匯入'}
- const steps=[
-  ['desk','.transport','播放總控','播放、切歌與全停','點綠色按鈕播放或暫停，左右滑動音量條調整音量。要立刻停掉音樂和音效，按紅色「全停」。'],
-  ['desk','#timeline','歌曲片段','直接跳到副歌','拖動波形就能找位置。點段落名稱可跳到該段，想只播其中一段，請開啟「設定片段」調整起點和終點。'],
-  ['desk','#playlistKeys','歌單輪播','點一份歌單，依序循環','輕點歌單就會展開全部歌曲，點歌名可以跳播。最後一首播完會回到第一首。長按常用歌單才能拖曳換位。'],
-  ['desk','#musicHeading, #keys .pad:first-child','音樂鍵','插播後接回原曲','輪播中點音樂鍵即可插播。播完或再點同一鍵，會從原曲中斷的秒數接回。長按按鍵可以換歌或改名稱。'],
-  ['desk','.heading.effects, #sounds .pad:first-child','音效鍵','給直播加一點掌聲','點音效鍵就能播放，再點一次停止。「疊加播放」會保留背景音樂，也可改成壓低音樂或暫停接回。'],
-  ['songs','#library>.row, #browser .tools','音樂庫','搜尋歌曲與收藏','輸入歌名或歌手，點星號收藏。下次按「我的收藏」就能找到。要排在下一首播放，請用「插歌」。'],
-  ['sounds','#library>.row, #browser .tools','音效庫','快速找到常用音效','搜尋「掌聲」或「笑聲」等關鍵字，點「加到按鍵」放到音效鍵。也能點星號收藏，從導播台的星號快速取用。'],
-  ['imports','.importHead, .importTools','我的匯入','我的音檔都在這裡','選「匯入音樂」或「匯入音效」，最新檔案會排在前面。點「試聽」確認，點「設為按鍵」放上導播台。音檔只存在這個瀏覽器。'],
-  ['desk','#arrangeDesk','版面','把常用區塊移到手邊','點「版面」後，長按區塊標題移動，長按右下角調整大小。按「完成」就會鎖定，平時滑動不會改動版面。'],
-  ['desk','#settings','設定','隨時回來看教學',live?'從右上角「設定」重看教學、調整顯示方式，或用「跨裝置轉移」把按鍵與收藏帶到另一台裝置。':'從右上角「設定」重看教學、調整顯示方式，或備份按鍵、歌單和收藏。']
- ]
- let index=-1,frame=0
- const jump=steps.map((s,i)=>'<option value="'+i+'">'+(i+1)+' / '+steps.length+'　'+s[2]+'</option>').join('')
+ const steps=lessons()
+ let index=-1,serial=0,paused=false,frame,focusTarget,scale=1
+ const jump=steps.map((s,i)=>'<option value="'+i+'">'+(i+1)+' / '+steps.length+'　'+s[0]+'</option>').join('')
  const bars=Array.from({length:39},(_,i)=>'<i style="--i:'+i+';--h:'+(15+Math.abs(58*Math.sin(i*.44)*Math.cos(i*.39)+21*Math.sin(i*2.1)))+'%"></i>').join('')
  dialog.className='welcome'
- dialog.innerHTML=`<div id="guideSpot" aria-hidden="true"></div>
+ dialog.innerHTML=`<div id="guideStage" aria-hidden="true"><div id="guideSpot" hidden></div><div id="guideFinger" hidden></div></div>
  <div id="guideBox">
   <div class="guideTop">
    <div class="guideBrand"><span class="logo"><i></i><i></i><i></i><i></i><i></i></span>LiveCue</div>
    <select id="guideJump" aria-label="跳至教學步驟">${jump}</select>
-   <button id="guideSkip">略過${icon('close',16)}</button>
+   <button id="guideReplay" aria-label="重播本章">重播</button><button id="guideSkip">略過${icon('close',16)}</button>
   </div>
   <div class="guideDemo" aria-hidden="true"><div class="guideWave"><b>${icon('play',21)}</b><div>${bars}</div></div>
    <div class="guidePads">${['music','heart','mic','bolt','clap','laugh'].map(k=>'<span>'+icon(k,23)+'</span>').join('')}</div>
   </div>
   <div class="guideProgress" aria-hidden="true"><i></i></div>
   <div aria-live="polite" aria-atomic="true"><h2 id="guideTitle">第一次用 LiveCue？</h2>
-   <p id="guideCopy">跟著畫面認識歌單輪播、音樂插播和音效鍵。教學不會播放聲音，也不會更動你的按鍵。</p>
+   <p id="guideCopy">看一次實際操作，從播放、預點到編輯按鍵和版面。可隨時選章、暫停或略過。示範全程靜音，不改動你的台面。</p>
   </div>
   ${guideChoice('guideMode')}
   <div class="guideActions">
    <button id="guidePrev" aria-label="上一步">${icon('left',18)}</button>
-   <button id="guideUse"></button>
+   <button id="guidePause">暫停</button><button id="guideUse">前往操作</button>
    <button class="primary" id="guideNext"><span>開始導覽</span>${icon('right',16)}</button>
   </div>
  </div>`
  const box=$('guideBox'),spot=$('guideSpot'),next=$('guideNext'),use=$('guideUse')
- function navigate(page){
-  if(tab===page)return
-  if(page==='desk')showDesk()
-  else if(page==='imports')showImports()
-  else showLib(page==='sounds')
+ const stage=$('guideStage'),pointer=$('guideFinger'),pause=$('guidePause')
+ const jumpTo=$('guideJump'),copy=$('guideCopy')
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+ const observer=new ResizeObserver(fit)
+ observer.observe(stage)
+ function fit(){
+  if(!frame||!stage.clientWidth)return
+  const width=stage.clientWidth,height=stage.clientHeight
+  scale=Math.min(1,width/360,height/465)
+  if(scale<=0)return
+  Object.assign(frame.style,{width:width/scale+'px',height:height/scale+'px',transform:'scale('+scale+')'})
+  point()
  }
- function place(){
-  if(!dialog.open||index<0)return
-  const w=dialog.clientWidth,h=dialog.clientHeight,ch=box.offsetHeight,margin=14,gap=18
-  const nodes=Array.from(document.querySelectorAll(steps[index][1]))
-  if(!nodes.length)return
-  const rects=nodes.map(n=>n.getBoundingClientRect())
-  const left=Math.max(4,Math.min(...rects.map(b=>b.left))-5),right=Math.min(w-4,Math.max(...rects.map(b=>b.right))+5)
-  const top=Math.min(...rects.map(b=>b.top))-5
-  const height=Math.min(Math.max(...rects.map(b=>b.bottom))+5-top,Math.max(36,h-ch-gap-2*margin))
-  const pageTop=top+scrollY
-  if(top<margin||top+height>h-margin||top+height+gap+ch>h-margin&&top<ch+gap+margin){
-   window.scrollTo(0,Math.max(0,pageTop-Math.max(margin,(h-ch-height-gap)*.38)))
-  }
-  const y=Math.max(4,pageTop-scrollY),below=y+height+gap
-  const by=below+ch<h-margin+1?below:Math.max(margin,y-gap-ch)
-  const bx=clamp((left+right-box.offsetWidth)/2,12,w-box.offsetWidth-12)
-  Object.assign(spot.style,{left:left+'px',top:y+'px',width:(right-left)+'px',height:height+'px'})
-  Object.assign(box.style,{top:by+'px',left:bx+'px'})
-  box.style.setProperty('--tip',clamp((left+right)/2-bx,20,box.offsetWidth-20)+'px')
-  box.classList.toggle('above',by<y)
+ function finger(x,y){
+  pointer.hidden=false
+  pointer.style.left=x*scale+'px';pointer.style.top=y*scale+'px'
  }
- function reposition(){cancelAnimationFrame(frame);frame=requestAnimationFrame(place)}
+ function point(){
+  if(!focusTarget?.isConnected)return
+  const r=focusTarget.getBoundingClientRect()
+  if(!r.width||!r.height)return
+  spot.hidden=false
+  Object.assign(spot.style,{left:r.left*scale+'px',top:r.top*scale+'px',width:r.width*scale+'px',height:r.height*scale+'px'})
+  finger(r.x+r.width*.5,r.y+r.height*.5)
+ }
+ function freeze(value){
+  paused=value
+  pause.textContent=paused?'繼續':'暫停'
+  pause.setAttribute('aria-pressed',String(paused))
+  frame?.contentWindow?.practicePause?.(paused)
+ }
  function show(i){
   if(i===steps.length)return exit()
-  index=i
-  const [page,,tool,title,detail]=steps[index]
-  navigate(page)
+  index=i;pause.disabled=false
+  const [tool,target,actions]=steps[i]
   dialog.className='touring'
-  $('guideJump').value=String(index)
-  $('guideTitle').textContent=title
-  $('guideCopy').textContent=detail
-  $('guidePrev').disabled=!index
-  use.textContent=index===steps.length-1?'開啟設定':page==='desk'?'使用'+tool:'前往'+names[page]
-  next.querySelector('span').textContent=index===steps.length-1?'完成':'下一步'
-  box.style.setProperty('--progress',(index+1)/steps.length*100+'%')
-  box.scrollTop=0
-  place();reposition()
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)box.animate?.([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:175,easing:'ease-out'})
-  next.focus({preventScroll:true})
+  jumpTo.value=String(i)
+  $('guideTitle').textContent=tool
+  $('guidePrev').disabled=!i
+  next.querySelector('span').textContent=i===steps.length-1?'完成':'下一章'
+  use.textContent=({songs:'去音樂庫',sounds:'去音效庫',imports:'去匯入','#settings':'去設定','#arrangeDesk':'去排版'})[target]||'去操作'
+  const ticket=++serial
+  frame?.remove();focusTarget=null;spot.hidden=pointer.hidden=true
+  frame=document.createElement('iframe')
+  frame.tabIndex=-1;frame.title='靜音示範';frame.dataset.live=String(live)
+  frame.setAttribute('inert','')
+  frame.srcdoc=practiceHTML
+  frame.onload=()=>run(frame,ticket,actions).catch(err=>{
+   if(ticket!==serial)return
+   console.error('教學章節',tool,err)
+   copy.textContent='這一步暫時無法演示。可以重播本章或跳到下一章。'
+   box.dataset.problem=tool;spot.hidden=pointer.hidden=true
+  })
+  stage.prepend(frame);fit();freeze(false)
+  delete box.dataset.problem;box.dataset.action='0';box.scrollTop=0
+  copy.textContent='正在開啟示範台面…'
  }
- function exit(stay=false){
-  const top=scrollY
-  cancelAnimationFrame(frame)
-  window.removeEventListener('resize',reposition)
+ async function run(view,ticket,actions){
+  const doc=view.contentDocument,w=view.contentWindow
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms))
+  async function wait(ms){
+   do{
+    if(ticket!==serial)throw Error('cancelled')
+    const slice=paused||document.hidden?95:Math.min(70,ms)
+    await sleep(slice)
+    if(!paused&&!document.hidden)ms-=slice
+   }while(ms>0||paused||document.hidden)
+   if(ticket!==serial)throw Error('cancelled')
+  }
+  for(let count=0;doc.body?.dataset.ready!=='true';count++){
+   if(count>120)throw Error('示範台面未載入')
+   await wait(35)
+  }
+  for(const [j,[selector,message,kind,value]] of actions.entries()){
+   if(ticket!==serial)return
+   const el=doc.querySelector(selector)
+   if(kind==='inline'&&el?.hidden)continue
+   if(!el?.getClientRects().length||el.disabled)throw Error('找不到可用的 '+selector)
+   copy.textContent=message
+   $('guideTitle').textContent='靜音示範　'+(j+1)+' / '+actions.length
+   box.dataset.action=j+1
+   box.style.setProperty('--progress',((j+1)/actions.length*100)+'%')
+   const sticky=doc.querySelector('#moduleEditor')
+   const r0=el.getBoundingClientRect()
+   if(!sticky.contains(el)){
+    const edge=sticky.hidden?0:sticky.offsetHeight
+    if(r0.top<edge+15||r0.bottom>w.innerHeight-24||el.closest('dialog,.sized,.collection,#queue')){
+     el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'})
+    }
+   }
+   await wait(50)
+   focusTarget=el;point()
+   await wait(reduced?160:400)
+   const r=el.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2
+   if(!reduced)pointer.animate([{transform:'scale(1)'},{transform:'scale(.55)'},{transform:'scale(1)'}],{duration:285})
+   const emit=type=>el.dispatchEvent(new w.Event(type,{bubbles:true}))
+   if(kind==='slide'){
+    const start=+el.value
+    for(let k=1;k<=12;k++){
+     el.value=start+(value-start)*k/12
+     emit('input')
+     finger(r.x+r.width*(el.value-el.min)/(el.max-el.min),y)
+     await wait(36)
+    }
+    emit('change')
+   }else if(kind==='hold'||kind==='drag'){
+    const event=(type,x,y)=>el.dispatchEvent(new w.PointerEvent(type,{bubbles:true,button:0,isPrimary:true,pointerType:'touch',pointerId:42,clientX:x,clientY:y}))
+    event('pointerdown',x,y)
+    if(kind==='hold')await wait(595)
+    const to=typeof value==='string'?doc.querySelector(value).getBoundingClientRect():null
+    const dx=to?to.x+to.width/2-x:value[0],dy=to?to.y+to.height/2-y:value[1]
+    spot.hidden=true
+    for(let k=1;k<=12;k++){
+     const xx=x+dx*k/12,yy=y+dy*k/12
+     finger(xx,yy);event('pointermove',xx,yy);await wait(33)
+    }
+    event('pointerup',x+dx,y+dy)
+   }else if(kind==='paste'){
+    el.value=w.practiceLink();emit('input')
+   }else if(['blur','input','change'].includes(kind)){
+    el.value=value;emit(kind)
+   }else if(kind!=='show')el.click()
+   if(ticket!==serial)return
+   if(!el.isConnected||!el.getClientRects().length||doc.querySelector('dialog[open]')&&!el.closest('dialog')){
+    spot.hidden=pointer.hidden=true
+   }
+   else if(kind!=='slide'&&kind!=='hold'&&kind!=='drag')point()
+   await wait(Math.max(890,message.length*51))
+  }
+  if(ticket!==serial)return
+  box.dataset.action='done'
+  if(index+1<steps.length){await wait(660);show(index+1)}
+  else{spot.hidden=pointer.hidden=true;pause.disabled=true;$('guideTitle').textContent='示範完成'}
+ }
+ function exit(go=false){
+  serial++;observer.disconnect()
+  const target=steps[index]?.[1]
+  frame?.remove();dialog.close();dialog.replaceChildren()
   document.documentElement.classList.remove('guiding')
-  dialog.close()
-  if(!stay){
-   navigate(initial.tab)
-   window.scrollTo(0,initial.y)
-  }else if(index===steps.length-1){
-   window.scrollTo(0,0);settings()
-  }else if(tab==='desk'){
-   window.scrollTo(0,top)
-   if(steps[index][1]==='#arrangeDesk')openModules()
-   else if(index===1)$('trim').click()
-   else document.querySelector(steps[index][1])?.focus({preventScroll:true})
-  }else $('library').scrollIntoView({block:'start'})
-  dialog.replaceChildren()
+  if(!go)return
+  if(target==='imports')showImports()
+  else if(['songs','sounds'].includes(target))showLib(target==='sounds')
+  else{
+   if(tab!=='desk')showDesk()
+   if(target==='#settings')return settings()
+   if(target==='#arrangeDesk')return openModules()
+   if(target==='#trim'||target==='#insert'&&!S.rotation)return document.querySelector(target).click()
+   document.querySelector(target)?.scrollIntoView({block:'center'})
+   return
+  }
+  $('library').scrollIntoView({block:'start'})
  }
  $('guideSkip').onclick=()=>exit()
  dialog.oncancel=e=>{e.preventDefault();exit()}
- $('guideJump').onchange=e=>show(+e.target.value)
+ jumpTo.onchange=e=>show(+e.target.value)
  $('guidePrev').onclick=()=>{if(index>0)show(index-1)}
+ $('guideReplay').onclick=()=>show(index)
+ pause.onclick=()=>freeze(!paused)
  use.onclick=()=>exit(true)
  next.onclick=()=>show(index+1)
  bindGuideChoice('guideMode')
  document.documentElement.classList.add('guiding')
  dialog.showModal()
  next.focus({preventScroll:true})
- window.addEventListener('resize',reposition)
  try{localStorage.setItem(guideSeenKey,'true')}catch{}
+}
+let practicePreview,practiceClipboard,practicePaused=[]
+function practiceLink(){return practiceClipboard}
+function practicePause(on){
+ if(!practiceMode)return
+ if(on){
+  practicePaused=[music,effect,listenPlayer,practicePreview].filter(a=>a&&!a.paused)
+  practicePaused.forEach(a=>a.pause())
+ }else{
+  practicePaused.forEach(a=>a.play().catch(()=>{}))
+  practicePaused=[]
+ }
 }
 
 function settings(){
