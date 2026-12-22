@@ -18,20 +18,32 @@ main{padding-top:clamp(15px,2.3vh,28px);padding-bottom:20px}.panel,dialog{backgr
 #cover{grid-area:art;border-radius:11px;width:clamp(146px,14vw,190px);height:100%;max-height:202px;object-fit:cover;box-shadow:0 4px 20px #0003}
 .info{grid-area:info;gap:14px;min-width:0}h1{font-size:clamp(21px,1.9vw,30px);letter-spacing:.015em;max-width:40%}#artist{max-width:24%;font-size:15px}#state{font-size:12px;color:#c5c8cf;align-items:center;display:flex;gap:7px;white-space:nowrap}#state:before{background:currentColor;width:6px;height:6px}#state.on,.on,#loop.on,#edit.on,#auto.on,.accent{color:var(--lime)}.timer{margin-left:auto;font:500 15px ui-monospace,SFMono-Regular,monospace}.timer strong{font-size:20px;color:var(--lime)}.sub,.select,.chip{background:#272a30;border:1px solid #3b3d44;border-radius:8px;color:#e4e5e9;font-size:13px;justify-content:center;font-weight:550;padding:5px 12px;gap:7px;min-height:35px}.sub svg,.select svg{width:16px}
 #timeline{grid-area:wave;min-width:0}.rail{height:51px;position:relative;margin:3px 0 5px;touch-action:none;cursor:ew-resize}.rail canvas{height:100%;width:100%;display:block}.rail input{position:absolute;inset:-6px 0;width:100%;height:calc(100% + 12px);margin:0;opacity:0;cursor:ew-resize;touch-action:none}.rail:focus-within{outline:1px solid #ffffff38}.needle{position:absolute;top:-2px;bottom:-3px;width:2px;background:#fff;pointer-events:none;box-shadow:0 0 5px #0009}.needle:before{content:'';position:absolute;left:-4px;top:-3px;background:white;width:10px;height:10px;border-radius:50%}.bars{display:flex;gap:3px}.bars button{border-top:2px solid var(--t);background:color-mix(in srgb,var(--t) 12%,transparent);color:var(--t);font-size:12px;min-width:0;min-height:23px;border-radius:3px;padding:1px 0;overflow:hidden;line-height:20px}.bars .chosen{background:color-mix(in srgb,var(--t) 23%,transparent)}
-.transport{grid-area:transport;min-width:0;gap:clamp(6px,1vw,18px)}.transport button{height:40px}.transport .sep{height:22px;width:1px;background:#41444d}.transport>#play,.primary{background:var(--lime);color:#172208;border:0}.transport>#play{border-radius:50%;width:49px;min-width:49px;height:49px;box-shadow:0 2px 13px #baf66912}.transport #prev,.transport #stop,#loop{padding:6px}#loop{color:#adb0b8}.volume{gap:5px;margin-left:auto}.volume input{width:clamp(80px,9vw,144px);margin:0;appearance:none;-webkit-appearance:none;height:28px;background:linear-gradient(to right,var(--lime) var(--v),#484b52 var(--v)) center/100% 5px no-repeat;border:0;cursor:pointer}.volume input::-webkit-slider-thumb{-webkit-appearance:none;background:#f3f5f5;border-radius:50%;width:13px;height:13px;box-shadow:0 1px 5px #0007}.volume small{min-width:41px;text-align:center;font-variant-numeric:tabular-nums}#panic{margin-left:10px;background:#3b262b;color:#ff9094;border:1px solid #63393f;padding:5px 16px;font-size:14px}#panic svg,#fxstop svg{width:15px}
+.transport{grid-area:transport;min-width:0;gap:clamp(6px,1vw,18px)}.transport button{height:40px}.transport .sep{height:22px;width:1px;background:#41444d}.transport>#play,.primary{background:var(--lime);color:#172208;border:0}.transport>#play{border-radius:50%;width:49px;min-width:49px;height:49px;box-shadow:0 2px 13px #baf66912}.transport #prev,.transport #stop,#loop{padding:6px}#loop{color:#adb0b8}.volume{gap:5px;margin-left:auto}.volume .fader{width:clamp(80px,9vw,144px)}.volume small{min-width:41px;text-align:center;font-variant-numeric:tabular-nums}#panic{margin-left:10px;background:#3b262b;color:#ff9094;border:1px solid #63393f;padding:5px 16px;font-size:14px}#panic svg,#fxstop svg{width:15px}
 #desk{display:grid;grid-template-columns:minmax(0,1fr) clamp(272px,24.5vw,378px);gap:clamp(16px,1.75vw,28px);margin-top:clamp(18px,2.8vh,32px)}h2{font-size:19px;letter-spacing:.03em;gap:10px;white-space:nowrap}h2 svg{color:#c5c8d0}.heading{margin:0 0 14px;gap:6px}.heading h2{margin-right:12px}.heading #edit{margin-left:9px}.heading button:not(.sub){padding:3px}.select{position:relative;cursor:pointer}.select span{max-width:170px}.select select{position:absolute;inset:0;height:100%;width:100%;opacity:0}.select:focus-within{outline:1px solid var(--lime)}#pages{font-variant-numeric:tabular-nums;color:#cdd0d8;min-width:35px;text-align:center}
 .keygrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--g)}.pad{--surface:color-mix(in srgb,var(--t) 13%,#191b21);background:linear-gradient(125deg,color-mix(in srgb,var(--t) 8%,var(--surface)),var(--surface) 85%);border:1px solid color-mix(in srgb,var(--t) 32%,#25262b);border-radius:15px;flex-direction:column;align-items:start;text-align:left;position:relative;gap:3px;padding:clamp(11px,1.1vw,19px);box-shadow:inset 0 1px 0 #ffffff0d,0 3px 0 color-mix(in srgb,var(--t) 15%,#121317),0 6px 12px #0002;overflow:hidden;min-width:0;touch-action:manipulation;-webkit-touch-callout:none}
 #keys .pad{width:100%;aspect-ratio:1.05;min-height:106px}.pad .symbol{color:var(--t);margin-bottom:auto}.symbol svg{width:clamp(24px,2.1vw,34px);height:auto}.pad .num{position:absolute;right:13px;top:13px;font:600 12px ui-monospace,monospace;color:var(--t);opacity:.74}.pad b{font-size:clamp(16px,1.32vw,21px);letter-spacing:.03em}.pad b,.pad .name{display:block;width:100%}.pad .name{font-size:clamp(12px,.94vw,15px);color:#d8dce5ba;font-weight:450}.pad.current{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime),0 3px 0 #516933,0 0 16px #beff6512;background:linear-gradient(135deg,#435631,#293720)}.pad.current .symbol,.pad.current .num{color:var(--lime);opacity:1}.pad.playing{background:var(--t);color:#121717;box-shadow:0 0 16px color-mix(in srgb,var(--t) 16%,transparent)}.pad.playing :is(.symbol,.num,.name){color:#151c19}.pad.empty{border:1px dashed #484b54;background:#1c1d22;box-shadow:none;align-items:center;color:#90949c}.empty b{text-align:center;font-size:13px}.pad:active{transform:translateY(3px);box-shadow:none}
-.effects{margin-top:clamp(24px,3.5vh,42px)}.effects .volume{margin-left:5px;margin-right:10px}.effects .volume input{width:clamp(65px,7vw,118px)}#pack{font-size:13px;font-weight:500;color:var(--soft)}#sounds .pad{height:clamp(78px,7.5vw,104px);align-items:center;justify-content:center;gap:7px;box-shadow:inset 0 1px 0 #ffffff09,0 3px 0 #24262a;padding:6px;background:#23262d;border-color:#383b43;border-radius:12px}#sounds .pad .symbol{margin:0}#sounds .symbol svg{width:24px}#sounds .pad b{text-align:center;font-size:15px}#sounds .pad.playing{background:var(--t)}
+.effects{margin-top:clamp(24px,3.5vh,42px)}.effects .volume{margin-left:5px;margin-right:10px}.effects .volume .fader{width:clamp(65px,7vw,118px)}#pack{font-size:13px;font-weight:500;color:var(--soft)}#sounds .pad{height:clamp(78px,7.5vw,104px);align-items:center;justify-content:center;gap:7px;box-shadow:inset 0 1px 0 #ffffff09,0 3px 0 #24262a;padding:6px;background:#23262d;border-color:#383b43;border-radius:12px}#sounds .pad .symbol{margin:0}#sounds .symbol svg{width:24px}#sounds .pad b{text-align:center;font-size:15px}#sounds .pad.playing{background:var(--t)}
 aside{display:flex;flex-direction:column;min-height:0;overflow:hidden}aside>.row{padding:15px 16px;border-bottom:1px solid var(--line)}#qcount{background:#2c2e34;padding:2px 8px;border-radius:6px}#queue{flex:1 1 0;overflow:auto;scrollbar-width:thin;scrollbar-color:#484b55 transparent;overscroll-behavior:contain}.track{min-width:0;gap:11px;border-bottom:1px solid #ffffff0e;padding:13px 14px}.track img,.thumb{width:44px;height:44px;border-radius:8px;object-fit:cover}.track button{padding:4px;min-width:24px;color:#999ea9}.track b,.track small{display:block;font-size:15px}.track small{font-size:12px;margin-top:3px}.track .btitle{text-align:left;padding:0;display:block;color:inherit;flex:1;min-width:0}.track .grip{cursor:grab;touch-action:none;padding:0;min-width:13px}.track small span{color:var(--lime);margin-right:6px}.track.dragging{background:#333b2d;opacity:.7}.qfoot{border:0;border-top:1px solid var(--line);justify-content:space-between}.qfoot button{font-size:14px}.qfoot #add{background:#292c32;border-color:#393b42;flex:1}.qfoot #auto{font-size:13px}
 dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overflow:auto;box-shadow:0 24px 100px #0009}dialog::backdrop{background:#050509b8;backdrop-filter:blur(5px)}.head,.foot{display:flex;align-items:center;gap:12px;padding:15px 20px;position:sticky;top:0;background:#1c1e23;border-bottom:1px solid var(--line);z-index:3}.head h2{min-width:0;display:block}.foot{bottom:0;justify-content:end;border:0;border-top:1px solid var(--line)}.primary{padding:8px 20px}.body{padding:19px 22px;display:grid;gap:17px}.body>*{min-width:0}.hint{line-height:1.6;font-size:14px}.field{display:grid;gap:6px;font-size:14px;flex:1;min-width:0}input:not([type=range]),select{color:inherit;background:#141519;border:1px solid #3d4049;border-radius:9px;min-height:41px;padding:8px 10px;max-width:100%;min-width:0}label input{width:100%}.wrap{flex-wrap:wrap}.swatch{width:33px;height:33px;border-radius:100%;background:var(--t);color:#16171b}.chip.on{border-color:var(--lime);background:#303b25}.red{color:#ff9094}.blank{text-align:center;padding:32px;color:var(--soft)}#library{margin-top:20px;padding:20px}.collection{max-height:49vh;overflow:auto;scrollbar-width:thin}.collection .track{padding:10px 0}.collection .track button{padding:5px 9px}.collection .track button.on{color:var(--lime)}#library .collection{max-height:none}.tools{margin:12px 0}.tools input{flex:1}.tools select{max-width:40%}.thumb{display:grid;place-items:center;color:#84d7cb;background:#243436}.chosenSong{background:#c1f56a10}.infoLine{display:flex;gap:10px;align-items:center;margin:6px 0}.infoLine .sub{font-size:14px}#toast{position:fixed;z-index:50;bottom:24px;left:50%;transform:translateX(-50%);background:#edfae1;color:#192215;box-shadow:0 6px 35px #0005;max-width:90vw;border-radius:11px;padding:12px 20px;font-size:14px;font-weight:600;width:max-content;pointer-events:none}.partrow input{width:100px}.partrow input:first-child{flex:1}.ranged{display:flex;align-items:center;gap:8px}.ranged input{flex:1;min-width:0}#trimwave .rail{height:76px}.trimtime{font:600 18px ui-monospace,monospace;color:var(--lime)}
 @media(hover:hover){button:hover:not(.pad){background-color:#ffffff12}button.primary:hover,#play:hover{background:#d3ff8c}.pad:hover{filter:brightness(1.16);border-color:var(--t)}.track:hover{background:#ffffff05}}
 @media(max-width:1170px),(max-height:820px){:root{--x:20px;--g:10px}.bar{height:60px}.player{padding:15px;row-gap:9px;column-gap:18px}#cover{width:148px}.rail{height:42px}.transport{gap:5px}.transport>#play{height:43px;width:43px;min-width:43px}.timer strong{font-size:17px}.info{gap:10px}#desk{margin-top:17px;gap:17px}.heading{margin-bottom:10px}.pad{padding:11px;border-radius:12px}.pad .num{top:10px;right:10px}.track{gap:7px;padding:10px}.track img{width:38px;height:38px}aside>.row{padding:10px 12px}.effects{margin-top:20px}.heading h2{margin-right:5px}.effects .volume{margin:0 5px}h2{font-size:17px}.qfoot button{padding:5px}.actions{gap:3px}.select span{max-width:134px}}
 @media(min-width:971px) and (max-height:870px){#keys .pad{aspect-ratio:auto;height:clamp(103px,15vh,130px)}#sounds .pad{height:73px}.bar{height:55px}main{padding-top:13px}}
-@media(max-width:1030px){.effects #pack{max-width:140px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qfoot button,#fxstop{font-size:13px}nav{gap:6px}.bar{gap:20px}.info #state{display:none}.pad b{font-size:15px}.transport button{padding:5px 7px}.volume input{width:70px}#desk{grid-template-columns:minmax(0,1fr) 250px}.track .grip{min-width:12px}.track .grip svg{width:14px}}
+@media(max-width:1030px){.effects #pack{max-width:140px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qfoot button,#fxstop{font-size:13px}nav{gap:6px}.bar{gap:20px}.info #state{display:none}.pad b{font-size:15px}.transport button{padding:5px 7px}.volume .fader{width:70px}#desk{grid-template-columns:minmax(0,1fr) 250px}.track .grip{min-width:12px}.track .grip svg{width:14px}}
 @media(max-width:970px){:root{--x:14px}#desk{grid-template-columns:minmax(0,1fr)}aside{max-height:425px}#queue{flex:auto}.bar,.actions,nav{gap:5px}.bar{justify-content:space-between}.actions{margin-left:0}nav button{padding:0 9px}#cover{width:124px}.volume small{display:none}.player{grid-template-areas:"art info" "art wave" "transport transport";padding:16px}.transport{gap:13px}#keys .pad{aspect-ratio:1.09}.effects #pack{max-width:170px}}
-@media(max-width:740px){.bar{height:99px;display:grid;grid-template-columns:1fr auto;grid-template-rows:52px 42px;gap:4px}.brand{font-size:22px}nav{grid-column:span 2;grid-row:2;justify-content:space-around}nav button{flex:1;font-size:14px}#status{font-size:12px;margin:0}.logo{transform:scale(.83) skew(-8deg)}#cover{height:67px;width:67px}.player{grid-template-areas:"art info" "wave wave" "transport transport";padding:12px;gap:12px}.info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px}h1,#artist{max-width:100%}#artist{font-size:12px}.timer{font-size:12px}.timer strong{font-size:14px}.info h1{font-size:19px}#trim{grid-column:2;grid-row:2;min-height:28px;padding:3px 7px;font-size:11px}.keygrid{grid-template-columns:repeat(3,minmax(0,1fr))}#keys .pad{aspect-ratio:1.13}.pad b{font-size:16px}.transport{gap:2px;flex-wrap:wrap;justify-content:space-between}.transport .sep{display:none}.transport button{font-size:13px;gap:4px;padding:3px;min-width:28px}.transport .volume{order:10;width:100%;margin-top:3px}.transport .volume button{height:27px;min-height:0}.volume small{display:inline}.volume input{flex:1}#panic{padding:4px 7px;margin:0;font-size:13px;min-width:42px}#panic svg,.heading #edit span,#fxstop span,#pack,.heading h2 i{display:none!important}.heading{gap:3px}.select span{max-width:88px}.select{font-size:12px;padding:4px 7px}.heading #edit,#fxstop{padding:4px;margin-left:3px}.effects .volume{flex:1;margin:0}.effects .volume input{width:38px;min-width:20px}.effects .volume button{min-width:22px}.heading h2{font-size:16px}.heading #pages{font-size:12px}.tools{flex-wrap:wrap}.tools input{min-width:100%}#library,.body,.head,.foot{padding:13px}.collection .track button{padding:5px}.collection .track{gap:4px}.collection .track b{font-size:13px}.collection .track small{max-width:42vw}.collection .track img,.thumb{width:32px;height:32px}.collection .track button.sub{font-size:12px}.collection .track .sub svg{display:none}#library .tools select{max-width:60%}.partrow{gap:3px}.partrow button{min-width:28px;padding:2px}.partrow input{width:67px}.partrow .sub{padding:4px}.body .row{gap:5px}.body .sub{padding:5px 7px}.body{gap:12px}.bar #expand{display:none}.head h2{font-size:16px}}
+@media(max-width:740px){.bar{height:99px;display:grid;grid-template-columns:1fr auto;grid-template-rows:52px 42px;gap:4px}.brand{font-size:22px}nav{grid-column:span 2;grid-row:2;justify-content:space-around}nav button{flex:1;font-size:14px}#status{font-size:12px;margin:0}.logo{transform:scale(.83) skew(-8deg)}#cover{height:67px;width:67px}.player{grid-template-areas:"art info" "wave wave" "transport transport";padding:12px;gap:12px}.info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px}h1,#artist{max-width:100%}#artist{font-size:12px}.timer{font-size:12px}.timer strong{font-size:14px}.info h1{font-size:19px}#trim{grid-column:2;grid-row:2;min-height:28px;padding:3px 7px;font-size:11px}.keygrid{grid-template-columns:repeat(3,minmax(0,1fr))}#keys .pad{aspect-ratio:1.13}.pad b{font-size:16px}.transport{gap:2px;flex-wrap:wrap;justify-content:space-between}.transport .sep{display:none}.transport button{font-size:13px;gap:4px;padding:3px;min-width:28px}.transport .volume{order:10;width:100%;margin-top:3px}.transport .volume button{height:27px;min-height:0}.volume small{display:inline}.volume .fader{flex:1}#panic{padding:4px 7px;margin:0;font-size:13px;min-width:42px}#panic svg,.heading #edit span,#fxstop span,#pack,.heading h2 i{display:none!important}.heading{gap:3px}.select span{max-width:88px}.select{font-size:12px;padding:4px 7px}.heading #edit,#fxstop{padding:4px;margin-left:3px}.effects .volume{flex:1;margin:0}.effects .volume .fader{width:38px;min-width:20px}.effects .volume button{min-width:22px}.heading h2{font-size:16px}.heading #pages{font-size:12px}.tools{flex-wrap:wrap}.tools input{min-width:100%}#library,.body,.head,.foot{padding:13px}.collection .track button{padding:5px}.collection .track{gap:4px}.collection .track b{font-size:13px}.collection .track small{max-width:42vw}.collection .track img,.thumb{width:32px;height:32px}.collection .track button.sub{font-size:12px}.collection .track .sub svg{display:none}#library .tools select{max-width:60%}.partrow{gap:3px}.partrow button{min-width:28px;padding:2px}.partrow input{width:67px}.partrow .sub{padding:4px}.body .row{gap:5px}.body .sub{padding:5px 7px}.body{gap:12px}.bar #expand{display:none}.head h2{font-size:16px}}
 @media(max-width:400px){:root{--x:9px;--g:8px}.pad{padding:9px}.pad b{font-size:14px}.transport svg{width:16px}.transport button{font-size:12px}#play svg{width:22px}.select{gap:3px}.heading #pgNext,.heading #pgPrev{min-width:25px}}
+
+/* The wrapper owns drags. The native range remains available to keyboards and assistive technology. */
+.fader{--knob:18px;position:relative;display:flex;align-items:center;min-width:0;height:40px;cursor:ew-resize;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.fader input{width:100%;min-width:0;margin:0;padding:0;appearance:none;-webkit-appearance:none;height:100%;border:0;pointer-events:none;background:linear-gradient(to right,var(--lime) var(--v),#494e57 var(--v)) center/calc(100% - var(--knob)) 6px no-repeat}
+.fader input::-webkit-slider-thumb{-webkit-appearance:none;background:#f3f5f5;border-radius:50%;width:var(--knob);height:var(--knob);box-shadow:0 1px 5px #0007;pointer-events:none}
+.fader input::-moz-range-thumb{background:#f3f5f5;border:0;border-radius:50%;width:var(--knob);height:var(--knob);box-shadow:0 1px 5px #0007;pointer-events:none}
+.fader input::-moz-range-track{background:transparent}
+.fader[data-value]::after{content:attr(data-value);pointer-events:none;position:absolute;bottom:calc(100% + 2px);left:clamp(22px,var(--position),100% - 22px);transform:translateX(-50%);background:#c1f56a;color:#172208;border-radius:7px;min-width:36px;text-align:center;font:650 13px/26px ui-monospace,monospace;padding:0 5px;box-shadow:0 2px 9px #0004;z-index:5}
+@media(max-width:740px),(min-width:971px){
+ .transport .fader[data-value]::after{display:none}
+ .fader[data-value]+#percent{background:var(--lime);color:#172208;font-weight:650;line-height:26px;border-radius:7px}
+}
 :is(#layoutBar,#fxLayoutBar){margin:-1px 0 14px;background:#1c1e24;border:1px solid #373b43;border-radius:13px;padding:11px 13px;display:flex;align-items:center;flex-wrap:wrap;gap:11px 16px;font-size:13px;color:#d0d4dd}
 :is(#layoutBar,#fxLayoutBar) .row{gap:6px}:is(#layoutBar,#fxLayoutBar) .count{gap:1px;background:#111216;border-radius:8px;box-shadow:0 0 0 1px #383c44;margin-left:4px}
 :is(#layoutBar,#fxLayoutBar) button{min-height:34px;min-width:32px;padding:4px 7px;font-size:13px}:is(#layoutBar,#fxLayoutBar) :is(#numberKeys,#fxNumberKeys){appearance:textfield;-moz-appearance:textfield;min-height:32px;width:42px;padding:3px 0;text-align:center;font:600 16px ui-monospace,monospace;border:none;color:#fff}:is(#numberKeys,#fxNumberKeys)::-webkit-inner-spin-button,:is(#numberKeys,#fxNumberKeys)::-webkit-outer-spin-button{-webkit-appearance:none}:is(#bigger,#fxBigger){width:clamp(80px,8vw,128px);margin:0;cursor:ew-resize}:is(#columns,#fxColumns){color:var(--lime);min-width:35px;text-align:center}
@@ -57,7 +69,7 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 :is(#layoutBar,#fxLayoutBar) .count button{touch-action:manipulation}
 
 #share{color:var(--lime);background:#2d3823;border-color:#475b34;gap:5px;padding:6px 12px}@media(max-width:1050px){#share span{display:none}#share{padding:6px}#status{margin:0}.actions{gap:2px}}@media(max-width:410px){.actions #share~#settings{padding:4px}.actions #status{font-size:11px;padding:2px}}@media(max-width:970px) and (min-width:741px){.actions:has(#share:not([hidden])) #status{display:none}}#pads{container-type:inline-size}
-.effects{gap:7px}.effects .select span{max-width:128px}.fxMix{gap:6px;flex:1;justify-content:flex-end}.fxMix #pack{margin-right:auto;font-size:12px;white-space:nowrap}.fxMix .volume input{width:clamp(60px,7.5cqw,118px)}.fxMix .volume{gap:1px;margin:0 4px}.fxPager{gap:4px;margin-left:6px}
+.effects{gap:7px}.effects .select span{max-width:128px}.fxMix{gap:6px;flex:1;justify-content:flex-end}.fxMix #pack{margin-right:auto;font-size:12px;white-space:nowrap}.fxMix .volume .fader{width:clamp(60px,7.5cqw,118px)}.fxMix .volume{gap:1px;margin:0 4px}.fxPager{gap:4px;margin-left:6px}
 .fxPager #fxPages{min-width:40px;text-align:center;color:#d2d5df;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fxPager #fxEdit{margin-left:6px}#fxStars{color:#b7bbc7;gap:4px;font-size:12px;min-width:32px}#fxStars.starred,.starred,.collection .track button.starred{color:#ffd076}.favOnly.starred{border-color:#846837;background:#413723}
 #sounds.free .pad{background:linear-gradient(150deg,color-mix(in srgb,var(--t) 8%,#22242b),#22252b 86%);border-color:color-mix(in srgb,var(--t) 17%,#292b31);gap:6px}
@@ -92,9 +104,9 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 .seekBubble{display:none;position:absolute;top:-35px;transform:translateX(-50%);padding:5px 9px;border-radius:7px;background:var(--lime);color:#142010;font-size:13px;font-weight:650;pointer-events:none;white-space:nowrap;z-index:3;box-shadow:0 3px 14px #0007;font-variant-numeric:tabular-nums;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .scrubbing .seekBubble{display:block}
 @container (max-width:1010px){.fxMix #pack{display:none}.fxMix{justify-content:center}.fxMix .volume{margin:0}.effects .select span{max-width:108px}}
-@container (max-width:840px){.effects{gap:4px}.fxMix #fxstop span{display:none}.fxMix #fxstop{padding:6px}.fxMix .volume input{width:60px}.fxPager{gap:1px;margin-left:0}.effects .select{padding:5px 8px}.fxPager #fxEdit{margin-left:2px}.fxPager button{min-width:28px}.effects .select span{max-width:96px}.effects h2{margin-right:3px}}
-@container (max-width:726px){.effects{flex-wrap:wrap;row-gap:9px}.fxMix{order:3;flex:1 0 100%;justify-content:flex-start}.fxPager{margin-left:auto}.fxMix #pack{display:block;max-width:150px}.fxMix .volume{flex:1;max-width:175px}.fxMix .volume input{flex:1}.fxMix #fxstop span{display:inline!important}.fxMix #fxstop{margin-left:auto;padding:5px 10px}.effects .select span{max-width:138px}}
-@container (max-width:490px){.effects .select span{max-width:92px}.fxMix #pack{display:none}.fxPager #fxEdit{padding:5px;min-width:32px}.fxPager #fxEdit span{display:none}.fxPager #fxEdit.on span{display:inline}.fxPager #fxEdit.on i{display:none}.fxPager #fxEdit.on span{font-size:0}.fxPager #fxEdit.on span:after{content:'完成';font-size:12px}.fxPager #fxPages{font-size:12px;min-width:34px}.fxMix{gap:6px}.fxMix .volume{max-width:none}.fxMix .volume input{min-width:52px}}
+@container (max-width:840px){.effects{gap:4px}.fxMix #fxstop span{display:none}.fxMix #fxstop{padding:6px}.fxMix .volume .fader{width:60px}.fxPager{gap:1px;margin-left:0}.effects .select{padding:5px 8px}.fxPager #fxEdit{margin-left:2px}.fxPager button{min-width:28px}.effects .select span{max-width:96px}.effects h2{margin-right:3px}}
+@container (max-width:726px){.effects{flex-wrap:wrap;row-gap:9px}.fxMix{order:3;flex:1 0 100%;justify-content:flex-start}.fxPager{margin-left:auto}.fxMix #pack{display:block;max-width:150px}.fxMix .volume{flex:1;max-width:175px}.fxMix .volume .fader{flex:1}.fxMix #fxstop span{display:inline!important}.fxMix #fxstop{margin-left:auto;padding:5px 10px}.effects .select span{max-width:138px}}
+@container (max-width:490px){.effects .select span{max-width:92px}.fxMix #pack{display:none}.fxPager #fxEdit{padding:5px;min-width:32px}.fxPager #fxEdit span{display:none}.fxPager #fxEdit.on span{display:inline}.fxPager #fxEdit.on i{display:none}.fxPager #fxEdit.on span{font-size:0}.fxPager #fxEdit.on span:after{content:'完成';font-size:12px}.fxPager #fxPages{font-size:12px;min-width:34px}.fxMix{gap:6px}.fxMix .volume{max-width:none}.fxMix .volume .fader{min-width:52px}}
 @container (max-width:365px){.effects h2{font-size:14px}.effects .select span{max-width:70px}.effects #fxStars span{display:none}.fxPager button{min-width:24px}.effects .select{padding:5px}.effects{gap:2px}}
 @media(max-width:740px){
  .collection .track{gap:5px}.collection .track button{flex-shrink:0}.collection .track .btitle{min-width:0;flex:1}.collection .track small{max-width:100%}
@@ -155,6 +167,10 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 #rotationStrip.running .playlistKey small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #rotationStrip.running .playlistKey i{width:31px;height:31px}
 #rotationStrip.running #playlistKeys{overflow:hidden}
+#rotationStrip.standby{border-color:#3c5065}
+#rotationStrip.standby :is(.playlistHeading h2 svg,#playlistHint,.parked small){color:#acdbff}
+#rotationStrip.standby #exitRotation{color:#d2dae5;background:#262b33;border-color:#414954}
+#playlistKeys .playlistKey.parked{background:#233142;border-color:#496580}
 #add[hidden]+#auto{margin:auto}
 @container(max-width:705px){
  #rotationStrip.running .playlistHeading{max-width:none}
@@ -344,7 +360,7 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 <span class="sep"></span>
 <button id="insert" title="插入下一首"><i data-i="insert"></i>插歌</button>
 <button id="loop" title="循環目前片段" data-i="loop"></button>
-<div class="volume"><button id="mute" title="音樂靜音" data-i="vol"></button><input type="range" aria-label="音樂音量" id="level"><small id="percent"></small></div>
+<div class="volume"><button id="mute" title="音樂靜音" data-i="vol"></button><span class="fader" title="左右滑動調整音樂音量"><input type="range" aria-label="音樂音量" id="level"></span><small id="percent"></small></div>
 <button id="panic"><i data-i="stop"></i>全停</button>
 </div></section>
 <div id="desk">
@@ -373,7 +389,7 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 <button id="fxStars" title="快速開啟收藏音效" aria-label="收藏音效"><i data-i="star"></i></button>
 <div class="row fxMix">
 <button id="pack" title="開啟音效庫"></button><label class="select"><span id="fxMode"></span><i data-i="down"></i><select aria-label="音效播放模式" id="mix"><option value="mix">疊加播放</option><option value="duck">壓低音樂</option><option value="hold">暫停接回</option></select></label>
-<div class="volume"><button id="muteFX" title="音效靜音" data-i="vol"></button><input type="range" aria-label="音效音量" id="fxlevel"></div>
+<div class="volume"><button id="muteFX" title="音效靜音" data-i="vol"></button><span class="fader" title="左右滑動調整音效音量"><input type="range" aria-label="音效音量" id="fxlevel"></span></div>
 <button class="sub" id="fxstop" title="停止音效"><i data-i="stop"></i><span>停音效</span></button>
 </div>
 <div class="row fxPager"><button id="fxPrev" title="音效上一頁" data-i="left"></button><small id="fxPages"></small><button id="fxNext" title="音效下一頁" data-i="right"></button>
@@ -924,6 +940,43 @@ function volume(){
  for(let id of ['level','fxlevel']){$(id).value=S[id];$(id).style.setProperty('--v',S[id]+'%')}
  $('percent').textContent=S.level+'%';$('mute').innerHTML=icon(S.level?'vol':'mute');$('muteFX').innerHTML=icon(S.fxlevel?'vol':'mute')
 }
+function bindVolume(key,mute){
+ const range=$(key),bar=range.parentElement
+ let old=S[key]||80,drag=null
+ range.oninput=()=>{S[key]=+range.value;volume();save()}
+ $(mute).onclick=()=>{if(S[key]){old=S[key];S[key]=0}else S[key]=old;volume();save()}
+ bar.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||drag)return
+  e.preventDefault()
+  if(e.pointerType==='mouse')range.focus({preventScroll:true})
+  const knob=parseFloat(getComputedStyle(bar).getPropertyValue('--knob'))
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,value:S[key],width:Math.max(1,bar.clientWidth-knob),moving:false}
+  bar.setPointerCapture(e.pointerId)
+ }
+ function move(e){
+  if(drag?.id!==e.pointerId)return
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+  if(!drag.moving){
+   if(Math.abs(dy)>5&&Math.abs(dy)>Math.abs(dx)){drag=null;return}
+   if(Math.abs(dx)<(e.pointerType==='mouse'?2:5))return
+   drag.moving=true
+  }
+  // Move relative to the starting volume, even when the finger lands off the thumb.
+  const value=clamp(Math.round(drag.value+100*dx/drag.width),0,100)
+  if(value!==S[key]){S[key]=value;volume()}
+  bar.dataset.value=value+'%'
+  bar.style.setProperty('--position',value+'%')
+ }
+ bar.onpointermove=move
+ bar.onpointerup=bar.onpointercancel=bar.onlostpointercapture=e=>{
+  if(drag?.id!==e.pointerId)return
+  if(e.type==='pointerup')move(e)
+  if(drag?.moving)save()
+  delete bar.dataset.value
+  drag=null
+ }
+ bar.oncontextmenu=e=>e.preventDefault()
+}
 function quiet(){want=false;held=false;music.pause();lights()}
 function safePlay(){
  let version=seq
@@ -959,6 +1012,7 @@ function nextSong(){
  if(S.rotation)return rotate()
  while(S.queue.length&&!usableSong(S.queue[0]))S.queue.shift()
  if(!S.queue.length){save();queue();stop();note('待播清單已播完');return}
+ if(parked?.inserts)parked.inserts--
  loadTrack(S.queue.shift())
 }
 let advancing=false
@@ -967,7 +1021,7 @@ function finish(){
  advancing=true
  if(S.rotation)rotate()
  else if(S.loop){music.currentTime=cue().start;safePlay()}
- else if(S.auto&&S.queue.length)nextSong()
+ else if(S.auto&&upcoming().length)nextSong()
  else stop()
  setTimeout(()=>advancing=false,80)
 }
@@ -1119,6 +1173,10 @@ function playlistChoices(){
  const stars=make('favorites','我的收藏',S.favorites,'收藏')
  return custom.concat([...groups.entries()].map(([name,ids])=>make('group:'+name,name,ids,'原歌單')),stars,personal)
 }
+// A music pad can take the player while the same playlist stays on screen.
+// Only S.rotation owns playback and is restored as a rotation on reload.
+let parked=null
+function openRotation(){return S.rotation||parked?.rotation}
 function initRotation(){
  const r=S.rotation
  if(!Object.hasOwn(S.banks,S.bank))S.bank=Object.keys(S.banks)[0]||'直播常用'
@@ -1146,11 +1204,11 @@ function initRotation(){
   updateSongPanelControls()
   if(top<0)$('rotationStrip').scrollIntoView({block:'start'})
  }
- narrowDesk.addEventListener('change',()=>{if(S.rotation)placeSongPanel()})
+ narrowDesk.addEventListener('change',placeSongPanel)
 }
 function upcoming(){
  const r=S.rotation
- if(!r)return S.queue
+ if(!r)return parked?S.queue.slice(0,parked.inserts):S.queue
  return [...r.ids.slice(r.index+1),...r.ids.slice(0,r.index+1)]
 }
 function nextAudio(){return get(upcoming().find(usableSong))}
@@ -1158,12 +1216,14 @@ function startRotation(list){
  unlockAudio()
  if(S.rotation)return S.rotation.key===list.key?toggle():rotationLock()
  if(!list.songs.length)return note('這份歌單目前沒有可播放的音樂')
+ parked=null
  S.rotation={key:list.key,name:list.name,ids:list.songs.slice(),index:0}
  historyIDs=[];endListen();$('toast').hidden=true
  loadTrack(list.songs[0],true,false)
  if(list.skipped)note('已略過音源待換的《特別的人》')
 }
 function endRotation(){
+ if(parked){parked=null;drawRotation();queue();return}
  if(!S.rotation)return
  S.rotation=null;historyIDs=[];stop();render();save()
 }
@@ -1172,12 +1232,10 @@ function rotationLock(){note('目前只輪播「'+S.rotation.name+'」。可點�
 function playMusicPad(id){
  if(!S.rotation)return selectMusic(id)
  if(!usableSong(id))return unavailable()
- const top=$('musicHeading').getBoundingClientRect().top
+ parked={rotation:S.rotation,inserts:0}
  S.rotation=null;historyIDs=[]
  $('toast').hidden=true
  loadTrack(id,true,false)
- // Removing a long inline list must not scroll the pad the presenter just hit out of view.
- if(narrowDesk.matches&&top<innerHeight)window.scrollBy(0,$('musicHeading').getBoundingClientRect().top-top)
 }
 function selectMusic(id){
  if(!usableSong(id))return unavailable()
@@ -1190,8 +1248,12 @@ function rotate(direction=1){
  if(r)playRotationSong((r.index+direction+r.ids.length)%r.ids.length)
 }
 function playRotationSong(index){
- const r=S.rotation
+ const r=openRotation()
  if(!r||!usableSong(r.ids[index]))return
+ if(parked){
+  S.rotation=r;parked=null;historyIDs=[]
+  endListen();$('toast').hidden=true
+ }
  r.index=index
  loadTrack(r.ids[index],true,false)
 }
@@ -1206,7 +1268,7 @@ function saveAsPlaylist(){
  })
 }
 function drawRotation(){
- const r=S.rotation,lists=playlistChoices()
+ const r=openRotation(),lists=playlistChoices()
  const names=new Map(lists.map(x=>[x.key,x]))
  const order=r?[r.key]:S.playlistPins
  const tray=$('playlistKeys')
@@ -1223,22 +1285,32 @@ function drawRotation(){
    btn.onclick=()=>showPlaylists(true,i)
    tray.append(btn);continue
   }
-  btn.className='playlistKey'+(active?' active':'')
-  btn.setAttribute('aria-pressed',String(active))
+  btn.className='playlistKey'+(parked?' parked':active?' active':'')
+  btn.setAttribute('aria-pressed',String(active&&!parked))
   btn.dataset.list=key
   btn.innerHTML='<i></i><span><b class="ellipsis">'+esc(name)+'</b><small></small></span>'
-  btn.querySelector('small').textContent=active?'第 '+(r.index+1)+' / '+r.ids.length+' 首 · 僅播此歌單':list.songs.length+' 首'
-  btn.title=name+' · '+(active?'點一下暫停或繼續':'從第 1 首依序循環')
-  btn.onclick=()=>active?toggle():list.songs.length?startRotation(list):showPlaylists(true,i)
+  if(parked){
+   btn.querySelector('small').textContent='從第 '+(r.index+1)+' 首重新輪播'
+   btn.title=name+' · '+btn.querySelector('small').textContent
+   btn.onclick=()=>{unlockAudio();playRotationSong(r.index)}
+  }else{
+   btn.querySelector('small').textContent=active?'第 '+(r.index+1)+' / '+r.ids.length+' 首 · 僅播此歌單':list.songs.length+' 首'
+   btn.title=name+' · '+(active?'點一下暫停或繼續':'從第 1 首依序循環')
+   btn.onclick=()=>active?toggle():list.songs.length?startRotation(list):showPlaylists(true,i)
+  }
   if(!active)bindListDrag(btn,list,i,deskDrop,true)
   tray.append(btn)
  }
  $('rotationStrip').classList.toggle('running',!!r)
+ $('rotationStrip').classList.toggle('standby',!!parked)
+ const exit=$('exitRotation')
+ exit.title=parked?'關閉歌單':'結束輪播'
+ exit.innerHTML=icon(parked?'close':'stop',13)+'<span>'+exit.title+'</span>'
  $('exitRotation').hidden=!r
  $('playlistTools').hidden=!!r
- $('insert').disabled=$('loop').disabled=!!r
- $('insert').title=r?'結束輪播後可插歌':'插入下一首'
- $('playlistHint').textContent=r?'下一首　'+(nextAudio()?.title||''):'長按可拖曳'
+ $('insert').disabled=$('loop').disabled=!!S.rotation
+ $('insert').title=S.rotation?'結束輪播後可插歌':'插入下一首'
+ $('playlistHint').textContent=parked?'輪播已停':r?'下一首　'+(nextAudio()?.title||''):'長按可拖曳'
  $('playlistHint').title=$('playlistHint').textContent
  for(const b of tray.querySelectorAll('.playlistKey:not(.active) i'))b.innerHTML=icon('play',15)
  rotationLights()
@@ -1272,7 +1344,7 @@ function updateSongPanelControls(){
  expand.setAttribute('aria-expanded',String(expanded))
 }
 function placeSongPanel(){
- if(!S?.rotation)return
+ if(!openRotation())return
  const inline=narrowDesk.matches,panel=$('songPanel'),parent=$(inline?'rotationStrip':'desk')
  if(panel.parentElement!==parent)parent.append(panel)
  panel.classList.toggle('inlineSongs',inline)
@@ -1296,11 +1368,13 @@ function updateSongState(){
  btn.setAttribute('aria-label',action+'第 '+(r.index+1)+' 首 '+get(r.ids[r.index]).title)
 }
 function rotationQueue(){
- const r=S.rotation,box=$('queue'),panel=$('songPanel')
+ const r=openRotation(),box=$('queue'),panel=$('songPanel')
+ const current=parked?-1:r.index
  $('queueLabel').textContent='歌單曲目'
  $('qcount').textContent=r.ids.length+' 首'
  $('manage').hidden=$('add').hidden=true
- $('auto').innerHTML=icon('loop',15)+'結束輪播';$('auto').classList.add('on')
+ $('auto').innerHTML=parked?icon('close',15)+'關閉歌單':icon('loop',15)+'結束輪播'
+ $('auto').classList.toggle('on',!parked)
  if(displayedRotation!==r){
   displayedRotation=r;displayedIndex=-1
   panel.classList.add('showSongs')
@@ -1312,8 +1386,8 @@ function rotationQueue(){
    row.title=t.title+' · '+(t.artist||t.group)
    row.innerHTML='<span class="rotationNumber">'+pad(i+1)+'</span><span class="songInfo"><b class="ellipsis">'+esc(t.title)+'</b><small class="ellipsis"><span class="songState"></span>'+esc(t.artist||t.group)+'</small></span><small class="songDuration">'+clock(c.end-c.start)+'</small>'
    row.onclick=()=>{
-    if(S.rotation!==r)return
-    if(i===r.index)return toggle()
+    if(openRotation()!==r)return
+    if(S.rotation===r&&i===r.index)return toggle()
     unlockAudio();playRotationSong(i)
    }
    rows.append(row)
@@ -1322,14 +1396,14 @@ function rotationQueue(){
   box.scrollTop=0
   placeSongPanel()
  }
- if(displayedIndex!==r.index){
-  displayedIndex=r.index
+ if(displayedIndex!==current){
+  displayedIndex=current
   for(let i=0;i<r.ids.length;i++){
-   const btn=box.children[i],next=i!==r.index&&i===(r.index+1)%r.ids.length
-   if(i===r.index)btn.setAttribute('aria-current','true')
+   const btn=box.children[i],next=!parked&&i!==current&&i===(current+1)%r.ids.length
+   if(i===current)btn.setAttribute('aria-current','true')
    else btn.removeAttribute('aria-current')
    btn.setAttribute('aria-label','播放第 '+(i+1)+' 首 '+get(r.ids[i]).title)
-   btn.querySelector('.songState').textContent=next?'下一首':''
+   btn.querySelector('.songState').textContent=next?'下一首':parked&&i===r.index?'上次播放':''
   }
   revealSong()
  }
@@ -1955,11 +2029,14 @@ function enqueue(id,first=false){
  if(needsSource(get(id)))return unavailable()
  if(S.rotation)return rotationLock()
  const list=S.queue
- if(first)list.unshift(id);else list.push(id)
+ if(first){
+  list.unshift(id)
+  if(parked)parked.inserts++
+ }else list.push(id)
  save();queue();note((first?'下一首播放「':'已加入「')+get(id).title+'」')
 }
 function queue(){
- if(S.rotation)return rotationQueue()
+ if(openRotation())return rotationQueue()
  restoreQueuePanel()
  $('add').hidden=false
  $('queueLabel').textContent='待播清單';$('manage').hidden=false
@@ -2025,15 +2102,12 @@ async function init(){
  $('prev').onclick=()=>{unlockAudio();if(S.rotation)return rotate(-1);if(historyIDs.length){S.queue.unshift(S.current);loadTrack(historyIDs.pop(),true,false)}else{music.currentTime=cue().start;updateTime()}}
  $('next').onclick=()=>{unlockAudio();nextSong()}
  $('loop').onclick=()=>{if(S.rotation)return rotationLock();S.loop=!S.loop;save();lights();note(S.loop?'循環目前片段':'已關閉循環')}
- $('auto').onclick=()=>{if(S.rotation)return endRotation();S.auto=!S.auto;save();queue();note(S.auto?'播完自動接下一首':'播完後停止')}
+ $('auto').onclick=()=>{if(openRotation())return endRotation();S.auto=!S.auto;save();queue();note(S.auto?'播完自動接下一首':'播完後停止')}
  $('insert').onclick=()=>S.rotation?rotationLock():pick(false,'插歌 · 選擇下一首',t=>enqueue(t.id,true))
  $('add').onclick=()=>S.rotation?rotationLock():pick(false,'加入待播清單',t=>enqueue(t.id))
  $('manage').onclick=manage;$('pack').onclick=()=>showLib(true)
- for(const [k,m] of [['level','mute'],['fxlevel','muteFX']]){
-  let old=S[k]||80
-  $(k).oninput=()=>{S[k]=+$(k).value;volume();save()}
-  $(m).onclick=()=>{if(S[k]){old=S[k];S[k]=0}else S[k]=old;volume();save()}
- }
+ bindVolume('level','mute')
+ bindVolume('fxlevel','muteFX')
  $('trim').onclick=()=>trim(get(S.current))
  $('settings').onclick=$('status').onclick=settings
  $('expand').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{note('可用 Safari 的「加入主畫面」開啟全螢幕版')}}
@@ -2555,7 +2629,7 @@ function settings(){
  <div id="progress" class="accent" role="status"></div>
  <div class="row wrap"><button class="sub flex" id="backup">備份台面設定</button><button class="sub flex" id="recover">還原設定</button></div>
  <p class="hint">備份包含四格常用歌單、自訂歌單、按鍵、段落、音量、收藏與待播順序，不含音檔。還原時請選用相同曲庫。</p>
- <h3>直播操作</h3><p class="hint">輕點歌單開始輪播。上下滑可捲動畫面，長按歌單再拖曳可交換或移出常用，點「復原」可放回。輪播中點曲目直接跳播，接著照歌單順序循環。按下音樂鍵會直接結束輪播並播放該鍵，音效鍵可照常使用。點一下音樂鍵播放，再點一次暫停。長按可換歌、改名稱與顏色。音樂鍵和音效鍵可分別編輯、新增頁面，並調整每頁 1 到 256 鍵，拖動按鍵移位、拉右下角改大小，開啟磁吸可貼齊其他鍵的邊緣。音效鍵旁的星號可打開常用收藏。按住波形左右拖曳即可定位。插歌排在下一首，切歌立即換歌。拖動清單左邊的六點可排序，輕點可指定位置。音效會在獨立聲道播放，再點一次即停。</p>
+ <h3>直播操作</h3><p class="hint">輕點歌單開始輪播。上下滑可捲動畫面，長按歌單再拖曳可交換或移出常用，點「復原」可放回。輪播中點曲目直接跳播，接著照歌單順序循環。按音樂鍵會停止輪播並保留歌單，點任一曲目就從那首恢復輪播。點「關閉歌單」可回到待播清單。音效鍵可照常使用。點一下音樂鍵播放，再點一次暫停。長按可換歌、改名稱與顏色。音樂鍵和音效鍵可分別編輯、新增頁面，並調整每頁 1 到 256 鍵，拖動按鍵移位、拉右下角改大小，開啟磁吸可貼齊其他鍵的邊緣。音效鍵旁的星號可打開常用收藏。左右滑動音量條調整音樂或音效音量，輕點不會改變音量。按住波形左右拖曳即可定位。插歌排在下一首，切歌立即換歌。拖動清單左邊的六點可排序，輕點可指定位置。音效會在獨立聲道播放，再點一次即停。</p>
  <p class="hint">鍵盤　1 到 0、-、= 觸發音樂，Q 到 Y 觸發音效，空白鍵播放或暫停，Esc 全停。</p>`)
  personalTools();deskTools()
  if($('sendlink'))$('sendlink').onclick=copyStudio
