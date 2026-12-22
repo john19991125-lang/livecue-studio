@@ -534,7 +534,6 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 .editingDesk .deskPart{position:relative;border-radius:15px;outline:1px dashed #63718b;min-width:0;scroll-margin-top:196px;container-type:inline-size}
 .editingDesk .partBody{pointer-events:none;opacity:.8;overflow:hidden}
 .editingDesk .deskPart.partMoving{outline:2px solid var(--lime)}
-.editingDesk .deskPart.partTarget{outline:3px solid #93cdff;background:#93cdff18}
 .editingDesk .partBar{display:flex;align-items:center;gap:4px;background:#242d3a;border-radius:14px 14px 0 0;height:44px;padding:4px 7px}
 .partBar button,.editingDesk .partCorner{background:#344154;color:#c5e2ff;padding:4px;min-width:32px;min-height:36px}
 .partBar .partGrip{background:none;gap:3px;color:#f3f6ff;justify-content:flex-start;font-size:14px;flex:1;cursor:grab}
@@ -595,10 +594,9 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 .editingDesk .sized .partBody{overflow:hidden;border-radius:0 0 14px 14px}
 .editingDesk .deskPart.selectedPart{outline:2px solid #bcf478}
 .editingDesk .selectedPart .partBar{background:#35462d}
-.partOutline{position:absolute;border:2px dashed var(--lime);background:#baff6c22;pointer-events:none;border-radius:14px;z-index:9}
 #moduleEditor{display:grid;grid-template-columns:minmax(300px,1fr) auto;gap:6px 18px}
 #moduleEditor .moduleHead strong{margin-right:auto}
-#moduleEditor .row,#partColumns,.partZoom,.partDimensions label{display:flex;gap:5px;align-items:center}
+#moduleEditor .row,.partZoom,.partDimensions label{display:flex;gap:5px;align-items:center}
 #moduleEditor button,#moduleEditor select,#moduleEditor input{font-size:14px;min-height:35px;padding:4px 8px}
 #moduleEditor button[aria-pressed=true]{background:#374927;border-color:#718e56;color:var(--lime)}
 #moduleEditor input{width:60px;font-size:16px;font-variant-numeric:tabular-nums;padding:4px;text-align:center;appearance:textfield}
@@ -610,7 +608,7 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 @media(max-width:890px){
  #moduleEditor{grid-template-columns:minmax(0,1fr);padding:6px 8px;gap:4px}
  #moduleEditor .partPresets,#moduleEditor .moduleHead{justify-content:space-between}
- #moduleEditor .row,#partColumns,.partZoom,.partDimensions label{gap:3px}
+ #moduleEditor .row,.partZoom,.partDimensions label{gap:3px}
  #moduleEditor .moduleHead strong{font-size:14px}
  #moduleEditor button,#moduleEditor select,#moduleEditor input{font-size:13px;padding:3px 6px;min-height:33px}
  #moduleEditor input{width:51px;font-size:16px;padding:2px}
@@ -619,7 +617,7 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 }
 @media(max-width:380px){
  #moduleEditor button,#moduleEditor select{padding:3px;font-size:12px}
- #moduleEditor .row,#partColumns,.partDimensions label{gap:2px}
+ #moduleEditor .row,.partDimensions label{gap:2px}
  #moduleEditor .moduleHead strong{font-size:13px}
  #moduleEditor input{width:46px}
  #moduleEditor select{max-width:75px}
@@ -658,7 +656,6 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
  .customDesk .inlineSongs #goToPads svg{display:none}
  .customDesk .inlineSongs #goToPads,.customDesk .inlineSongs #expandSongs{font-size:12px;padding:3px}
  .customDesk #playlistHint{display:block}
- .customDesk .partBar [data-part],.customDesk .partBar output{display:none}
  .customDesk .partBar .partGrip{justify-content:center}
  .customDesk :is(#layoutBar,#fxLayoutBar) .row{max-width:100%;min-width:0}
  .customDesk :is(#bigger,#fxBigger){width:70px}
@@ -687,6 +684,209 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 .heading #edit.on span:after,.heading #fxEdit.on span:after{content:'完成';font-size:13px}
 .heading #edit.on i,.heading #fxEdit.on i{display:none}
 .heading #edit.on,.heading #fxEdit.on{min-width:42px}
+
+/* Live bounds match playback. Handles float inside each panel so there is no
+   editor-only row to subtract from the final height. */
+.editingDesk #pads .deskPart{touch-action:pan-y pinch-zoom;user-select:none;-webkit-touch-callout:none;-webkit-user-select:none;cursor:grab;scroll-margin-top:213px}
+.editingDesk #pads .partBody{pointer-events:none;opacity:.94}
+.editingDesk #pads .partBar{position:absolute;z-index:4;top:0;left:0;max-width:100%;height:33px;padding:0 5px!important;gap:2px!important;background:#202b3ff2;border:1px solid #58657b;border-radius:10px;box-shadow:0 1px 5px #0004}
+.editingDesk #pads .partGrip{min-height:30px;font-size:12px;cursor:grab;white-space:nowrap;padding:2px}
+.editingDesk #pads .selectedPart .partBar{background:#32451f;border-color:#b4e369}
+.editingDesk #pads .selectedPart .partGrip{color:var(--lime)}
+.editingDesk #pads .partMoving{z-index:8;cursor:grabbing;box-shadow:0 10px 24px #0007}
+.partEdge{display:none}
+.editingDesk .partCorner,.editingDesk .partEdge{position:absolute;z-index:5;display:flex;min-height:0;min-width:0;padding:0;touch-action:none;border:0;cursor:nwse-resize}
+.editingDesk .partCorner{width:31px;height:31px;border-radius:10px}
+.editingDesk .partEdge{background:transparent}
+.editingDesk .partEdge:after{content:"";width:5px;height:27px;border-radius:6px;background:#adbac8;box-shadow:0 0 0 1px #192022,0 0 8px #0008}
+.editingDesk .selectedPart .partEdge:after{background:var(--lime)}
+.editingDesk .edgex{width:22px;height:clamp(30px,50%,64px);right:-6px;top:50%;transform:translateY(-50%);cursor:ew-resize}
+.editingDesk .edgey{height:22px;width:clamp(30px,45%,64px);bottom:-6px;left:50%;transform:translateX(-50%);cursor:ns-resize}
+.editingDesk .edgey:after{width:28px;height:5px}
+#moduleEditor{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px 14px}
+#moduleEditor #partPosition{display:contents}
+#moduleEditor .moduleHead{justify-content:space-between}
+#moduleEditor .moduleHead select{min-width:0;margin-right:auto}
+#moduleEditor .partDimensions input{width:55px}
+#moduleEditor .partHint{gap:7px}
+#moduleEditor .partHint p{line-height:1.35}
+#moduleEditor :is(#partTiles,#partFonts){grid-column:1/-1;gap:5px 10px}
+#moduleEditor :is(#partTiles,#partFonts) input{width:60px;height:24px;min-height:0;margin:0;padding:0;cursor:ew-resize}
+#moduleEditor .tileRange{flex:1 1 98px}
+#moduleEditor .fontRange{flex:1 1 154px}
+#moduleEditor .partPresets{flex-wrap:wrap}
+#moduleEditor .partPresets button,#moduleEditor .partDimensions button{white-space:nowrap}
+@media(max-width:960px){
+ #moduleEditor{grid-template-columns:minmax(0,1fr);gap:4px}
+ #moduleEditor .moduleHead,#moduleEditor .partPresets{justify-content:space-between}
+ #moduleEditor .partHint{gap:4px}
+ #moduleEditor .partHint p{max-width:none}
+ #moduleEditor .moduleHead select{margin:0}
+ #moduleEditor .partPresets button{flex:auto}
+}
+@media(max-width:540px){
+ #moduleEditor .partDimensions input{width:49px;font-size:15px}
+ #moduleEditor .partDimensions label{gap:1px}
+ #moduleEditor .partDimensions,#moduleEditor .partDimensions label{font-size:12px}
+ #moduleEditor .partPresets button,#moduleEditor .partDimensions button,#moduleEditor .moduleHead button{font-size:12px;padding:3px 5px}
+ #moduleEditor #partFonts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #moduleEditor .fontRange,#moduleEditor .tileRange{font-size:12px;gap:3px}
+ #moduleEditor .fontRange output,#moduleEditor .tileRange output{min-width:24px}
+ #moduleEditor .lookButtons{justify-content:flex-end;flex-wrap:nowrap}
+ #moduleEditor .lookButtons button{font-size:12px;padding:3px 5px}
+ #moduleEditor #partFonts input,#moduleEditor #partTiles input{width:34px;min-width:20px}
+}
+@media(max-width:365px){
+ #moduleEditor .partDimensions input{width:41px;font-size:14px}
+ #moduleEditor .partPresets button,#moduleEditor .partDimensions button{padding:3px}
+ #moduleEditor #partFonts{gap:3px}
+}
+@media(max-height:510px) and (min-width:590px){
+ #moduleEditor{position:sticky;grid-template-columns:1fr 1fr;padding:4px;gap:3px}
+ #moduleEditor .partDimensions input{width:43px}
+ #moduleEditor .partDimensions button,#moduleEditor .partPresets button{font-size:12px;padding:3px}
+ #moduleEditor .partHint p{font-size:11px}
+}
+/* Shared controls for the desk, playlists and individual pad banks. */
+.fontControls,.tileControls,.fontRange,.tileRange,.lookButtons{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-width:0}
+.fontControls,.tileControls{font-size:13px;color:#e2e8f0;width:100%;flex:1 0 100%}
+.fontControls{padding:6px 0;border-block:1px solid #ffffff19}
+.fontRange,.tileRange{gap:6px;flex:1 1 155px;white-space:nowrap;flex-wrap:nowrap}
+.fontRange input,.tileRange input,.padRange input{flex:auto;min-width:36px;width:76px;accent-color:var(--lime);cursor:ew-resize;touch-action:pan-y;height:26px;margin:0}
+.fontRange output,.tileRange output,.padRange output{color:var(--lime);min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
+.lookButtons{gap:5px}
+.fontControls button,.tileControls button,#listPanel .slotTop button{padding:4px 8px;border:1px solid #414957;border-radius:8px;background:#252a33;min-height:32px;font-size:13px}
+.lookButtons [aria-pressed=true],:is(#layoutBar,#fxLayoutBar) [aria-expanded=true]{background:#33462b;border-color:#6d8851;color:var(--lime)}
+:is(#keysFrame,#fxKeysFrame).wideKeys{overflow-x:auto;scrollbar-width:thin}
+:is(#layoutBar,#fxLayoutBar) .padRange{max-width:100%;min-width:0}
+:is(#layoutBar,#fxLayoutBar) .padRange input{width:90px}
+:is(#layoutBar,#fxLayoutBar) .fontControls{order:1}
+:is(#layoutBar,#fxLayoutBar) .layoutTools{order:2}
+:is(#keys,#sounds).free .pad.micro{padding:2px;gap:1px;border-radius:7px;align-items:center;justify-content:center}
+:is(#keys,#sounds).free .pad.micro .symbol,:is(#keys,#sounds).free .pad.micro .num,:is(#keys,#sounds).free .pad.micro .name{display:none}
+:is(#keys,#sounds).free .pad.micro b{white-space:normal;overflow-wrap:anywhere;font-size:11px;line-height:1.16;text-align:center;letter-spacing:0;padding:0}
+:is(#keys,#sounds,#singleDemo).free .pad.textDeck[data-id]{
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);align-items:center;
+ padding:min(7px,calc(var(--slot-h)*.052),calc(var(--slot-w)*.05));gap:1px;justify-items:center;
+ --glyph:min(var(--symbol-size),calc(var(--slot-h)*.34),calc(var(--slot-w)*.62))
+}
+:is(#keys,#sounds,#singleDemo).free .pad.textDeck[data-id] .symbol{grid-row:1;height:var(--glyph);width:var(--glyph);display:block;margin:0;justify-self:start}
+:is(#keys,#sounds,#singleDemo).free .pad.textDeck[data-id] .symbol svg{width:100%;height:100%}
+:is(#keys,#sounds,#singleDemo).free .pad.textDeck[data-id] .num{right:6px;top:5px;font-size:10px}
+:is(#keys,#sounds,#singleDemo).free .pad.textDeck.noSymbol[data-id] :is(.symbol,.num){display:none}
+:is(#keys,#sounds,#singleDemo).free .pad.textDeck[data-id] .name{grid-row:3;font-size:min(var(--sub-size),calc(var(--slot-h)*.22));line-height:1.12;text-align:center}
+:is(#keys,#sounds,#singleDemo).free .pad.textDeck.noDetail[data-id] .name{display:none}
+:is(#keys,#sounds,#singleDemo).free .pad.textDeck[data-id] b,
+.textDeck #playlistKeys .playlistKey b,.textDeck #title{
+ display:grid;place-items:safe center;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-content:safe center;
+ white-space:normal;word-break:break-word;overflow-wrap:anywhere;text-wrap:balance;letter-spacing:0;line-height:1.09;
+ padding:0;text-align:center;min-width:0;min-height:0;width:100%;height:100%;overflow:hidden;text-overflow:clip;
+ font-weight:750;font-size:var(--label-limit)
+}
+:is(#keys,#sounds,#singleDemo).free .pad.textDeck[data-id] b{grid-row:2}
+:is(#keys,#sounds).free.arranging .pad.textDeck .handle{border-radius:9px;background:#14171ec9;color:#dae6ee}
+.textDeck #cover{width:var(--symbol-size);height:var(--symbol-size)}
+.textDeck.noSymbol #cover{display:none}
+.textDeck.noSymbol .player{grid-template-columns:minmax(0,1fr);grid-template-areas:"info" "wave" "transport"}
+.textDeck .info{min-width:0}
+.textDeck #title{height:clamp(36px,calc(var(--label-limit)*1.25),95px);text-align:left;justify-items:start;flex:1 1 30%;max-width:100%}
+.textDeck #timeline .bars{flex-wrap:wrap}
+.textDeck #timeline .bars button{font-size:var(--sub-size);min-width:min(100%,calc(2.2 * var(--sub-size)));min-height:1.8em}
+.textDeck.noDetail #timeline .bars{display:none}
+/* Explicit tile counts apply even in a very narrow left-hand strip. */
+#rotationStrip.tileGrid:not(.running){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:8px}
+#rotationStrip.tileGrid:not(.running) .playlistHeading{display:flex;align-items:center;gap:8px;max-width:none}
+#rotationStrip.tileGrid:not(.running) #playlistKeys{grid-row:2;grid-column:1/-1;grid-template-columns:repeat(var(--across,4),minmax(0,1fr));grid-auto-rows:var(--tile-height,52px);gap:5px;overflow:auto;min-width:0;scrollbar-width:thin}
+#rotationStrip.tileGrid:not(.running) #playlistKeys .playlistKey{height:100%;min-height:0;max-width:none;width:100%;padding:4px 6px;gap:4px;overflow:hidden}
+#rotationStrip.tileGrid:not(.running) #playlistTools{grid-column:2;grid-row:1}
+@container(max-width:530px){
+ #rotationStrip.tileGrid:not(.running) #playlistKeys{grid-template-columns:repeat(var(--across,2),minmax(0,1fr))}
+}
+@container(max-width:295px){
+ #rotationStrip.tileGrid:not(.running){display:flex;align-items:stretch;flex-direction:column}
+ #rotationStrip.tileGrid:not(.running) #playlistKeys{grid-template-columns:repeat(var(--across,1),minmax(0,1fr));flex:none}
+ #rotationStrip.tileGrid:not(.running) #playlistKeys .playlistKey{padding:3px 4px}
+}
+#rotationStrip.tileGrid:not(.running) #playlistKeys .playlistKey{container-type:inline-size}
+@container(max-width:105px){
+ #rotationStrip #playlistKeys .playlistKey:not(.active) i{display:none}
+ #rotationStrip #playlistKeys .playlistKey span{flex:1}
+ #rotationStrip #playlistKeys .playlistKey:not(.active) b{font-size:12px;white-space:normal;overflow-wrap:anywhere;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+}
+#rotationModule.textDeck #playlistKeys .playlistKey i{display:flex;width:min(36px,var(--symbol-size));height:min(36px,var(--symbol-size));flex:none}
+#rotationModule.textDeck #playlistKeys .playlistKey i svg{width:72%;height:72%}
+#rotationModule.textDeck.noSymbol #playlistKeys .playlistKey i{display:none}
+#rotationModule.textDeck #playlistKeys .playlistKey:not(.vacant)>span{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0;flex:1;height:100%;text-align:center}
+#rotationModule.textDeck #playlistKeys .playlistKey b{display:grid;grid-row:1;line-height:1.08}
+#rotationModule.textDeck #playlistKeys .playlistKey small{grid-row:2;font-size:min(var(--sub-size),calc(var(--tile-height,52px)*.32));overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#rotationModule.textDeck.noDetail #playlistKeys .playlistKey:not(.active) small{display:none}
+#rotationModule.textDeck #playlistKeys .playlistKey.active small{font-size:clamp(11px,var(--sub-size),16px)}
+#rotationModule.textDeck #playlistKeys .playlistKey.active{height:max(52px,var(--tile-height,52px))}
+#rotationModule.textDeck #queue .rotationRow{height:auto;min-height:54px}
+#rotationModule.textDeck #queue .songInfo b{font-size:clamp(8px,var(--label-limit),38px);white-space:normal;overflow-wrap:anywhere;line-height:1.12}
+#rotationModule.textDeck #queue .songInfo small{font-size:clamp(11px,var(--sub-size),24px)}
+#listPanel .slotTop{gap:5px}
+#listPanel .slotTop button{white-space:nowrap;color:#c2dfff}
+#listPanel #addSlot{color:var(--lime);background:#33412b}
+#listPanel #listSlots{max-height:min(29dvh,270px);min-height:0;overflow:auto;scrollbar-width:thin;flex:0 1 auto}
+#listPanel #playlistList{flex:1 1 auto;min-height:min(22dvh,135px)}
+#listPanel #slotRows{gap:4px 9px;margin:0 0 6px;flex:0 0 auto}
+#slotRows .tileRange{flex:1 1 90px;gap:4px}
+#slotRows .tileRange input{width:50px}
+#deskUnpin.floatingUnpin{position:fixed;bottom:16px;top:auto;left:10%;right:10%;z-index:58}
+#deskUnpin.above.floatingUnpin{top:16px;bottom:auto}
+@media(max-width:480px){
+ #listPanel .slotTop strong{display:none}
+ #listPanel .slotTop button,#slotRows button{font-size:12px;padding:3px 5px}
+ #slotRows .tileRange{font-size:12px}
+}
+@media(max-height:540px){
+ #listPanel #listSlots{max-height:20dvh}
+ #listPanel .slotTop strong{display:none}
+ #listPanel .slotTop button{padding:3px 5px;font-size:12px}
+ #listPanel #slotRows{margin-bottom:2px}
+}
+#listSlots .slotFace{height:var(--slot-preview-height,68px)}
+#listSlots {scrollbar-width:thin}
+#listSlots .slotFace b{flex:auto}
+#listPanel #slotRows{flex-wrap:nowrap}
+#moduleEditor .partHint button#partStop{margin:0}
+.editingDesk #pads .partBar,.editingDesk #pads .selectedPart .partBar{background:none;box-shadow:none;border:0;top:-9px;left:50%;transform:translateX(-50%);padding:0!important;height:21px;width:62px}
+.editingDesk #pads .partBar .partGrip{font-size:0;width:100%;height:100%;padding:0;justify-content:center;min-height:0}
+.editingDesk #pads .partGrip svg{display:none}
+.editingDesk #pads .partGrip:after{content:"";height:5px;width:36px;background:#8996a9;border-radius:8px;box-shadow:0 0 0 1px #1c212a}
+.editingDesk #pads .selectedPart .partGrip:after{background:var(--lime)}
+:is(#keys,#sounds).free.arranging .pad.textDeck.micro{padding-bottom:18px}
+:is(#keys,#sounds).free.arranging .pad.micro .handle{width:19px;height:19px;right:0;bottom:0;padding:1px}
+#rotationStrip.tileGrid:not(.running) #playlistKeys{grid-template-columns:repeat(var(--across,var(--auto-count,4)),minmax(min(38px,100%),1fr));overscroll-behavior-x:contain}
+#rotationStrip.tileGrid:not(.running) #playlistKeys button.playlistKey{touch-action:pan-x pan-y pinch-zoom}
+@container(max-width:530px){#rotationStrip.tileGrid:not(.running) #playlistKeys{--auto-count:2}}
+@container(max-width:295px){#rotationStrip.tileGrid:not(.running) #playlistKeys{--auto-count:1}}
+@container(max-width:215px){
+ .padRange,.fontRange{max-width:100%}
+ :is(#layoutBar,#fxLayoutBar) .padRange input{width:42px;max-width:70%}
+ .fontControls .fontRange input{width:38px}
+ .fontControls .fontRange{font-size:11px;gap:2px}
+ .fontControls .lookButtons{flex-wrap:wrap}
+}
+#singleStyle{background:#171a20;border:1px solid #404654;border-radius:11px;padding:0 10px}
+#singleStyle summary{font-size:14px;cursor:pointer;color:#d2eaff;padding:10px 0}
+#singleStyle #keyMode{color:#b3bcce}
+#singleDemo{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:10px}
+#singleDemo #sampleKey{--slot-w:112px;--slot-h:94px;width:var(--slot-w);height:var(--slot-h);margin:0 auto;pointer-events:none}
+#singleDemo .fontControls{flex:1 1 188px;display:flex;flex-direction:column;gap:6px;padding:0;border:none}
+#singleFonts .fontRange{width:100%;flex:0 1 auto}
+#singleFonts input{flex:1;width:50px}
+#singleFonts button{padding:3px 6px}
+#singleDemo .name:empty{display:none}
+#desk>#songPanel.sizedList .rotationRow{height:auto}
+#desk>#songPanel.sizedList .songInfo b{font-size:var(--list-font);white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+#desk>#songPanel.sizedList .songInfo small{font-size:clamp(11px,var(--list-small),24px)}
+#moduleEditor #partPresetsBar #partStop{margin:0;padding:3px 6px}
+@container(max-width:295px){
+ #rotationStrip:not(.running) .playlistHeading{order:-2}
+ #rotationStrip:not(.running) #playlistTools{order:-1}
+}
 </style>
 </head>
 <body>
@@ -731,7 +931,9 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 <button class="sub" id="edit"><i data-i="edit"></i><span>編輯按鍵</span></button></div>
 <div id="layoutBar" hidden>
 <div class="row">每頁鍵數<div class="row count"><button id="subtractKey" title="減少一鍵"><i data-i="minus"></i></button><input type="number" id="numberKeys" inputmode="numeric" aria-label="每頁音樂鍵數量" min="1" max="256" value="12"><button id="addKey" title="增加一鍵"><i data-i="plus"></i></button></div></div>
-<label class="row">大小<input type="range" id="bigger" aria-label="整組按鍵大小" min="1" max="10"><span id="columns"></span></label>
+<label class="row padRange">每排<input type="range" id="bigger" aria-label="每排按鍵數" min="1" max="12"><span id="columns"></span></label>
+<label class="row padRange">鍵高<input type="range" id="rowHeight" aria-label="按鍵高度" min="40" max="600"><output id="rowHeightValue"></output></label>
+<button class="sub" id="fontToggle" aria-expanded="false">字體圖示</button><div id="fontOptions" class="fontControls" hidden></div>
 <div class="row last"><button class="sub" id="magnet"><svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-width="2"><path d="M4 4v9a8 8 0 0 0 16 0V4h-5v9a3 3 0 0 1-6 0V4H4ZM4 8h5m6 0h5"/></svg><span id="magnetState">磁吸開</span></button><button id="align" class="sub"><i data-i="deck"></i>排整齊</button><button id="undo" class="sub" title="復原上一次排版"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h10a6 6 0 0 1 0 12m-4-6-6-6 6-6"/></svg>復原</button></div>
 <div class="row layoutTools"><button id="newPage" class="sub"><i data-i="plus"></i>新增一頁</button><div class="tip">點一下配歌，拖曳移動，拉右下角縮放。長按再拖到垃圾桶可清空單鍵。減少鍵數時，多出的歌曲會移到下一頁。</div></div>
 </div>
@@ -753,7 +955,9 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 <button class="sub" id="fxEdit" aria-label="編輯音效按鍵"><i data-i="edit"></i><span>編輯按鍵</span></button></div></div>
 <div id="fxLayoutBar" hidden>
 <div class="row">每頁鍵數<div class="row count"><button id="fxSubtractKey" title="減少一鍵"><i data-i="minus"></i></button><input type="number" id="fxNumberKeys" inputmode="numeric" aria-label="每頁音效鍵數量" min="1" max="256" value="12"><button id="fxAddKey" title="增加一鍵"><i data-i="plus"></i></button></div></div>
-<label class="row">大小<input type="range" id="fxBigger" aria-label="整組音效鍵大小" min="1" max="10"><span id="fxColumns"></span></label>
+<label class="row padRange">每排<input type="range" id="fxBigger" aria-label="每排按鍵數" min="1" max="12"><span id="fxColumns"></span></label>
+<label class="row padRange">鍵高<input type="range" id="fxRowHeight" aria-label="按鍵高度" min="40" max="600"><output id="fxRowHeightValue"></output></label>
+<button class="sub" id="fxFontToggle" aria-expanded="false">字體圖示</button><div id="fxFontOptions" class="fontControls" hidden></div>
 <div class="row last"><button class="sub" id="fxMagnet"><svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-width="2"><path d="M4 4v9a8 8 0 0 0 16 0V4h-5v9a3 3 0 0 1-6 0V4H4ZM4 8h5m6 0h5"/></svg><span id="fxMagnetState">磁吸開</span></button><button id="fxAlign" class="sub"><i data-i="deck"></i>排整齊</button><button id="fxUndo" class="sub" title="復原上一次排版"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h10a6 6 0 0 1 0 12m-4-6-6-6 6-6"/></svg>復原</button></div>
 <div class="row layoutTools"><button id="fxNewPage" class="sub"><i data-i="plus"></i>新增一頁</button><div class="tip">點一下選音效，拖曳移動，拉右下角縮放。長按再拖到垃圾桶可清空單鍵。減少鍵數時，多出的音效會移到下一頁。</div></div>
 </div>
@@ -1574,7 +1778,7 @@ function initRotation(){
  const legacy=Array.isArray(S.playlistPins)?S.playlistPins:defaults
  const first=[...new Set([...legacy,...all.map(l=>l.key)])].filter(k=>all.some(l=>l.key===k&&l.songs.length))
  const saved=S.fixedPlaylists?legacy:first
- S.playlistPins=Array.from({length:4},(_,i)=>valid.has(saved[i])&&saved.indexOf(saved[i])===i?saved[i]:null)
+ S.playlistPins=Array.from({length:S.fixedPlaylists?Math.max(1,saved.length):Math.max(defaults.length,legacy.length)},(_,i)=>valid.has(saved[i])&&saved.indexOf(saved[i])===i?saved[i]:null)
  S.fixedPlaylists=true
  const reference=r&&playlistChoices().find(l=>l.key===r.key)
  // Restore the cursor in a rotation that previously skipped the quarantined track.
@@ -1772,7 +1976,7 @@ function drawRotation(){
  $('playlistHint').textContent=parked?(parked.reserved!=null?'預點第 '+(parked.reserved+1)+' 首':parked.autoReturn?'插播中':'輪播已停'):r?'下一首　'+(nextAudio()?.title||''):'長按可拖曳'
  $('playlistHint').title=$('playlistHint').textContent
  for(const b of tray.querySelectorAll('.playlistKey:not(.active) i'))b.innerHTML=icon('play',15)
- rotationLights()
+ arrangePlaylistTiles();rotationLights()
 }
 function rotationLights(){
  const r=S.rotation,b=$('playlistKeys').querySelector('.active')
@@ -1895,11 +2099,14 @@ function rotationQueue(){
 // Match the live pads: scroll freely unless the finger stays put through the hold.
 const padHoldMs=450,padMoveThreshold=10
 const playlistUndo=[]
+function rememberPins(){
+ playlistUndo.push(S.playlistPins.slice())
+ if(playlistUndo.length>30)playlistUndo.shift()
+}
 function placePlaylist(key,to){
  const pins=S.playlistPins,from=pins.indexOf(key)
- if(S.rotation||!key||from===to||to< -1||to>=4)return false
- playlistUndo.push(pins.slice())
- if(playlistUndo.length>30)playlistUndo.shift()
+ if(S.rotation||!key||from===to||!Number.isInteger(to)||to< -1||to>pins.length)return false
+ rememberPins()
  if(from!==-1)pins[from]=to===-1?null:pins[to]
  if(to!==-1)pins[to]=key
  save();drawRotation()
@@ -1946,7 +2153,9 @@ function bindListDrag(el,list,from,onDrop,desk=false){
    el.classList.add('lifting')
    lifted=suppress=true
    if(desk){
-    const rect=$('playlistKeys').getBoundingClientRect()
+    const rect=el.getBoundingClientRect()
+    document.body.append(zone)
+    zone.classList.add('floatingUnpin')
     zone.classList.toggle('above',rect.bottom+70>innerHeight)
     zone.hidden=false
    }else{
@@ -1983,7 +2192,7 @@ function bindListDrag(el,list,from,onDrop,desk=false){
    if(cancelListDrag!==clear)return
    clearTimeout(timer);lifted=false
    ghost?.remove();el.classList.remove('lifting');over?.classList.remove('dropOver')
-   if(desk)zone.hidden=true
+   if(desk){zone.hidden=true;zone.classList.remove('floatingUnpin');$('rotationStrip').append(zone)}
    else{$('listPanel')?.classList.remove('sorting');zone.classList.remove('removable')}
    el.onpointermove=el.onpointerup=el.onlostpointercapture=el.onpointercancel=null
    if(el.hasPointerCapture(id))el.releasePointerCapture(id)
@@ -2008,12 +2217,22 @@ function showPlaylists(edit=false,initial=-1){
  let slot=initial,picked=''
  if($('undoPlaylistDrop'))$('toast').hidden=true
  modal(edit?'排列常用歌單':'全部歌單',
-  '<section id="listPanel"><div class="row slotTop"><strong>常用歌單</strong><small class="flex" id="slotCount"></small><button id="listUndo" disabled>復原</button></div>'+
-  '<div id="listSlots"></div><div id="listRemove"><span id="listHelp" aria-live="polite"></span><span id="removeHint">放開移出常用，歌單仍會保留</span></div>'+
+  '<section id="listPanel"><div class="row slotTop"><strong>常用歌單</strong><small class="flex" id="slotCount"></small><button id="addSlot">＋ 加一格</button><button id="removeEmpty">收空格</button><button id="listUndo" disabled>復原</button></div>'+
+  '<div id="slotRows" class="tileControls"></div><div id="listSlots"></div><div id="listRemove"><span id="listHelp" aria-live="polite"></span><span id="removeHint">放開移出常用，歌單仍會保留</span></div>'+
   '<input id="playlistSearch" type="search" placeholder="搜尋歌單或歌名" aria-label="搜尋歌單或歌名"><div id="playlistList"></div></section>')
  const done=$('close')
  done.textContent='完成';done.className='doneLists';done.title='完成'
  const search=$('playlistSearch'),box=$('playlistList'),slots=$('listSlots')
+ tileControls($('slotRows'))
+ $('addSlot').onclick=()=>{
+  rememberPins();S.playlistPins.push(null);slot=S.playlistPins.length-1
+  picked='';save();drawRotation();paint();slots.scrollTop=slots.scrollHeight
+ }
+ $('removeEmpty').onclick=()=>{
+  rememberPins();S.playlistPins=S.playlistPins.filter(Boolean)
+  if(!S.playlistPins.length)S.playlistPins.push(null)
+  slot=-1;picked='';save();drawRotation();paint()
+ }
  function change(key,to){
   placePlaylist(key,to)
   slot=-1;picked='';paint()
@@ -2035,8 +2254,10 @@ function showPlaylists(edit=false,initial=-1){
  function paint(){
   const pins=S.playlistPins
   $('listUndo').disabled=!playlistUndo.length
-  $('slotCount').textContent=pins.filter(Boolean).length+' / 4'
-  $('listHelp').textContent=slot>=0?'點下方歌單放入第 '+(slot+1)+' 格':picked?'點上方格子放入「'+byKey.get(picked).name+'」':edit?'長按歌單再拖到常用格，也可輕點兩格交換':'點歌單播放，長按再拖曳可排入常用'
+  $('slotCount').textContent=pins.filter(Boolean).length+' / '+pins.length
+  $('removeEmpty').disabled=!pins.includes(null)||pins.length===1
+  $('slotRows').refreshTiles()
+  $('listHelp').textContent=slot>=0?'點下方歌單放入第 '+(slot+1)+' 格':picked?'點上方格子放入「'+byKey.get(picked).name+'」':edit?'按 ＋ 加入常用，長按拖曳或點兩格交換':'點歌單播放，長按再拖曳可排入常用'
   slots.replaceChildren()
   pins.forEach((key,i)=>{
    const l=byKey.get(key),cell=document.createElement('div')
@@ -2069,7 +2290,7 @@ function showPlaylists(edit=false,initial=-1){
    row.dataset.key=list.key
    row.innerHTML='<button class="listGrip" aria-label="長按拖曳 '+esc(list.name)+'">'+icon('grip',24)+'</button>'+
      '<button class="listLaunch"><span><b class="ellipsis">'+esc(list.name)+'</b><small class="ellipsis">'+list.kind+' · '+list.songs.length+' 首'+(list.skipped?' · 略過待換音源':'')+'　'+esc(list.songs.slice(0,3).map(id=>get(id).title).join('、'))+'</small></span></button>'+
-     '<button class="pinList" aria-pressed="'+(i>=0)+'" aria-label="'+(i>=0?'移出常用 ':'選擇位置 ')+esc(list.name)+'">'+(i>=0?pad(i+1):icon('plus',19))+'</button>'
+     '<button class="pinList" aria-pressed="'+(i>=0)+'" aria-label="'+(i>=0?'移出常用 ':'加入常用 ')+esc(list.name)+'">'+(i>=0?pad(i+1):icon('plus',19))+'</button>'
    const [grip,launch,pin]=row.children
    const select=edit||slot>=0||!!picked
    if(!select)launch.insertAdjacentHTML('afterbegin',icon('play',14))
@@ -2081,7 +2302,13 @@ function showPlaylists(edit=false,initial=-1){
     grip.onclick=()=>pickList(list)
     launch.onclick=()=>{if(select)return pickList(list);closeBox();startRotation(list)}
    }
-   pin.onclick=()=>i>=0&&slot===-1?change(list.key,-1):pickList(list)
+   pin.onclick=()=>{
+    if(slot!==-1)return change(list.key,slot)
+    if(i>=0)return change(list.key,-1)
+    const hole=S.playlistPins.indexOf(null)
+    change(list.key,hole<0?S.playlistPins.length:hole)
+    slots.scrollTop=slots.scrollHeight
+   }
    box.append(row)
   }
   if(!box.childElementCount)box.textContent='找不到符合的歌單'
@@ -2132,7 +2359,7 @@ function createLayout(fx){
  const node=id=>document.getElementById(fx?(id==='keys'?'sounds':'fx'+id[0].toUpperCase()+id.slice(1)):id)
  const state={
   get bank(){return fx?S.fxBank:S.bank},set bank(v){if(fx)S.fxBank=v;else S.bank=v},
-  get layouts(){return fx?(S.fxLayouts??={}):(S.layouts??={})},
+  get layouts(){const store=draftPads||S;return fx?(store.fxLayouts??={}):(store.layouts??={})},
   get banks(){return fx?S.fxBanks:S.banks},
   get page(){return fx?S.fxPage:page},set page(v){if(fx)S.fxPage=v;else page=v},
   get editing(){return fx?soundEdit:editMode}
@@ -2143,7 +2370,7 @@ function layout(){
  if(!Object.hasOwn(state.layouts,state.bank))state.layouts[state.bank]={count:fx?6:12,magnet:true,desktop:defaultView(),phone:defaultView()}
  return state.layouts[state.bank]
 }
-function phoneView(){const width=node('keys').getBoundingClientRect().width;return width>0?width<596:innerWidth<630}
+function phoneView(){const width=node('keysFrame').getBoundingClientRect().width;return width>0?width<596:innerWidth<630}
 function view(){return layout()[phoneView()?'phone':'desktop']}
 function visibleCount(){return Math.round(clamp(layout().count,1,256))}
 function copy(v){return JSON.parse(JSON.stringify(v))}
@@ -2194,15 +2421,21 @@ function changeCount(n){
  state.page=0;save();drawPads()
 }
 function geometry(){
- const el=node('keys'),gap=parseFloat(getComputedStyle(el).columnGap)||10,W=el.clientWidth
- const small=phoneView(),defaultCols=small?Math.max(1,Math.min(3,Math.floor(W/88))):6,max=small?Math.max(1,Math.min(5,Math.floor(W/75))):Math.min(12,Math.max(7,Math.floor(W/83)))
+ const el=node('keys'),frame=node('keysFrame'),available=frame.clientWidth
+ const small=phoneView(),defaultCols=small?Math.max(1,Math.min(3,Math.floor(available/88))):6
+ const max=Math.max(12,visibleCount(),view().columns||0)
  const columns=Math.round(clamp(view().columns||defaultCols,1,max)),pitch=unit/columns
+ const W=Math.max(available,columns*35)
+ el.style.width=W>available?W+'px':''
+ frame.classList.toggle('wideKeys',W>available)
+ const gap=Math.min(parseFloat(getComputedStyle(el).columnGap)||10,Math.max(3,Math.floor(W/columns*.12)))
  const scale=el.getBoundingClientRect().width/W||1
  const normal=(W*scale+gap)/defaultCols
  let baseH=small?Math.max(103,(normal-gap)/1.13):Math.max(106,(normal-gap)/1.05)
  if(!small&&innerWidth>970&&innerHeight<=870)baseH=clamp(innerHeight*.15,103,130)
  if(fx)baseH=small?84:(innerWidth>970&&innerHeight<=870?73:clamp(innerWidth*.072,78,104))
  let h=Math.max(78,Math.min(280,(baseH+gap)*(defaultCols/columns)**.82))
+ if(view().rowHeight)h=view().rowHeight+gap
  return {gap,max,columns,pitch,dx:(W+gap)/unit,dy:h/pitch,small}
 }
 function intersects(a,b){
@@ -2246,10 +2479,14 @@ function paintLayout(rects,g){
   Object.assign(b.style,{width:w+'px',height:h+'px',left:r.x*g.dx+'px',top:r.y*g.dy+'px'})
   b.classList.toggle('compact',w<104||h<100)
   b.classList.toggle('tiny',w<83||h<69)
+  b.classList.toggle('micro',w<61||h<55)
+  b.style.setProperty('--slot-w',w+'px')
+  b.style.setProperty('--slot-h',h+'px')
   b.classList.toggle('big',w>190&&h>146)
  }
 }
 function arrange(){
+ scheduleNameFit()
  if(!node('keys').clientWidth||!node('keys').childElementCount||gesture)return
  const el=node('keys'),g=geometry()
  el.classList.add('free')
@@ -2260,8 +2497,11 @@ function arrange(){
  node('layoutBar').hidden=!state.editing
  if(state.editing){
   if(document.activeElement!==node('numberKeys'))node('numberKeys').value=visibleCount()
-  node('bigger').max=g.max;node('bigger').value=g.max+1-g.columns
-  node('columns').textContent=g.columns+' 欄'
+  node('bigger').max=g.max;node('bigger').value=g.columns
+  node('columns').textContent=g.columns+' 個'
+  node('rowHeight').value=Math.round(g.dy*g.pitch-g.gap)
+  node('rowHeightValue').textContent=node('rowHeight').value
+  if(!node('fontOptions').hidden)syncFontControls(node('fontOptions'))
   node('magnet').classList.toggle('on',layout().magnet)
   node('magnet').setAttribute('aria-pressed',String(layout().magnet));node('magnetState').textContent=layout().magnet?'磁吸開':'磁吸關'
   node('undo').disabled=!undoStack.length;node('subtractKey').disabled=visibleCount()<=1
@@ -2315,8 +2555,8 @@ function attachDrag(b,idx,k){
    const grid=node('keys'),scale=grid.getBoundingClientRect().width/grid.clientWidth||1
    let dx=(ev.clientX-startX)/g.dx/scale,dy=(ev.clientY-startY)/g.dy/scale,z={...old}
    if(resizing){
-    z.w=clamp(magnet(old.x+old.w+dx,g,'x',near)-old.x,(68+g.gap)/g.dx,unit-old.x)
-    z.h=clamp(magnet(old.y+old.h+dy,g,'y',near)-old.y,(63+g.gap)/g.dy,Math.max(old.h,g.pitch*4))
+    z.w=clamp(magnet(old.x+old.w+dx,g,'x',near)-old.x,(Math.min(30,g.pitch*g.dx-g.gap)+g.gap)/g.dx,unit-old.x)
+    z.h=clamp(magnet(old.y+old.h+dy,g,'y',near)-old.y,(Math.min(40,g.pitch*g.dy-g.gap)+g.gap)/g.dy,Math.max(old.h,g.pitch*4))
    }else{
     z.x=clamp(magnet(old.x+dx,g,'x',near,z.w),0,unit-z.w)
     z.y=clamp(magnet(old.y+dy,g,'y',near,z.h),0,maxY)
@@ -2368,17 +2608,37 @@ function installLayout(){
  node('bigger').oninput=e=>{
   if(!sliding)snapshot()
   sliding=true
-  view().columns=+e.target.max+1-Number(e.target.value)
-  view().pages={};arrange()
+  view().columns=+e.target.value
+  view().pages[state.page]=[];arrange()
  }
  node('bigger').onchange=()=>{sliding=false;save()}
+ node('rowHeight').oninput=e=>{
+  if(!sliding)snapshot()
+  sliding=true;view().rowHeight=+e.target.value;arrange()
+ }
+ node('rowHeight').onchange=()=>{sliding=false;save()}
+ installPadFonts(fx)
  node('magnet').onclick=()=>{layout().magnet=!layout().magnet;save();arrange()}
  node('align').onclick=()=>{snapshot();view().pages[state.page]=[];save();arrange()}
  node('undo').onclick=undoLayout
  new ResizeObserver(()=>arrange()).observe(node('keysFrame'))
 }
 
-return {visibleCount,arrange,attachDrag,installLayout,clearSlot}
+function dimensions(){
+ const g=geometry()
+ return {columns:g.columns,max:g.max,height:Math.round(g.dy*g.pitch-g.gap)}
+}
+function adjustRows(field,value){
+ const target=view()
+ if(field==='height')target.rowHeight=value
+ else if(field==='columns'){
+  target.columns=value;target.pages[state.page]=[]
+ }else{
+  target.columns=0;delete target.rowHeight;target.pages[state.page]=[]
+ }
+ arrange()
+}
+return {visibleCount,arrange,attachDrag,installLayout,clearSlot,dimensions,adjustRows}
 }
 const musicLayout=createLayout(false),soundLayout=createLayout(true)
 const visibleCount=musicLayout.visibleCount
@@ -2491,7 +2751,7 @@ function drawPads(){
    b.className='pad';b.style.setProperty('--t',color[p?.color]||color[i%12])
    if(!t){b.classList.add('empty');b.innerHTML=icon('plus',22)+'<b>'+(fx?'選擇音效':'設定按鍵')+'</b>'}
    else{
-    b.dataset.id=t.id
+    b.customLook=p.look;b.dataset.id=t.id
     b.title=(p.label||t.title)+' · '+t.title+'　長按放開可編輯，拖到垃圾桶可清空此鍵'
     const detail=p.label===t.title?(cue(t).tag||t.artist||clock(t.dur)):t.title
     b.innerHTML=`<span class="symbol">${icon(p.symbol,29)}</span><span class="num" data-num="${pad(k+1)}"></span><b>${esc(p.label||t.title)}</b>${fx?'':`<span class="name">${esc(detail)}</span>`}`
@@ -2504,7 +2764,7 @@ function drawPads(){
    el.append(b)
   }
  }
- arrange();lights();cloudWarm()
+ arrange();applyLooks();lights();cloudWarm()
 }
 
 function moveSong(a,b){
@@ -2666,6 +2926,9 @@ function editPad(fx,k,draft){
  if(!t)return pick(fx,fx?'選擇音效 · 按鍵 '+pad(k+1):'選擇按鍵音檔',s=>editPad(fx,k,fx?soundPad(s,k):{...p,id:s.id,label:cue(s).tag||s.title}))
  let icons=[...symbols,...fxSymbols,'flag','fx','star']
  modal((fx?'音效鍵 ':'音樂鍵 ')+pad(k+1),`<div class="row"><strong class="flex ellipsis">${esc(t.title)}</strong><button class="sub" id="change">${fx?"更換音效":"更換音檔"}</button><button id="clip" class="sub">設定片段</button></div><label class="field">按鍵用途<input id="label" maxlength="30" value="${esc(p.label)}" placeholder="例如　謝謝禮物"></label>
+ <details id="singleStyle"><summary>單鍵字體與圖示　<small id="keyMode"></small></summary>
+ <div id="singleDemo" class="free"><div class="pad sample" id="sampleKey" data-id="preview"><span class="symbol"></span><b></b><span class="name"></span></div>
+ <div class="fontControls" id="singleFonts"></div></div></details>
  <div class="row wrap" id="palette">${color.map((v,i)=>`<button title="顏色 ${i+1}" style="--t:${v}" class="swatch"></button>`).join('')}</div><div class="row wrap" id="icons">${icons.map(s=>`<button class="chip" title="${s}">${icon(s,22)}</button>`).join('')}</div><button class="red" id="emptyPad">清除此鍵</button>`,'儲存按鍵',()=>{p.label=$('label').value.trim()||t.title;put(p)})
  function put(newPad){
   if(!fx&&!S.banks[S.bank])S.banks[S.bank]=bankPads()
@@ -2673,7 +2936,9 @@ function editPad(fx,k,draft){
   while(arr.length<=k)arr.push(null)
   arr[k]=newPad;save();drawPads();closeBox();if(newPad)warm(get(newPad.id))
  }
+ const updatePreview=singleKeyForm(p,fx,t)
  function mark(){
+  updatePreview()
   Array.from($('palette').children).forEach((b,i)=>{b.innerHTML=p.color===i?icon('ok'):'';b.onclick=()=>{p.color=i;mark()}})
   Array.from($('icons').children).forEach((b,i)=>{b.classList.toggle('on',icons[i]===p.symbol);b.onclick=()=>{p.symbol=icons[i];mark()}})
  }
@@ -3038,7 +3303,14 @@ function checkedDesk(packet){
  const pads=(a,fx)=>list(a).map(p=>{
   if(p===null)return null
   check(obj(p)&&str(p.label,1024)&&int(p.color,11)&&str(p.symbol)&&Object.hasOwn(paths,p.symbol))
-  return {id:resolve(p.id,fx),label:p.label,symbol:p.symbol,color:p.color}
+  const pad={id:resolve(p.id,fx),label:p.label,symbol:p.symbol,color:p.color}
+  if(p.look!==undefined){
+   check(obj(p.look))
+   const {font,icon,detail,fill}=p.look
+   check(int(font,96)&&font>=8&&int(icon,48)&&int(detail,32)&&isBool(fill))
+   pad.look={font,icon,detail,fill}
+  }
+  return pad
  })
  const banks=(all,fx)=>Object.fromEntries(entries(all).map(([key,a])=>{check(name(key));return [key,pads(a,fx)]}))
  const result={current:resolve(s.current,false),queue:songs(s.queue),bank:s.bank,banks:banks(s.banks,false),clips:{},savedLists:{}}
@@ -3063,8 +3335,25 @@ function checkedDesk(packet){
  Object.assign(result,{mix:s.mix,auto:s.auto,loop:s.loop})
  result.favorites=list(s.favorites).map(id=>{check(validID(id));return aliases.get(id)||id})
  if(s.playlistPins){
-  check(list(s.playlistPins,4).every(key=>key===null||str(key,350)))
+  check(Array.isArray(s.playlistPins)&&s.playlistPins.every(key=>key===null||str(key,350)))
   result.playlistPins=s.playlistPins;result.fixedPlaylists=!!s.fixedPlaylists
+ }
+ if(s.looks){
+  result.looks={}
+  for(const [key,v] of entries(s.looks)){
+   check(Object.hasOwn(partNames,key))
+   const next={}
+   for(const [field,value] of entries(v)){
+    if(field==='fill')check(isBool(value))
+    else{
+     check(Object.hasOwn(lookKeys,field))
+     const [min,max]=lookKeys[field]
+     check(int(value,max)&&value>=min)
+    }
+    next[field]=value
+   }
+   result.looks[key]=next
+  }
  }
  if(s.modules){
   check(obj(s.modules))
@@ -3090,8 +3379,9 @@ function checkedDesk(packet){
    const layout=layouts[k]={count:v.count,magnet:v.magnet}
    for(const mode of ['phone','desktop']){
     const a=v[mode]
-    check(obj(a)&&int(a.columns,12))
+    check(obj(a)&&int(a.columns,256))
     const view=layout[mode]={columns:a.columns,pages:{}}
+    if(a.rowHeight!==undefined){check(int(a.rowHeight,600)&&a.rowHeight>=40);view.rowHeight=a.rowHeight}
     for(const [i,rects] of entries(a.pages)){
      check(/^\d{1,6}$/.test(i))
      view.pages[i]=list(rects,256).map(b=>{
@@ -3196,7 +3486,7 @@ function reviewDesk(packet,undo=false){
   const state=JSON.parse(JSON.stringify(s))
   if($('usePhoneLayout')?.checked)for(const key of ['layouts','fxLayouts']){
    for(const [bank,l] of Object.entries(s[key]))if(fromPhone.includes(l)){
-    state[key][bank].desktop={columns:l.phone.columns||3,pages:l.phone.pages}
+    state[key][bank].desktop={...l.phone,columns:l.phone.columns||3}
    }
   }
   if(practiceMode){closeBox();S=state;render();note('已套用至練習台');return}
@@ -3282,14 +3572,15 @@ function initDeskTransfer(){
  incomingDesk()
 }
 
-// Width and horizontal position use fractions of a twelve-column surface. Height is in CSS pixels.
+// Fractional X and width keep the legacy 0..12 coordinate system. No rounding to columns.
+// Explicit Y and height use screen pixels. The most recently moved box gets its exact location.
 // Legacy desks have no height or y, so their panels still flow and grow with their content.
 const partNames={player:'播放器',rotation:'歌單輪播',music:'音樂鍵',effects:'音效鍵'}
 const moduleNarrow=matchMedia('(max-width:970px)')
 const moduleMode=()=>moduleNarrow.matches?'phone':'desktop'
 const defaultModules=()=>Object.keys(partNames).map(id=>({id,scale:100,span:12,x:0}))
 const partNode=id=>$(id+'Module')
-const partGap=8,partMinH=88,partMaxH=9999,partMaxY=30000
+const partGap=8,partMinH=64,partMaxH=9999,partMaxY=30000
 let moduleDraft=null,moduleHistory=[],cancelPartDrag=null,moduleEdits=null,selectedPart='rotation'
 const editState=()=>Object.values(moduleEdits).find(edit=>edit.parts===moduleDraft)
 const chosenPart=()=>moduleDraft.find(p=>p.id===selectedPart)
@@ -3336,6 +3627,7 @@ function packModules(){
   placed.push({x,y,right:x+span,bottom:y+h+partGap})
  }
  grid.style.height=Math.max(...placed.map(b=>b.bottom))+'px'
+ if(moduleDraft)showCoordinates()
 }
 function applyModules(){
  const grid=$('pads'),player=partNode('player'),editing=!!moduleDraft
@@ -3348,7 +3640,7 @@ function applyModules(){
  if(!custom&&player.parentElement===grid)$('desk').before(player)
  if(!custom)grid.style.height=''
  const m=moduleMetrics()
- for(const [i,part] of parts.entries()){
+ for(const part of parts){
   const el=partNode(part.id),body=el.querySelector('.partBody'),width=partWidth(part,m)
   const zoom=Math.min(width/106,part.scale/100*Math.min(1,Math.max(.68,width/196)))
   const height=part.height
@@ -3358,18 +3650,10 @@ function applyModules(){
   el.style.height=height?height+'px':''
   if(!custom){el.style.left='';el.style.top=''}
   body.style.zoom=custom?zoom:''
-  body.style.height=height?Math.floor((height-(editing?44:0))/zoom)+'px':''
+  body.style.height=height?Math.floor(height/zoom)+'px':''
   body.inert=editing
-  if(editing){
-   const h=el.querySelector('.partBar')
-   h.querySelector('output').textContent=part.scale+'%'
-   h.querySelector('[data-part="up"]').disabled=i===0
-   h.querySelector('[data-part="down"]').disabled=i===3
-   h.querySelector('[data-part="smaller"]').disabled=part.scale<=65
-   h.querySelector('[data-part="larger"]').disabled=part.scale>=135
-   el.querySelector('.partCorner').title='長按拖曳寬度與高度'
-  }
  }
+ applyLooks()
  if(openRotation())placeSongPanel()
  arrange()
  packModules()
@@ -3387,10 +3671,26 @@ function updateModuleTools(){
  if(document.activeElement!==$('partHeight'))$('partHeight').value=part.height||''
  $('partAuto').setAttribute('aria-pressed',String(!part.height))
  $('partScale').textContent=part.scale+'%'
- for(const b of document.querySelectorAll('#partColumns button')){
-  const n=Number(b.dataset.cols)
-  b.setAttribute('aria-pressed',String(moduleDraft.every(p=>p.span===12/n&&!p.x&&p.y===undefined)))
+ $('partMinus').disabled=part.scale<=65
+ $('partPlus').disabled=part.scale>=135
+ showCoordinates()
+ const fonts=$('partFonts')
+ if(fonts.dataset.owner!==part.id)fontControls(fonts,part.id)
+ else syncFontControls(fonts)
+ const tiles=$('partTiles')
+ tiles.hidden=part.id==='player'||!fonts.hidden
+ if(part.id!=='player'){
+  if(tiles.dataset.owner!==part.id)tileControls(tiles,part.id)
+  else tiles.refreshTiles()
  }
+}
+function showCoordinates(){
+ const el=partNode(selectedPart)
+ for(const [key,px] of [['X',el.offsetLeft],['Y',el.offsetTop]]){
+  const field=$('part'+key)
+  if(document.activeElement!==field)field.value=px
+ }
+ $('partX').max=Math.max(0,$('pads').clientWidth-el.offsetWidth)
 }
 function selectPart(id,scroll=false){
  selectedPart=id
@@ -3399,173 +3699,202 @@ function selectPart(id,scroll=false){
  if(scroll)partNode(id).scrollIntoView({block:'start'})
 }
 function rememberParts(){
- moduleHistory.push({parts:moduleDraft.map(p=>({...p})),selectedPart,snap:editState().snap})
+ moduleHistory.push({parts:moduleDraft.map(p=>({...p})),selectedPart,snap:editState().snap,looks:structuredClone(draftLooks),pads:structuredClone(draftPads)})
+ $('partUndo').disabled=false
  if(moduleHistory.length>30)moduleHistory.shift()
+}
+function pinPart(item){
+ // Fixed panels retain their authored coordinates. Only collisions are pushed out of the way.
+ moduleDraft.splice(moduleDraft.indexOf(item),1)
+ moduleDraft.unshift(item)
+}
+function resizePanelWidth(part,span,prior){
+ // A full-width stack beside the vertical playlist follows its right edge.
+ // Individually positioned neighbours are deliberately left alone.
+ const old=prior.find(p=>p.id===part.id)
+ if(part.id==='rotation'&&old.x===0){
+  const peers=prior.filter(p=>p.id!==part.id&&p.y===undefined&&
+   Math.abs(p.x-old.span)<.00001&&Math.abs(p.x+p.span-12)<.00001)
+  for(const p of peers){
+   const neighbor=moduleDraft.find(item=>item.id===p.id)
+   if(12-span>=moduleMetrics().min){neighbor.x=span;neighbor.span=12-span}
+   else{neighbor.x=0;neighbor.span=p.span}
+  }
+ }
+ part.span=span;fitPart(part)
 }
 function setDimension(dimension,value){
  if(!moduleDraft||cancelPartDrag)return
- const part=chosenPart()
- if(value===''&&dimension==='width'){updateModuleTools();return}
+ const part=chosenPart(),el=partNode(part.id)
+ if(value===''&&dimension!=='height'){updateModuleTools();return}
  rememberParts()
+ const px=Math.round(Number(value))
  if(dimension==='height'){
-  if(value===''||!Number(value))delete part.height
-  else part.height=clamp(Math.round(Number(value)),partMinH,partMaxH)
+  if(!px)delete part.height
+  else part.height=clamp(px,partMinH,partMaxH)
+ }else if(dimension==='width'){
+  resizePanelWidth(part,pixelsToSpan(px),moduleHistory.at(-1).parts)
  }else{
-  const px=Math.round(Number(value)),pitch=moduleMetrics().pitch
-  part.span=pixelsToSpan(px)
-  const columns=Math.round(part.span)
-  if(columns>0&&Math.abs(columns*pitch-partGap-px)<1.01)part.span=columns
-  fitPart(part)
+  part.x=(dimension==='x'?px:el.offsetLeft)/moduleMetrics().pitch
+  part.y=clamp(dimension==='y'?px:el.offsetTop,0,partMaxY)
+  fitPart(part);pinPart(part)
  }
  applyModules()
 }
-function applyPreset(n){
+function verticalList(){
  if(cancelPartDrag)return
  rememberParts()
- if(n){
-  for(const p of moduleDraft){p.span=12/n;p.x=0;delete p.y}
- }else{
-  const byId=Object.fromEntries(moduleDraft.map(p=>[p.id,p]))
-  const span=clamp(Math.round(185/moduleMetrics().pitch),2,5)
-  const preset=[byId.player,byId.rotation,byId.music,byId.effects]
-  for(const [i,p] of preset.entries()){
-   delete p.y
-   p.span=[12,span,12-span,12-span][i];p.x=i>1?span:0
-  }
-  byId.rotation.height=byId.rotation.height||820
-  selectedPart='rotation'
-  moduleDraft.splice(0,4,...preset)
+ const byId=Object.fromEntries(moduleDraft.map(p=>[p.id,p]))
+ const span=Math.min(pixelsToSpan(185),5)
+ const preset=[byId.player,byId.rotation,byId.music,byId.effects]
+ for(const [i,p] of preset.entries()){
+  delete p.y
+  p.span=[12,span,12-span,12-span][i];p.x=i>1?span:0
  }
- applyModules()
- if(!n)selectPart('rotation',true)
+ byId.rotation.height=byId.rotation.height||820
+ selectedPart='rotation'
+ draftLooks.rotation={...draftLooks.rotation,[listWidthKey()]:1}
+ moduleDraft.splice(0,4,...preset)
+ applyModules();selectPart('rotation',true)
 }
-function adjustPart(id,action){
+function zoomSelected(delta){
  if(!moduleDraft||cancelPartDrag)return
- selectPart(id);rememberParts()
- const i=moduleDraft.findIndex(x=>x.id===id),part=moduleDraft[i]
- if(action==='up'||action==='down'){
-  const j=i+(action==='up'?-1:1),other=moduleDraft[j]
-  if(!other)return
-  for(const item of [part,other]){delete item.y;item.x=0}
-  moduleDraft.splice(j,0,...moduleDraft.splice(i,1))
- }else part.scale=clamp(part.scale+(action==='larger'?5:-5),65,135)
+ rememberParts()
+ const part=chosenPart()
+ part.scale=clamp(part.scale+delta,65,135)
  applyModules()
- if(action==='up'||action==='down')partNode(id).scrollIntoView({block:'nearest'})
 }
 function partControls(id){
  const el=partNode(id),name=partNames[id]
  const bar=document.createElement('div')
  bar.className='partBar'
- bar.innerHTML=`<button class="partGrip" aria-label="長按移動${name}">${icon('grip',18)}${name}</button>
-  <button data-part="up" aria-label="上移${name}">${icon('up',16)}</button>
-  <button data-part="down" aria-label="下移${name}">${icon('down',16)}</button>
-  <button data-part="smaller" aria-label="縮小${name}">${icon('minus',16)}</button><output></output>
-  <button data-part="larger" aria-label="放大${name}">${icon('plus',16)}</button>`
+ bar.innerHTML=`<button class="partGrip" aria-label="長按移動${name}"></button>`
  const corner=document.createElement('button')
- corner.className='partCorner';corner.setAttribute('aria-label','長按縮放'+name)
+ corner.className='partCorner';corner.setAttribute('aria-label','拖曳縮放'+name)
  corner.innerHTML='<svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 16L16 4M10 16l6-6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>'
  el.prepend(bar);el.append(corner)
- for(const button of bar.querySelectorAll('[data-part]'))button.onclick=()=>adjustPart(id,button.dataset.part)
- const grip=bar.querySelector('.partGrip')
- grip.onclick=()=>{if(moduleDraft)selectPart(id)}
- bindPartDrag(grip,id,false)
- bindPartDrag(corner,id,true)
+ el.addEventListener('click',()=>{if(moduleDraft)selectPart(id)})
+ // A short tap selects anywhere inside an unlocked panel. During normal playback, allow
+ // a deliberate long press only on non-interactive backgrounds, never on pads or sliders.
+ el.addEventListener('pointerdown',e=>{
+  if(moduleDraft||tab!=='desk'||editMode||soundEdit||!e.isPrimary||e.button!==0||
+     e.target.closest('button,input,select,label,a,.rail,.fader,[contenteditable]'))return
+  const x=e.clientX,y=e.clientY
+  function cancel(){clearTimeout(timer);for(const k of events)window.removeEventListener(k,track,true)}
+  function track(ev){
+   if(ev.pointerId===e.pointerId&&(ev.type!=='pointermove'||Math.hypot(ev.clientX-x,ev.clientY-y)>padMoveThreshold))cancel()
+  }
+  const events=['pointermove','pointerup','pointercancel']
+  const timer=setTimeout(()=>{
+   cancel()
+   if(tab==='desk'&&!moduleDraft&&!document.hidden&&!$('modal').open){
+    selectedPart=id;openModules();selectPart(id,true)
+   }
+  },550)
+  for(const k of events)window.addEventListener(k,track,true)
+ })
+ for(const [axis,text] of [['x','寬度'],['y','高度']]){
+  const handle=document.createElement('button')
+  handle.type='button';handle.className='partEdge edge'+axis
+  handle.dataset.axis=axis;handle.setAttribute('aria-label','拖曳調整'+name+text)
+  el.append(handle)
+ }
+ bindPartDrag(el,id)
 }
-// Snap in screen pixels so the attraction zone stays small at every zoom and viewport.
+// Align actual edges or midpoints, never an invisible set of columns.
 function partSnap(value,points){
  if(!editState().snap)return value
- let result=value,distance=8
+ let result=value,distance=6
  for(const p of points)if(Math.abs(value-p)<distance){result=p;distance=Math.abs(value-p)}
  return result
 }
-function bindPartDrag(handle,id,resizing){
- const el=partNode(id)
+function bindPartDrag(el,id){
  let dragging=false
- handle.oncontextmenu=e=>e.preventDefault()
- handle.addEventListener('touchmove',e=>{if(dragging&&e.cancelable)e.preventDefault()},{passive:false})
- handle.onpointerdown=e=>{
+ el.addEventListener('contextmenu',e=>{if(moduleDraft)e.preventDefault()})
+ el.addEventListener('touchmove',e=>{if(dragging&&e.cancelable)e.preventDefault()},{passive:false})
+ el.onpointerdown=e=>{
   if(!moduleDraft||cancelPartDrag||!e.isPrimary||e.button!==0)return
-  const i=moduleDraft.findIndex(x=>x.id===id),part=moduleDraft[i]
-  const grid=$('pads'),{pitch,width}=moduleMetrics(),x0=e.clientX,y0=e.clientY,sy=scrollY
+  const handle=e.target.closest('.partCorner,.partEdge'),axis=handle?.dataset.axis
+  selectPart(id)
+  const part=chosenPart(),{pitch,width,min}=moduleMetrics(),x0=e.clientX,y0=e.clientY,sy=scrollY
   const start={x:el.offsetLeft,y:el.offsetTop,w:el.offsetWidth,h:el.offsetHeight}
   const neighbors=moduleDraft.map(p=>partNode(p.id)).filter(n=>n!==el)
-  const vertical=Array.from({length:13},(_,j)=>j*pitch),horizontal=[0]
+  const lefts=[0,width-start.w,(width-start.w)/2],tops=[0],rights=[width],bottoms=[]
   for(const n of neighbors){
-   vertical.push(n.offsetLeft,n.offsetLeft+n.offsetWidth+partGap)
-   horizontal.push(n.offsetTop,n.offsetTop+n.offsetHeight+partGap)
+   const l=n.offsetLeft,r=l+n.offsetWidth,t=n.offsetTop,b=t+n.offsetHeight
+   lefts.push(l,r+partGap,r-start.w,l-partGap-start.w,(l+r-start.w)/2)
+   tops.push(t,b+partGap,b-start.h,t-partGap-start.h,(t+b-start.h)/2)
+   rights.push(l-partGap,r,start.x+n.offsetWidth)
+   bottoms.push(t-partGap,b,start.y+n.offsetHeight)
   }
-  let x=x0,y=y0,frame=0,ghost=null,result=null,target=i,marker=null
-  const timer=setTimeout(()=>{
-   selectPart(id)
+  // Snapshot once. Moving a box must not make its own neighbours move its snap targets.
+  const snapshot=moduleDraft.map(p=>({...p}))
+  let x=x0,y=y0,frame=0,ghost=null,moved=false,timer
+  const startDrag=()=>{
    dragging=true
-   ghost=document.createElement('div');ghost.className='partGhost';document.body.append(ghost)
-   marker=document.createElement('div');marker.className='partOutline';grid.append(marker)
+   ghost=document.createElement('div');ghost.className='partGhost';document.body.appendChild(ghost)
    el.classList.add('partMoving')
    draw()
-  },padHoldMs)
-  if(!practiceMode)handle.setPointerCapture(e.pointerId)
+  }
+  timer=setTimeout(startDrag,padHoldMs)
+  if(!practiceMode)el.setPointerCapture(e.pointerId)
   function draw(){
-   const dx=x-x0,dy=y-y0+scrollY-sy
+   const dx=Math.round(x-x0),dy=Math.round(y-y0+scrollY-sy)
    let {x:left,y:top,w,h}=start
-   const sx=vertical.map(a=>a-start.x-partGap),sh=horizontal.map(a=>a-start.y-partGap)
-   if(resizing){
-    if(Math.abs(dx)>3)w=clamp(partSnap(w+dx,sx),Math.round(moduleMetrics().min*pitch-partGap),width)
-    if(Math.abs(dy)>3)h=Math.round(clamp(partSnap(h+dy,sh),partMinH,partMaxH))
-    left=Math.min(left,width-w)
+   if(handle){
+    if(axis!=='y'&&dx)w=clamp(partSnap(start.x+w+dx,rights)-start.x,Math.round(min*pitch-partGap),width-start.x)
+    if(axis!=='x'&&dy)h=Math.round(clamp(partSnap(start.y+h+dy,bottoms)-start.y,partMinH,partMaxH))
    }else{
-    left=clamp(partSnap(left+dx,vertical.concat(vertical.map(a=>a-w-partGap))),0,width-w)
-    top=Math.round(clamp(partSnap(top+dy,horizontal.concat(horizontal.map(a=>a-h-partGap))),0,partMaxY))
-    const hit=document.elementFromPoint(x,y)?.closest('.deskPart')
-    target=hit?moduleDraft.findIndex(p=>partNode(p.id)===hit):i
-    if(target<0)target=i
-    for(const n of neighbors)n.classList.toggle('partTarget',target!==i&&n===hit)
+    if(dx)left=Math.round(clamp(partSnap(left+dx,lefts),0,width-w))
+    if(dy)top=Math.round(clamp(partSnap(top+dy,tops),0,partMaxY))
    }
-   const span=Math.abs(w-start.w)<.01?part.span:pixelsToSpan(w)
-   result={...part,span}
-   if(resizing){
-    if(h!==start.h)result.height=h
-    fitPart(result)
-   }else{
-    result.x=left/pitch;result.y=top;fitPart(result)
+   if(moved){
+    Object.assign(part,snapshot.find(p=>p.id===id))
+    part.x=left/pitch;part.y=top
+    if(handle&&axis!=='y')resizePanelWidth(part,w!==start.w?pixelsToSpan(w):part.span,snapshot)
+    if(h!==start.h)part.height=h
+    fitPart(part)
+    pinPart(part)
+    if(handle)applyModules()
+    else packModules()
    }
-   Object.assign(marker.style,{left:left+'px',top:top+'px',width:w+'px',height:h+'px'})
-   ghost.textContent=partNames[id]+'　'+(resizing?Math.round(w)+' × '+h:target!==i?'移到第 '+(target+1)+' 格':'左 '+Math.round(left)+'　上 '+top)
+   ghost.textContent=partNames[id]+'　'+(handle?Math.round(w)+' × '+h:'左 '+left+'　上 '+top)
    ghost.style.left=clamp(x-ghost.offsetWidth/2,5,innerWidth-ghost.offsetWidth-5)+'px'
    ghost.style.top=Math.max(8,y-65)+'px'
   }
   function scroll(){
-   if(!dragging)return
-   const line=$('moduleEditor').getBoundingClientRect().bottom
-   const delta=y<line+20?-9:y>innerHeight-44?10:0
-   if(delta){window.scrollBy(0,delta);draw()}
-   frame=requestAnimationFrame(scroll)
+   frame=0
+   if(!dragging||!moved)return
+   const line=Math.max(0,$('moduleEditor').getBoundingClientRect().bottom)
+   const delta=y<line+14?-7:y>innerHeight-28?8:0
+   if(delta){window.scrollBy(0,delta);draw();frame=requestAnimationFrame(scroll)}
   }
   function done(ok){
    clearTimeout(timer);cancelAnimationFrame(frame)
-   handle.onpointermove=handle.onpointerup=handle.onpointercancel=handle.onlostpointercapture=null
+   el.onpointermove=el.onpointerup=el.onpointercancel=el.onlostpointercapture=null
    cancelPartDrag=null;dragging=false
    if(!ghost)return
-   ghost.remove();marker.remove();el.classList.remove('partMoving')
-   for(const node of neighbors)node.classList.remove('partTarget')
-   if(ok&&result&&Math.hypot(x-x0,y-y0+scrollY-sy)>5){
+   ghost.remove();el.classList.remove('partMoving')
+   const result=ok&&moved?moduleDraft.slice():null
+   moduleDraft.splice(0,4,...snapshot)
+   if(result){
     rememberParts()
-    if(!resizing&&target!==i){
-     const other=moduleDraft[target]
-     part.x=other.x;delete part.y;delete other.y;fitPart(part)
-     moduleDraft.splice(target,0,...moduleDraft.splice(i,1))
-    }else Object.assign(part,result)
+    moduleDraft.splice(0,4,...result)
    }
    applyModules()
   }
   cancelPartDrag=()=>done(false)
-  handle.onpointermove=ev=>{
+  el.onpointermove=ev=>{
    if(ev.pointerId!==e.pointerId)return
    x=ev.clientX;y=ev.clientY
-   if(!dragging){if(Math.hypot(x-x0,y-y0)>padMoveThreshold)done(false);return}
-   if(!frame)frame=requestAnimationFrame(scroll)
+   const distance=Math.hypot(x-x0,y-y0)
+   if(!dragging&&handle&&distance>=3){clearTimeout(timer);startDrag()}
+   if(!dragging){if(distance>padMoveThreshold)done(false);return}
+   if(distance>=1)moved=true
    draw()
+   if(!frame)frame=requestAnimationFrame(scroll)
   }
-  handle.onpointerup=handle.onpointercancel=handle.onlostpointercapture=ev=>{
+  el.onpointerup=el.onpointercancel=el.onlostpointercapture=ev=>{
    if(ev.pointerId===e.pointerId)done(ev.type==='pointerup')
   }
  }
@@ -3581,6 +3910,9 @@ function openModules(){
  cancelListDrag?.();cancelPadGesture?.()
  if(editMode||soundEdit){editMode=soundEdit=false;drawPads()}
  moduleEdits={};loadModuleDraft()
+ draftLooks=structuredClone(S.looks||{})
+ draftPads=structuredClone({layouts:S.layouts||{},fxLayouts:S.fxLayouts||{}})
+ toggleTypography(false)
  document.body.classList.add('editingDesk')
  document.querySelector('header').inert=true
  $('songPanel').inert=true
@@ -3592,7 +3924,7 @@ function closeModules(commit){
  if(!moduleDraft)return
  cancelPartDrag?.()
  if(commit){
-  S.modules??={};S.moduleSnap??={}
+  Object.assign(S,draftPads);S.looks=draftLooks;S.modules??={};S.moduleSnap??={}
   for(const [mode,edit] of Object.entries(moduleEdits)){
    S.moduleSnap[mode]=edit.snap
    if(JSON.stringify(edit.parts)===JSON.stringify(defaultModules()))delete S.modules[mode]
@@ -3600,7 +3932,7 @@ function closeModules(commit){
   }
   save()
  }
- moduleDraft=null;moduleHistory=[];moduleEdits=null
+ draftPads=null;draftLooks=null;moduleDraft=null;moduleHistory=[];moduleEdits=null
  $('moduleEditor').hidden=true
  document.body.classList.remove('editingDesk')
  document.querySelector('header').inert=false
@@ -3609,29 +3941,40 @@ function closeModules(commit){
  window.scrollTo(0,0)
  if(commit)note('已儲存版面，區塊已鎖定',1500)
 }
+function toggleTypography(show){
+ $('partFonts').hidden=!show
+ $('partPosition').hidden=show
+ const controls=show?$('partPresetsBar'):$('partHintRow')
+ controls.append($('partStop'))
+ $('partFontTab').setAttribute('aria-pressed',String(show))
+ $('partPositionTab').setAttribute('aria-pressed',String(!show))
+ $('partTiles').hidden=show||selectedPart==='player'
+}
 function installModules(){
  $('arrangeDesk').onclick=openModules
- $('moduleEditor').innerHTML=`<div class="moduleHead row"><strong>編排版面</strong>
- <button id="partUndo">復原</button><button id="partReset">預設</button><button id="partCancel">取消</button><button id="partDone" class="primary">完成</button></div>
- <div class="row partPresets"><div id="partColumns" role="group" aria-label="每排區塊數">${[1,2,3,4].map(n=>'<button data-cols="'+n+'">'+n+' 欄</button>').join('')}</div><button id="partTall">直式歌單</button><button id="partMagnet"></button></div>
- <div class="row partDimensions">
+ $('moduleEditor').innerHTML=`<div class="moduleHead row">
  <select aria-label="選取區塊" id="partSelect">${Object.entries(partNames).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')}</select>
- <label>寬<input id="partWidth" aria-label="區塊寬度（像素）" type="number" inputmode="numeric"></label>
- <label>高<input id="partHeight" aria-label="區塊高度（像素）" type="number" min="88" max="9999" inputmode="numeric" placeholder="自動"></label>
+ <button id="partUndo">復原</button><button id="partReset">預設</button><button id="partCancel">取消</button><button id="partDone" class="primary">完成</button></div>
+ <div class="row partPresets" id="partPresetsBar"><button id="partPositionTab">位置大小</button><button id="partFontTab">字體圖示</button><button id="partTall">直式歌單</button><button id="partMagnet"></button></div>
+ <div id="partPosition"><div class="row partDimensions">
+ ${[['X','左','水平位置'],['Y','上','垂直位置'],['Width','寬','區塊寬度'],['Height','高','區塊高度']].map(([key,label,title])=>'<label>'+label+'<input id="part'+key+'" aria-label="'+title+'（像素）" type="number" inputmode="numeric" min="0" placeholder="自動"></label>').join('')}
  <button id="partAuto" title="恢復自動高度">自動高</button>
- </div>
- <div class="row partHint"><div class="partZoom"><button id="partMinus" aria-label="縮小區塊內容">−</button><output id="partScale"></output><button id="partPlus" aria-label="放大區塊內容">＋</button></div>
- <p>長按標題移動，長按右下角調寬高</p><button id="partStop">全停</button></div>`
+ </div><div class="row partHint" id="partHintRow"><div class="partZoom"><button id="partMinus" aria-label="縮小區塊內容">−</button><output id="partScale"></output><button id="partPlus" aria-label="放大區塊內容">＋</button></div>
+ <p>點框選取，長按移動，拉邊或角調大小</p><button id="partStop">全停</button></div></div>
+ <div id="partFonts" class="fontControls" hidden></div><div id="partTiles" class="tileControls" hidden></div>`
+ tileControls($('partTiles'))
+ $('partHeight').min=partMinH;$('partHeight').max=partMaxH;$('partY').max=partMaxY
+ $('partFontTab').onclick=()=>toggleTypography(true)
+ $('partPositionTab').onclick=()=>toggleTypography(false)
  const observer=new ResizeObserver(packModules)
  for(const id of Object.keys(partNames)){partControls(id);observer.observe(partNode(id))}
- for(const b of document.querySelectorAll('#partColumns button'))b.onclick=()=>applyPreset(Number(b.dataset.cols))
- $('partTall').onclick=()=>applyPreset(0)
+ $('partTall').onclick=()=>{toggleTypography(false);verticalList()}
  $('partSelect').onchange=e=>selectPart(e.target.value,true)
  $('partMagnet').onclick=()=>{rememberParts();editState().snap=!editState().snap;updateModuleTools()}
  $('partAuto').onclick=()=>setDimension('height','')
- $('partMinus').onclick=()=>adjustPart(selectedPart,'smaller')
- $('partPlus').onclick=()=>adjustPart(selectedPart,'larger')
- for(const key of ['Width','Height']){
+ $('partMinus').onclick=()=>zoomSelected(-5)
+ $('partPlus').onclick=()=>zoomSelected(5)
+ for(const key of ['Width','Height','X','Y']){
   const el=$('part'+key)
   el.onchange=()=>setDimension(key.toLowerCase(),el.value)
   el.onblur=()=>{if(moduleDraft)updateModuleTools()}
@@ -3643,10 +3986,10 @@ function installModules(){
  $('partUndo').onclick=()=>{
   if(!moduleHistory.length||cancelPartDrag)return
   const prior=moduleHistory.pop()
-  selectedPart=prior.selectedPart;editState().snap=prior.snap
+  selectedPart=prior.selectedPart;editState().snap=prior.snap;draftLooks=prior.looks;draftPads=prior.pads
   moduleDraft.splice(0,4,...prior.parts);applyModules()
  }
- $('partReset').onclick=()=>{if(!cancelPartDrag){rememberParts();editState().snap=true;moduleDraft.splice(0,4,...defaultModules());applyModules()}}
+ $('partReset').onclick=()=>{if(!cancelPartDrag){rememberParts();draftLooks={};editState().snap=true;moduleDraft.splice(0,4,...defaultModules());applyModules()}}
  moduleNarrow.addEventListener('change',()=>{
   if(moduleDraft){
    cancelPartDrag?.();loadModuleDraft()
@@ -3659,6 +4002,222 @@ function installModules(){
  applyModules()
 }
 
+// Text styling never changes the boxes saved in a pad layout.
+let draftLooks=null,draftPads=null,fitRequest=0
+const lookKeys={font:[8,96],icon:[0,148],detail:[0,32],tileHeight:[38,400],phoneAcross:[0,Number.MAX_SAFE_INTEGER],desktopAcross:[0,Number.MAX_SAFE_INTEGER]}
+const looks=()=>draftLooks||S.looks||{}
+const lookOf=id=>looks()[id]||{}
+const listWidthKey=()=>moduleMode()+'Across'
+function baseAppearance(id){
+ return {font:({music:18,effects:16,rotation:15,player:24})[id],detail:12,icon:id==='player'?54:18,fill:false}
+}
+function writeLook(id,change){
+ const store=draftLooks||(S.looks??={})
+ if(change===null)delete store[id]
+ else{
+  const merged={...store[id],...change}
+  for(const k in merged)if(merged[k]===undefined)delete merged[k]
+  store[id]=merged
+ }
+ applyLooks()
+ if(!draftLooks)save()
+}
+function fontControls(host,id,local){
+ const change=local?local.set:patch=>writeLook(id,patch)
+ host.readStyle=local?local.get:()=>fontValues(id)
+ const label=id==='player'?'歌名字級':id==='rotation'?'歌單字級':'名稱字級'
+ const range=(key,name,min,max)=>'<label class="fontRange">'+name+'<input aria-label="'+partNames[id]+name+'" type="range" data-look="'+key+'" min="'+min+'" max="'+max+'"><output></output></label>'
+ host.innerHTML=range('font',label,8,96)+range('icon',id==='player'?'封面':'圖示',0,id==='player'?148:48)+
+  (id==='effects'?'':range('detail',id==='player'?'段落':'小字',0,32))+
+  '<div class="lookButtons"><button data-fill>文字填滿</button><button data-original>原樣</button></div>'
+ host.dataset.owner=id
+ if(local)host.querySelector('[data-original]').textContent='跟隨整組'
+ for(const input of host.querySelectorAll('input')){
+  let moving=false
+  input.oninput=()=>{
+   if(!moving&&draftLooks)rememberParts()
+   moving=true
+   const key=input.dataset.look
+   change({[key]:+input.value,...key==='font'?{fill:false}:{}})
+   syncFontControls(host)
+  }
+  input.onchange=()=>{moving=false}
+ }
+ host.querySelector('[data-fill]').onclick=()=>{
+  if(draftLooks)rememberParts()
+  change({fill:!host.readStyle().fill});syncFontControls(host)
+ }
+ host.querySelector('[data-original]').onclick=()=>{
+  if(draftLooks)rememberParts()
+  change(local?null:{font:undefined,icon:undefined,detail:undefined,fill:undefined})
+  syncFontControls(host)
+ }
+ syncFontControls(host)
+}
+function fontValues(id){
+ const prefs=lookOf(id)
+ return {...baseAppearance(id),...prefs.fill?{icon:0,detail:0}:{},...prefs}
+}
+function syncFontControls(host){
+ const values=host.readStyle()
+ for(const input of host.querySelectorAll('input')){
+  const key=input.dataset.look
+  input.value=values[key]
+  input.title=key==='font'?'字級上限，長名稱自動縮小以符合按鍵範圍':'拉到 0 可隱藏'
+  input.nextElementSibling.textContent=key==='font'&&values.fill?'填滿':values[key]||'隱藏'
+ }
+ host.querySelector('[data-fill]').setAttribute('aria-pressed',String(values.fill))
+}
+function styleName(el,v,enabled){
+ el.classList.toggle('textDeck',!!enabled)
+ el.classList.toggle('noSymbol',!v.icon)
+ el.classList.toggle('noDetail',!v.detail)
+ el.style.setProperty('--label-limit',(v.fill?200:v.font)+'px')
+ el.style.setProperty('--symbol-size',v.icon+'px')
+ el.style.setProperty('--sub-size',v.detail+'px')
+ if(!enabled)for(const b of el.querySelectorAll('[data-sized-name]')){
+  b.style.removeProperty('font-size');b.removeAttribute('data-sized-name')
+ }
+}
+function applyLooks(){
+ for(const id of Object.keys(partNames)){
+  const el=partNode(id),v=fontValues(id),prefs=lookOf(id)
+  const enabled=prefs.fill||['font','icon','detail'].some(k=>prefs[k]!=null)
+  if(id==='music'||id==='effects'){
+   for(const key of el.querySelectorAll('.pad[data-id]'))styleName(key,key.customLook||v,key.customLook||enabled)
+  }else styleName(el,v,enabled)
+ }
+ const panel=$('songPanel'),rot=partNode('rotation')
+ panel.classList.toggle('sizedList',rot.classList.contains('textDeck'))
+ const rv=fontValues('rotation')
+ panel.style.setProperty('--list-font',Math.min(38,rv.fill?32:rv.font)+'px')
+ panel.style.setProperty('--list-small',rv.detail+'px')
+ arrangePlaylistTiles()
+}
+function singleKeyForm(p,fx,t){
+ const id=fx?'effects':'music',host=$('singleFonts'),demo=$('sampleKey')
+ function update(){
+  if(!demo.isConnected)return
+  const v=p.look||fontValues(id)
+  $('keyMode').textContent=p.look?'獨立設定':'跟隨整組'
+  demo.style.setProperty('--t',color[p.color])
+  demo.querySelector('b').textContent=$('label').value.trim()||t.title
+  demo.querySelector('.symbol').innerHTML=icon(p.symbol,24)
+  demo.querySelector('.name').textContent=fx?'':t.title
+  styleName(demo,v,true)
+  scheduleNameFit()
+ }
+ fontControls(host,id,{
+  get:()=>p.look||fontValues(id),
+  set:patch=>{
+   if(patch){
+    const {font,icon,detail,fill}=p.look||fontValues(id)
+    p.look={font,icon,detail,fill,...patch}
+    if(patch.fill){p.look.icon=0;p.look.detail=0}
+   }else delete p.look
+   update()
+  }
+ })
+ $('label').oninput=update
+ $('singleStyle').ontoggle=update
+ return update
+}
+function scheduleNameFit(){
+ if(!fitRequest)fitRequest=requestAnimationFrame(fitLabels)
+}
+// Measure the actual rendered typeface, including custom names, Latin titles and CJK wrapping.
+// Batch each binary-search pass so dragging one slider doesn't reflow once per key.
+function fitLabels(){
+ fitRequest=0
+ const targets=[]
+ for(const el of document.querySelectorAll('.pad.textDeck b,#rotationModule.textDeck .playlistKey b,#playerModule.textDeck #title')){
+  if(!el.clientWidth||!el.clientHeight)continue
+  const max=parseInt(el.closest('.textDeck').style.getPropertyValue('--label-limit'),10)||16
+  const key=[max,el.clientWidth,el.clientHeight,el.textContent].join('/')
+  if(el.dataset.sizedName===key)continue
+  el.dataset.sizedName=key
+  targets.push({el,lo:6,hi:max,n:max})
+ }
+ let work=targets
+ while(work.length){
+  for(const a of work)a.el.style.fontSize=a.n+'px'
+  work=work.filter(a=>{
+   const fits=a.el.scrollHeight<=a.el.clientHeight+1&&a.el.scrollWidth<=a.el.clientWidth+1
+   if(fits)a.lo=a.n
+   else a.hi=a.n-1
+   a.n=Math.ceil((a.lo+a.hi)/2)
+   return a.hi>a.lo
+  })
+ }
+ for(const a of targets)a.el.style.fontSize=a.lo+'px'
+}
+function installPadFonts(fx){
+ const id=fx?'effects':'music',button=$(fx?'fxFontToggle':'fontToggle'),host=$(fx?'fxFontOptions':'fontOptions')
+ button.onclick=()=>{
+  host.hidden=!host.hidden
+  button.setAttribute('aria-expanded',String(!host.hidden))
+  if(!host.hidden)fontControls(host,id)
+ }
+}
+function listAcross(){
+ const tray=$('playlistKeys'),pref=lookOf('rotation')[listWidthKey()]
+ return pref||Math.min(S.playlistPins.length,tray.clientWidth<245?1:tray.clientWidth<520?2:4)
+}
+function arrangePlaylistTiles(){
+ const strip=$('rotationStrip'),tray=$('playlistKeys'),prefs=lookOf('rotation')
+ const cols=prefs[listWidthKey()]||0
+ strip.classList.toggle('tileGrid',!!cols||!!prefs.tileHeight||S.playlistPins.length>4||partNode('rotation').classList.contains('textDeck'))
+ if(cols)tray.style.setProperty('--across',Math.min(S.playlistPins.length,cols))
+ else tray.style.removeProperty('--across')
+ if(prefs.tileHeight)tray.style.setProperty('--tile-height',prefs.tileHeight+'px')
+ else tray.style.removeProperty('--tile-height')
+ scheduleNameFit()
+}
+function tileControls(host,id='rotation'){
+ host.dataset.owner=id
+ const bank=id==='music'?musicLayout:id==='effects'?soundLayout:null
+ host.innerHTML='<label class="tileRange">每排<input type="range" aria-label="每排歌單數" min="1"><output></output></label><label class="tileRange">鍵高<input type="range" aria-label="歌單按鍵高度" min="38" max="400"><output></output></label><button class="autoTiles">自動</button>'
+ const [across,height]=host.querySelectorAll('input')
+ if(bank){
+  across.setAttribute('aria-label','每排'+partNames[id]+'數')
+  height.setAttribute('aria-label',partNames[id]+'高度')
+  height.min=40;height.max=600
+ }
+ const sync=()=>{
+  const geometry=bank?.dimensions()
+  across.max=geometry?.max||Math.max(1,S.playlistPins.length)
+  across.value=geometry?.columns||listAcross()
+  across.nextElementSibling.textContent=across.value+' 個'
+  height.value=geometry?.height||lookOf('rotation').tileHeight||52
+  height.nextElementSibling.textContent=height.value
+  if(host.id==='slotRows'){
+   const slots=$('listSlots')
+   if(lookOf('rotation')[listWidthKey()])slots.style.gridTemplateColumns='repeat('+across.value+',minmax(60px,1fr))'
+   else slots.style.removeProperty('grid-template-columns')
+   slots.style.setProperty('--slot-preview-height',Math.min(130,Math.max(55,+height.value))+'px')
+  }
+ }
+ host.refreshTiles=sync
+ for(const input of [across,height]){
+  let sliding=false
+  input.oninput=()=>{
+   if(!sliding&&draftLooks)rememberParts()
+   sliding=true
+   if(bank)bank.adjustRows(input===across?'columns':'height',+input.value)
+   else writeLook('rotation',{[input===across?listWidthKey():'tileHeight']:+input.value})
+   sync()
+  }
+  input.onchange=()=>{sliding=false}
+ }
+ host.querySelector('.autoTiles').onclick=()=>{
+  if(draftLooks)rememberParts()
+  if(bank)bank.adjustRows('auto')
+  else writeLook('rotation',{[listWidthKey()]:0,tileHeight:undefined})
+  sync()
+ }
+ sync()
+}
+
 // A lesson is an ordered set of actions on an actual, disposable desk.
 function lessons(){
  const list='#playlistKeys .playlistKey',pad='#keys .pad',fx='#sounds .pad'
@@ -3669,6 +4228,9 @@ function lessons(){
   ['#pick .track:nth-child(2) [data-a=listen]','先試聽第二個音檔。'],
   ['#pick .track:nth-child(2) [data-a=choose]','按「選擇」帶回編輯器。'],
   ['#label','用直播情境當作按鍵名稱。','input',sound?'來賓登場':'聊天暖場'],
+  ['#singleStyle summary','想讓這一顆特別醒目，打開單鍵字體與圖示。'],
+  ['#singleFonts [data-fill]','只把這一顆的名稱放大，其他鍵不受影響。'],
+  ['#singleStyle summary','收起單鍵設定。'],
   ['#palette button:nth-child(4)','挑一個醒目的顏色。'],
   ['#icons button:nth-child(5)','再換成笑臉圖示。'],
   ['#confirm','儲存，關閉編輯器。'],
@@ -3718,13 +4280,13 @@ function lessons(){
    ['#cancelReserve','按取消預點，就回到原本的接回方式。'],['#panic','全停會停止音樂與音效，不會自動接播。']]],
   ['常用歌單','#arrangeLists',[
    [list,'長按常用歌單，再拖到第二格交換。','hold','#playlistKeys .playlistKey:nth-child(2)'],
-   ['#arrangeLists','打開常用歌單排列。'],['#listSlots .slotOff','暫時移出一份，原歌單仍會保留。'],['#listUndo','復原剛才的動作。'],
+   ['#arrangeLists','打開常用歌單排列。'],['#addSlot','加一格，可以繼續新增，不限四格。'],['#removeEmpty','按「收空格」移除沒有使用的格子。'],['#listSlots .slotOff','暫時移出一份，原歌單仍會保留。'],['#listUndo','復原剛才的動作。'],
    ['#listSlots .slotFace','點選要更換的第一格。'],['#playlistList .listChoice:nth-child(3) .listLaunch','從下面選一份歌單放進去。'],['.doneLists','按完成，關閉排列面板。'],
    ['#allPlaylists','開啟全部歌單。'],['#playlistSearch','用名稱尋找開場歌單。','input','開場'],['#close','關閉歌單選單。']]],
   ['音樂鍵編輯','#musicHeading',padEditor(false)],
   ['音樂鍵頁數','#musicHeading',pages(false)],
   ['按鍵大小與移動','#musicHeading',[
-   ['#edit','先進入編輯模式。'],['#bigger','滑動大小，整組按鍵一起調整。','slide',3],
+   ['#edit','先進入編輯模式。'],['#bigger','拖動每排數量，這次排成一排 2 個。','slide',2],['#rowHeight','拖動鍵高，讓按鍵變長。','slide',151],
    ['#magnet','按磁吸關閉自動對齊。'],['#keys .handle','拖曳第一格的右下角，單獨改變大小。','drag',[32,28]],
    ['#magnet','再開啟磁吸。'],[pad,'拖動第一格，對齊附近的按鍵。','drag',[67,38]],
    ['#align','一鍵排整齊。'],['#undo','復原這次排列。'],['#edit','完成編輯，鎖定位置。'],
@@ -3748,12 +4310,19 @@ function lessons(){
    ['#myImports','點資料夾圖示，進入我的匯入。'],['#importMusic','選匯入音樂。示範使用內建練習檔。'],['#importFX','也可以匯入音效，最新的排在最前面。'],
    ['[data-kind=music]','只看自己匯入的音樂。'],['#importRows .audition','先試聽確認。'],['#importRows .audition','停止試聽。'],['#importRows .assign','設為按鍵，直播時就能直接播放。'],['[data-kind=fx]','再切換至自匯音效。音檔只留在這個瀏覽器。'],['#back','回導播台。']]],
   ['四區縮放','#arrangeDesk',zoom],
-  ['多欄與磁吸','#arrangeDesk',[
-   ['#arrangeDesk','打開版面編輯。'],['[data-cols="2"]','一排放兩個區塊。'],['[data-cols="3"]','也可以一排放三個。'],['[data-cols="4"]','按 4 欄，四個區塊一起並排。'],['[data-cols="2"]','切回兩欄，示範移動。'],
-   ['#partMagnet','關閉磁吸，自由放置。'],['#partMagnet','再打開磁吸，靠近邊緣會自動對齊。'],['#playerModule .partGrip','長按播放器標題，拖到歌單的位置交換。','hold','#rotationModule .partGrip'],
-   ['#partUndo','按復原，回到之前的順序。'],['#partDone','完成後區塊鎖定，滑動時不會誤觸。']]],
+  ['自由拖曳與磁吸','#arrangeDesk',[
+   ['#arrangeDesk','按「版面」解鎖整個台面。'],['#musicModule','直接點音樂鍵區塊中間就能選取。'],
+   ['#partTiles input','拉到一排 10 個，調整下方音樂鍵。','slide',10],
+   ['#partTiles input','再拉回一排 3 個。','slide',3],['#partWidth','輸入寬度 240 像素。','change',240],
+   ['#partHeight','高度可獨立設定，這次用 220 像素。','change',220],
+   ['#partSelect','把剛才選取的區塊捲到畫面中。','change','music'],
+   ['#partMagnet','關閉磁吸，可以精細移動。'],['#musicModule','長按框內任一處，再向右下拖曳。','hold',[47,32]],
+   ['#partX','也可以直接填入左邊距離，這次用 24 像素。','change',24],
+   ['#partMagnet','打開磁吸，靠近另一個框時會對齊。'],['#partUndo','按復原，回到上一步。'],['#partDone','完成後區塊鎖定，滑動時不會誤觸。']]],
   ['直式歌單與寬高','#arrangeDesk',[
    ['#arrangeDesk','打開版面設定。'],['#partTall','點「直式歌單」直接排成細長欄。'],['#partWidth','輸入寬度 140 像素。','change',140],['#partHeight','設定高度 920 像素，跟歌曲數量無關。','change',920],
+   ['#partTiles input','把常用歌單拉成一排兩個。','slide',2],['#partTiles input','拉回一排一個，直向往下排列。','slide',1],
+   ['#partFontTab','開啟歌單的字體設定。'],['#partFonts [data-fill]','按文字填滿，歌單名稱就會放大。'],['#partPositionTab','回到位置大小。'],
    ['#partAuto','按自動高，改回跟著內容伸縮。'],['#rotationModule .partCorner','也可以長按右下角，再拖曳調整寬高。','hold',[24,66]],
    ['#partHeight','這次固定 680 像素。','change',680],['#partDone','按完成儲存。'],[list,'打開只有 5 首的歌單，高度依然固定。'],['#exitRotation','結束輪播，保留細長欄。']]],
   ['建立按鍵組','#musicHeading',[
@@ -3767,7 +4336,15 @@ function lessons(){
    ['#settings','打開導播台設定。'],['#startMode','選擇每次顯示教學。','change','always'],['#startMode','也可以永久關閉自動顯示。','change','never'],
    ['#reviewGuide','需要時，按這裡就能重看教學。','show'],
    ...(live?[['#sendDesk','打開傳送台面。正式使用時，把轉移連結傳給自己。'],['#copyDesk','複製轉移連結，只傳給自己。示範不會改動剪貼簿。'],['#close','關閉傳送面板。'],['#settings','在另一部裝置開啟設定。'],['#receiveDesk','打開接收台面。'],['#incomingLink','貼上剛才複製的連結。','paste'],['#readLink','先預覽按鍵和歌單數量。'],['#confirm','確認後，套用到練習台。'],['#settings','開啟設定，隨時可以重看。']]:[['#backup','在這裡備份台面。教學不會下載檔案。','show'],['#recover','在新裝置從設定檔還原台面。','show']]),
-   ['#close','關閉設定。示範結束，你的台面仍維持原樣。']]]
+   ['#close','關閉設定。示範不會改動你的台面。']]],
+  ['放大按鍵名稱','#musicHeading',[
+   ['#edit','先打開音樂鍵編輯。'],['#fontToggle','點字體圖示。'],['#fontOptions [data-look=font]','把「開場暖場」等名稱調大。','slide',32],
+   ['#fontOptions [data-look=icon]','縮小圖示，不改變按鍵尺寸。','slide',9],
+   ['#fontOptions [data-look=detail]','小字拉到 0，就會隱藏歌名。','slide',0],
+   ['#fontOptions [data-fill]','按文字填滿，依各個名稱長度放到最大。'],
+   ['#keys .pad','看看第一格的新字級。','show'],['#edit','完成音樂鍵設定。'],
+   ['#fxEdit','再編輯音效鍵。'],['#fxFontToggle','音效鍵有獨立的文字與圖示設定。'],['#fxFontOptions [data-fill]','放大音效名稱，讓它填滿按鍵。'],
+   ['#fxEdit','完成設定。'],['#sounds .pad','名稱已經放大，按鍵位置保持不變。','show']]]
  ]
 }
 
@@ -4042,7 +4619,7 @@ function settings(){
  <div class="starBackup"><div class="row"><strong>我的收藏</strong><span class="flex"></span><small id="starCount"></small></div><p class="hint">收藏會在此瀏覽器自動保存，網站更新時會沿用。換裝置或清除網站資料前，先備份收藏。</p><div class="row"><button class="sub flex" id="exportStars">備份收藏</button><button class="sub flex" id="importStars">匯入收藏</button></div></div>
  <div id="progress" class="accent" role="status"></div>
  <div class="row wrap"><button class="sub flex" id="backup">備份台面設定</button><button class="sub flex" id="recover">還原設定</button></div>
- <p class="hint">備份包含四格常用歌單、自訂歌單、按鍵、段落、音量、收藏與待播順序，不含音檔。還原時請選用相同曲庫。</p>
+ <p class="hint">備份包含常用歌單、自訂歌單、按鍵、段落、音量、收藏與待播順序，不含音檔。還原時請選用相同曲庫。</p>
  <h3>直播操作</h3><p class="hint">輕點歌單開始輪播。上下滑可捲動畫面，長按歌單再拖曳可交換或移出常用，點「復原」可放回。輪播中點曲目直接跳播，接著照歌單順序循環。輪播中按音樂鍵即可插播，歌單保持展開。插播結束、再按同一個音樂鍵或按總控暫停，都會從原曲中斷的秒數繼續。連按不同音樂鍵也會保留第一次的接回位置。點其他曲目可直接改播。點「關閉歌單」可取消接回並回到待播清單。音效鍵可照常使用。未輪播時，點一下音樂鍵播放，再點一次暫停。長按可換歌、改名稱與顏色。音樂鍵和音效鍵可分別編輯、新增頁面，並調整每頁 1 到 256 鍵，拖動按鍵移位、拉右下角改大小，開啟磁吸可貼齊其他鍵的邊緣。音效鍵旁的星號可打開常用收藏。左右滑動音量條調整音樂或音效音量，輕點不會改變音量。按住波形左右拖曳即可定位。插歌排在下一首，切歌立即換歌。拖動清單左邊的六點可排序，輕點可指定位置。音效會在獨立聲道播放，再點一次即停。</p>
  <p class="hint">鍵盤　1 到 0、-、= 觸發音樂，Q 到 Y 觸發音效，空白鍵播放或暫停，Esc 全停。</p>`)
  personalTools();deskTools()
