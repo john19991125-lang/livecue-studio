@@ -1,1 +1,1 @@
-{"name":"Candy Live 直播導播台","short_name":"Candy Live","start_url":"./","display":"standalone","background_color":"#101114","theme_color":"#101114","icons":[{"src":"icon.svg","type":"image/svg+xml","sizes":"any"}]}
+{"name":"Candy Live 直播導播台","short_name":"Candy Live","start_url":"./","display":"standalone","background_color":"#071c1d","theme_color":"#80172b","icons":[{"src":"icon.svg","type":"image/svg+xml","sizes":"any"}],"candy_theme":{"v":1,"sha256":"6308faad88c07d24198ee6d51110e597dd40465442d33dc8099bd11b6f2e278c"}}
