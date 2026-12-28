@@ -1143,7 +1143,7 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 .hkIntro{font-size:14px;color:#c7ceda}
 .hkIntro label{display:flex;align-items:center;gap:4px;white-space:nowrap;color:var(--lime)}
 #hkEnabled{height:17px;width:17px}
-.hkTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#111317;border-radius:10px;padding:4px;gap:4px}
+.hkTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#111317;border-radius:10px;padding:4px;gap:4px}
 .hkTabs button{padding:4px 6px;color:#c1c9d6;font-weight:650;font-size:14px}
 .hkTabs button[aria-pressed=true]{background:#324127;border-color:#546c42;color:var(--lime)}
 #hkFind{border-radius:9px;background:#131519;border:1px solid #393c44;min-width:0;padding:9px 12px;font-size:15px;color:white;width:100%}
@@ -1180,7 +1180,7 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
  #modal:has(#hkEditor) .body{padding:10px}
  #modal:has(#hkEditor) .foot{padding:10px}
  .hkEditor{gap:8px}
- .hkTabs{gap:2px;padding:3px}
+ .hkTabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:3px}
  .hkTabs button{font-size:13px;padding:3px 1px}
  .hkIntro,.hkBottom{font-size:12px}
  #hkContext{font-size:12px}
@@ -1205,6 +1205,62 @@ dialog{padding:0;color:var(--white);width:min(660px,94vw);max-height:92dvh;overf
 #hkEditor:has(#hkPages:not([hidden])):has(#hkPrompt:not([hidden])) #hkRows{max-height:clamp(102px,calc(90dvh - 490px),416px)}
 @media(max-width:390px){.hkTabs button{font-size:12px;padding:3px 0}#hkPages button{padding:4px 6px}}
 .hkBottom #hkReset{flex:none}
+#hkPrompt.hkSwitchCapture .hkFree{display:inline-flex;color:#ffe2a0;border-color:#826439;background:#533e31}
+#hkPrompt.hkSwitchCapture .hkChoices{flex-wrap:wrap}
+#hkPrompt.hkSwitchCapture #hkYes{color:#ffbcbf}
+#hkPrompt #hkAlternative{white-space:normal}
+@media(max-width:600px){
+ #hkPrompt.hkSwitchCapture .hkChoices span{display:none}
+ #hkPrompt.hkSwitchCapture .hkChoices button{font-size:12px}
+}
+.heading button.bankJump{
+ flex:none;gap:5px;padding:4px 8px;min-height:35px;
+ font-size:13px;font-weight:650;color:var(--lime);border:1px solid #ad935361;background:#efbe5310
+}
+.heading .bankJump svg{width:16px;height:16px}
+.heading .bankJump kbd{border-radius:4px;padding:2px 5px;background:var(--lime);color:var(--bg);font:700 12px/1.2 system-ui;max-width:85px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.heading .bankJump:hover,.hkEditor .hkGoto:not(:disabled):hover{border-color:var(--lime)}
+#hkPages:has(#hkBank[hidden]) button{flex:1;justify-content:center}
+.hkEditor .hkGoto{font-size:13px;font-weight:600;min-width:43px;min-height:34px;padding:3px 8px;color:#c6d9ff;border:1px solid #425687;background:#283865}
+.hkEditor .hkGoto:disabled{color:var(--lime);border-color:transparent;background:none;opacity:1}
+.hkEditor .hkChoosePage{padding:2px 0;font-size:13px;min-height:26px;color:var(--lime)}
+.hkRow:has(.hkGoto) .hkKeys{max-width:52%}
+.hkRow:has(.hkGoto) .hkChip{max-width:100%}
+.hkRow:has(.hkGoto) .hkSet{min-width:0}
+.hkRow:has(.hkGoto) kbd{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+@container (max-width:1120px){.effects .bankJump i{display:none}}
+@container (max-width:950px){.effects .bankJump kbd{display:none}}
+@container (max-width:860px){.effects{flex-wrap:wrap}.effects .fxMix{order:3;flex:1 0 100%}.effects .fxPager{margin-left:auto}}
+@container (max-width:710px){
+ .heading button.bankJump{padding:3px 6px;font-size:12px;min-width:36px}
+ .heading .bankJump kbd,.heading .bankJump i{display:none}
+ #musicHeading,.effects{flex-wrap:wrap}
+}
+@container (max-width:460px){
+ .heading :is(#bankbox,#fxBankbox) span{max-width:clamp(50px,calc(100cqw - 283px),95px)}
+ .heading button.bankJump{padding:3px;min-width:34px}
+}
+@container (max-width:345px){
+ #musicHeading,.heading.effects{gap:2px}
+ #musicHeading h2,.heading.effects h2{margin-right:0;font-size:14px}
+ #musicHeading #bankbox,.heading #fxBankbox{padding:4px}
+ #musicHeading #bankbox span,.heading #fxBankbox span{max-width:48px}
+ #musicHeading #edit{margin-left:0}
+ #musicHeading #pages,#musicHeading #pgPrev,#musicHeading #pgNext{padding:2px 0}
+ .heading.effects #fxStars,.heading.effects #fxPrev,.heading.effects #fxNext{min-width:22px;padding:2px 0}
+ .heading.effects .fxPager{gap:0}
+}
+#hkEditor.hkEditor{display:flex;flex-direction:column;max-height:calc(94dvh - 154px)}
+#hkEditor>*:not(#hkRows){flex-shrink:0}
+#hkEditor .hkIntro p{margin:3px 0}
+#hkEditor #hkRows{min-height:min(122px,20dvh)}
+@media(max-width:500px){
+ .hkEditor .hkGoto{padding:3px 5px;min-width:37px;font-size:12px}
+ .hkRow:has(.hkGoto) .hkKeys{max-width:46%}
+ .hkEditor .hkChoosePage{font-size:12px}
+ #hkEditor.hkEditor{max-height:calc(94dvh - 142px)}
+ #hkEditor:has(#hkPages:not([hidden])) #hkRows{max-height:clamp(116px,calc(90dvh - 422px),450px)}
+}
 /* The pass keeps a fixed space in the wordmark while its cord is stretched. */
 #passAnchor{--pass:44px;position:relative;width:var(--pass);height:calc(var(--pass) * 1.25);flex:none;display:block}
 #passAnchor:before{content:"";position:absolute;top:-30px;height:36px;width:8px;left:calc(50% - 4px);background:repeating-linear-gradient(0deg,#90b54a 0 1px,var(--lime) 1px 4px);box-shadow:0 0 0 1px #161912}
@@ -2038,6 +2094,7 @@ dialog:not(#guide),#guideBox{background:linear-gradient(125deg,#192144,#131831);
 </div></div>
 <div class="deskPart" id="musicModule"><div class="partBody">
 <div id="musicHeading" class="row heading"><h2><i data-i="deck"></i>音樂鍵</h2><label class="select" id="bankbox"><span id="bankName">直播常用</span><i data-i="down"></i><select id="bank" aria-label="按鍵組"></select></label>
+<button type="button" class="bankJump" id="bankJump" aria-label="切換音樂按鍵組與設定快捷鍵"><i data-i="keyboard"></i>切組<kbd hidden></kbd></button>
 <span class="flex"></span><button id="pgPrev" title="上一頁" data-i="left"></button><button id="pages" class="pageJump" title="設定音樂鍵切頁快捷鍵"></button><button id="pgNext" title="下一頁" data-i="right"></button>
 <button class="sub" id="edit"><i data-i="edit"></i><span>編輯按鍵</span></button></div>
 <div id="layoutBar" hidden>
@@ -2056,6 +2113,7 @@ dialog:not(#guide),#guideBox{background:linear-gradient(125deg,#192144,#131831);
 <div class="row heading effects">
 <h2><i data-i="fx"></i>音效鍵</h2>
 <label class="select" id="fxBankbox"><span id="fxBankName">常用音效</span><i data-i="down"></i><select id="fxBank" aria-label="音效按鍵組"></select></label>
+<button type="button" class="bankJump" id="fxBankJump" aria-label="切換音效按鍵組與設定快捷鍵"><i data-i="keyboard"></i>切組<kbd hidden></kbd></button>
 <button id="fxStars" title="快速開啟收藏音效" aria-label="收藏音效"><i data-i="star"></i></button>
 <div class="row fxMix">
 <button id="pack" title="開啟音效庫"></button><label class="select"><span id="fxMode"></span><i data-i="down"></i><select aria-label="音效播放模式" id="mix"><option value="mix">疊加播放</option><option value="duck">壓低音樂</option><option value="hold">暫停接回</option></select></label>
@@ -5189,7 +5247,7 @@ function drawPads(){
   const current=clamp(fx?S.fxPage:page,0,numPages-1)
   if(fx)S.fxPage=current;else page=current
   const name=fx?S.fxBank:S.bank,bank=fx?$('fxBank'):$('bank')
-  bank.innerHTML=[...(fx?soundBankNames():Object.keys(S.banks)),'＋ 新增按鍵組'].map(s=>`<option ${s===name?'selected':''}>${esc(s)}</option>`).join('')
+  bank.innerHTML=[...(fx?soundBankNames():Object.keys(S.banks)),'＋ 新增按鍵組'].map(s=>`<option value="${esc(s)}" ${s===name?'selected':''}>${esc(s)}</option>`).join('')
   $(fx?'fxBankName':'bankName').textContent=name
   $(fx?'fxPages':'pages').textContent=(current+1)+' / '+numPages
   $(fx?'fxPrev':'pgPrev').disabled=current===0;$(fx?'fxNext':'pgNext').disabled=current===numPages-1
@@ -5347,9 +5405,10 @@ for(let i=0;i<10;i++){shortcutNames['Digit'+i]=String(i);shortcutNames['Numpad'+
 for(let i=1;i<=24;i++)shortcutNames['F'+i]='F'+i
 const shortcutDefaults={play:['Space'],next:['Shift'],panic:['Escape']}
 const pageShortcuts=['1234567890'.split('').map(x=>'Digit'+x).concat('Minus','Equal'),[...'QWERTY'].map(x=>'Key'+x)]
-const shortcutGroups={main:'播放控制',pages:'指定頁',music:'音樂鍵',fx:'音效鍵',lists:'歌單輪播'}
+const shortcutGroups={main:'播放控制',banks:'按鍵組',pages:'指定頁',music:'音樂鍵',fx:'音效鍵',lists:'歌單輪播'}
 const shortcutActions={
  play:'播放／暫停',next:'切歌',prev:'上一首',stop:'停止',panic:'全停',insert:'插歌',dj:'DJ 銜接',djCancel:'取消排定銜接',
+ bankJump:'開啟音樂切組選單',fxBankJump:'開啟音效切組選單',
  vocalSwitch:'去人聲／恢復原唱',singToggle:'顯示／收起歌詞',loop:'單曲循環',trim:'設定片段',back5:'倒退 5 秒',forward5:'快轉 5 秒',verse:'跳到主歌',chorus:'跳到副歌',
  quieter:'音樂音量 −5%',louder:'音樂音量 ＋5%',mute:'音樂靜音／恢復',fxQuiet:'音效音量 −5%',fxLoud:'音效音量 ＋5%',
  muteFX:'音效靜音／恢復',fxstop:'停止音效',pgPrev:'音樂鍵上一頁',pgNext:'音樂鍵下一頁',fxPrev:'音效鍵上一頁',fxNext:'音效鍵下一頁',
@@ -5380,6 +5439,7 @@ function checkShortcuts(data){
 }
 function padAction(fx,k){return (fx?'f:':'m:')+k}
 function jumpID(fx,bank,index){return 'page:'+(fx?'f':'m')+':'+(index+1)+':'+bank}
+function isBankKey(row){return !!row.jump||row.id==='bankJump'||row.id==='fxBankJump'}
 function pageRows(rows,prefs,editor){
  // Page numbers are local to a bank. Do not select a bank just to enumerate it.
  if(!editor&&!Object.keys(prefs).some(k=>k.startsWith('page:')))return
@@ -5402,7 +5462,7 @@ function pageRows(rows,prefs,editor){
     const type=fx?'音效鍵':'音樂鍵',active=current===bank&&index===at
     const preview=editor&&pads?pads.slice(index*count,(index+1)*count).filter(Boolean).slice(0,3).map(p=>p.label||get(p.id)?.title).join('、'):''
     rows.push({group:'pages',id,name:bank+' · 第 '+(index+1)+' 頁',hint:type+(active?' · 目前頁':'')+(preview?'　'+preview:''),
-      base:[],assigned:prefs[id],jump:{fx,bank,index},active})
+      base:[],assigned:prefs[id],jump:{fx,bank,index,pages},active})
    }
   }
  }
@@ -5464,6 +5524,17 @@ function refreshShortcuts(){
   const start=(fx?S.fxPage:page)*(fx?soundLayout:musicLayout).visibleCount()
   const pager=$(fx?'fxPages':'pages'),bank=fx?S.fxBank:S.bank,index=fx?S.fxPage:page
   const jumps=labels.get(jumpID(fx,bank,index))||[]
+  // A group opens on page one, just like the original drop-down. Keep a single
+  // binding for both views so existing page keys and exported desks still work.
+  const groupKeys=labels.get(jumpID(fx,bank,0))||[]
+  const shortcut=$(fx?'fxBankJump':'bankJump'),badge=shortcut.querySelector('kbd')
+  shortcut.title='切換'+(fx?'音效':'音樂')+'按鍵組與設定快捷鍵'+(groupKeys.length?' · '+bank+' '+groupKeys.join(' / '):'')
+  badge.textContent=groupKeys[0]||'';badge.hidden=!groupKeys.length
+  for(const option of $(fx?'fxBank':'bank').options){
+   const name=option.value,key=labels.get(jumpID(fx,name,0))?.[0]
+   const text=key?name+'　'+key:name
+   if(option.textContent!==text)option.textContent=text
+  }
   pager.title='設定'+(fx?'音效鍵':'音樂鍵')+'切頁快捷鍵'+(jumps.length?' · '+jumps.join(' / '):'')
   pager.setAttribute('aria-label',pager.title+'，'+bank+' 第 '+(index+1)+' 頁')
   if(jumps.length)pager.dataset.hotkey=jumps.join(' / ')
@@ -5487,8 +5558,10 @@ function refreshShortcuts(){
 }
 function performShortcut(row){
  const id=row.id
+ if(id==='bankJump'||id==='fxBankJump')return openShortcuts(id==='fxBankJump',true)
  if(row.jump){
   const {fx,bank,index}=row.jump
+  if(tab!=='desk')showDesk()
   if(fx){S.fxBank=bank;S.fxPage=index}
   else{S.bank=bank;page=index}
   drawPads();if(save())note((fx?'音效鍵':'音樂鍵')+' · '+row.name,1150)
@@ -5555,7 +5628,7 @@ function dispatchShortcut(e,code,capture){
  }
  const row=activeShortcuts.get(code)
  if(!row||e.defaultPrevented||$('guide').open||$('modal').open||moduleDraft||keyboardTarget(e)||document.hidden)return
- if(tab!=='desk'&&!['play','panic','next','stop','prev','mute','muteFX','fxstop','shortcuts'].includes(row.id))return
+ if(tab!=='desk'&&!isBankKey(row)&&!['play','panic','next','stop','prev','mute','muteFX','fxstop','shortcuts'].includes(row.id))return
  if((editMode||soundEdit)&&!['edit','fxEdit','panic','shortcuts','play','stop'].includes(row.id))return
  if(cancelPadGesture||cancelListDrag)return
  e.preventDefault()
@@ -5563,6 +5636,8 @@ function dispatchShortcut(e,code,capture){
 }
 function installShortcuts(){
  $('shortcuts').onclick=()=>openShortcuts()
+ $('bankJump').onclick=()=>openShortcuts(false,true)
+ $('fxBankJump').onclick=()=>openShortcuts(true,true)
  $('pages').onclick=()=>openShortcuts(false)
  $('fxPages').onclick=()=>openShortcuts(true)
  for(const id of ['bank','fxBank','mix'])$(id).addEventListener('change',e=>e.target.blur())
@@ -5609,9 +5684,9 @@ function installShortcuts(){
 
 // Edit in a draft so Cancel, closing a dialog and ordinary key presses never
 // change the live mappings. A pad editor commits its shortcuts with the pad.
-function shortcutEditor(host,edit,jumpFX){
+function shortcutEditor(host,edit,jumpFX,showBanks=false){
  const rows=keyboardRows(edit,true),single=edit&&padAction(edit.fx,edit.k)
- let group=typeof jumpFX==='boolean'?'pages':'main',enabled=S.shortcuts?.enabled!==false,reset=false
+ let group=showBanks?'banks':typeof jumpFX==='boolean'?'pages':'main',enabled=S.shortcuts?.enabled!==false,reset=false
  let showFX=jumpFX===true
  const targetBank=[S.bank,S.fxBank]
  const changed=new Set()
@@ -5620,10 +5695,10 @@ function shortcutEditor(host,edit,jumpFX){
  const byID=new Map(rows.map(r=>[r.id,r]))
  const find=id=>host.querySelector('#'+id)
  host.innerHTML=(single?'':`
-  <div class="hkIntro"><p>點現有快捷鍵來更換，或按「＋」新增，再按鍵盤上的鍵。</p><label><input id="hkEnabled" type="checkbox" ${enabled?'checked':''}>啟用快捷鍵</label></div>
+  <div class="hkIntro"><p>點「＋」或已有的快捷鍵，再按鍵盤上的鍵。</p><label><input id="hkEnabled" type="checkbox" ${enabled?'checked':''}>啟用快捷鍵</label></div>
   <div class="hkTabs">${Object.entries(shortcutGroups).map(([k,name])=>'<button data-section="'+k+'">'+name+'</button>').join('')}</div>
   <div id="hkPages" hidden><button data-deck="m">音樂鍵</button><button data-deck="f">音效鍵</button><select id="hkBank" aria-label="切頁按鍵組"></select></div>
-  <input id="hkFind" type="search" aria-label="搜尋操作、歌名或按鍵" placeholder="搜尋操作、歌名或按鍵">
+  <input id="hkFind" type="search" aria-label="搜尋操作、歌名或按鍵" placeholder="搜尋按鍵組、歌名、操作或快捷鍵">
   <div id="hkContext"></div>`)+`
   <div id="hkPrompt" role="status" hidden></div>
   <div id="hkRows"></div>`+(single?'':`
@@ -5632,7 +5707,7 @@ function shortcutEditor(host,edit,jumpFX){
  const commit=$('confirm')
  function cancel(){
   if(shortcutCapture?.host===host)shortcutCapture=null
-  panel.hidden=true;panel.replaceChildren();commit.disabled=false
+  panel.hidden=true;panel.classList.remove('hkSwitchCapture');panel.replaceChildren();commit.disabled=false
   box.querySelector('.listening')?.classList.remove('listening')
  }
  function set(row,keys){
@@ -5653,8 +5728,27 @@ function shortcutEditor(host,edit,jumpFX){
   source.classList.add('listening')
   panel.hidden=false;commit.disabled=true
   panel.innerHTML='<b>請按下要'+(old?'取代 '+esc(shortcutText(old)):'指定')+' 的鍵 · '+esc(row.name)+'</b><div class="hkChoices"><span>也可選</span><button data-code="Shift">Shift</button><button data-code="Space">空白鍵</button><button data-code="Escape">Esc</button><button id="hkNo">取消</button></div>'
-  const free=[...'ZXCASDFGHJKLBNMVUIOPQWERTY'].filter(c=>!bindings.has('Key'+c)).slice(0,4)
-  if(free.length)panel.querySelector('[data-code=Shift]').insertAdjacentHTML('beforebegin',free.map(c=>'<button class="hkFree" title="未使用的鍵" data-code="Key'+c+'">'+c+'</button>').join(''))
+  // Group switches are global. A key may belong to a sound on a different
+  // page or in a bank that isn't currently drawn.
+  const switching=isBankKey(row),otherKeys=new Map()
+  if(switching&&!reset)for(const fx of [false,true]){
+   for(const [bank,pads] of Object.entries(fx?S.fxBanks:S.banks)){
+    if(bank===(fx?S.fxBank:S.bank))continue
+    for(const p of pads)for(const k of p?.shortcuts||[]){
+     if(!otherKeys.has(k))otherKeys.set(k,[])
+     otherKeys.get(k).push((fx?'音效鍵':'音樂鍵')+'「'+bank+' · '+p.label+'」')
+    }
+   }
+  }
+  const unused=k=>!bindings.has(k)&&!otherKeys.has(k)
+  const letters=[...'ZXCASDFGHJKLBNMVUIOPQWERTY'].map(c=>'Key'+c)
+  const options=switching?[...'1234567890'].map(c=>'Shift+Digit'+c).concat(letters.map(k=>'Shift+'+k)):letters
+  const free=options.filter(unused).slice(0,switching?3:4)
+  if(switching){
+   panel.classList.add('hkSwitchCapture')
+   panel.querySelector('.hkChoices span').textContent=free.length?'可用組合鍵':''
+  }
+  if(free.length)panel.querySelector('[data-code=Shift]').insertAdjacentHTML('beforebegin',free.map(c=>'<button class="hkFree" title="未使用的鍵" data-code="'+c+'">'+shortcutText(c)+'</button>').join(''))
   function accept(code){
    if(row.keys.includes(code)){
     if(row.track&&row.assigned==null){set(row,row.keys);changedRows()}
@@ -5662,23 +5756,30 @@ function shortcutEditor(host,edit,jumpFX){
     return
    }
    const owner=bindings.get(code)
-   // A direct page key stays active across banks. Flag explicit bindings in
-   // other banks as well, and keep the existing assignments unless reassigned.
-   const hidden=[]
-   if(row.jump&&!reset)for(const fx of [false,true]){
-    for(const [bank,pads] of Object.entries(fx?S.fxBanks:S.banks)){
-     if(bank===(fx?S.fxBank:S.bank))continue
-     for(const p of pads)if(p?.shortcuts?.includes(code))hidden.push(bank+' · '+p.label)
-    }
-   }
+   const hidden=otherKeys.get(code)||[]
+   const reserved=switching&&!owner&&!hidden.length?pageShortcuts.findIndex(keys=>keys.includes(code)):-1
    function apply(){
     if(owner)set(owner,owner.keys.filter(key=>key!==code))
     set(row,old?row.keys.map(key=>key===old?code:key):[...row.keys,code])
     changedRows()
    }
-   if(owner||hidden.length){
-    const title=[...(owner?[shortcutGroups[owner.group]+'「'+owner.name+'」']:[]),...hidden.slice(0,2)].join('、')+(hidden.length>2?' 等按鍵':'')
+   if(owner||hidden.length||reserved!==-1){
+    const title=reserved!==-1?(reserved?'預設音效鍵':'預設音樂鍵'):[...(owner?[shortcutGroups[owner.group]+'「'+owner.name+'」']:[]),...hidden.slice(0,2)].join('、')+(hidden.length>2?' 等按鍵':'')
     prompt(shortcutText(code)+' 已用於'+title+'，改給「'+row.name+'」嗎？','移到這裡',apply)
+    if(switching){
+     // Never take a pad key by pressing Enter in the warning. Allow a
+     // different key or a suggested chord without modifying the existing pad.
+     const suggestion=['Shift+'+code,...free].find(k=>validShortcut(k)&&unused(k))
+     find('hkYes').classList.remove('primary')
+     shortcutCapture.accept=k=>{if(k!=='Enter'&&k!==code)accept(k)}
+     if(suggestion){
+      const keep=document.createElement('button')
+      keep.type='button';keep.id='hkAlternative';keep.className='primary'
+      keep.textContent='保留原鍵，改用 '+shortcutText(suggestion)
+      keep.onclick=()=>accept(suggestion)
+      find('hkNo').before(keep)
+     }
+    }
    }else apply()
   }
   find('hkNo').onclick=cancel
@@ -5686,33 +5787,66 @@ function shortcutEditor(host,edit,jumpFX){
   shortcutCapture={host,cancel,accept,warn:()=>{panel.querySelector('b').textContent='請用英文字母、數字、方向鍵、功能鍵或 Shift、Alt 組合鍵'}}
   if(single)panel.scrollIntoView({block:'nearest'})
  }
+ function goTo(row){
+  cancel()
+  const jump=()=>{closeBox();performShortcut(row)}
+  if(changed.size||reset||enabled!==(S.shortcuts?.enabled!==false)){
+   prompt('儲存快捷鍵並切到「'+row.name+'」嗎？','儲存並切換',()=>{applyDraft();jump()})
+  }else jump()
+ }
  function paint(){
-  let items
+  let items,bankMode=false
   if(single)items=[byID.get(single)]
   else{
    for(const btn of host.querySelectorAll('[data-section]'))btn.setAttribute('aria-pressed',String(btn.dataset.section===group))
    const query=fold(find('hkFind').value)
-   items=rows.filter(r=>query?fold([r.name,r.hint,...r.keys.map(shortcutText)].join(' ')).includes(query):r.group===group)
+   bankMode=group==='banks'
+   items=rows.filter(r=>{
+    if(bankMode&&(!r.jump||r.jump.fx!==showFX||r.jump.index!==0))return false
+    return query?fold([r.name,r.hint,...r.keys.map(shortcutText)].join(' ')).includes(query):bankMode||r.group===group
+   })
    const pageMode=group==='pages'&&!query
-   find('hkPages').hidden=!pageMode
-   if(pageMode){
+   find('hkPages').hidden=!(pageMode||bankMode)
+   find('hkBank').hidden=!pageMode
+   if(pageMode||bankMode){
     const bank=targetBank[+showFX]
-    find('hkBank').innerHTML=(showFX?soundBankNames():Object.keys(S.banks)).map(name=>'<option'+(name===bank?' selected':'')+'>'+esc(name)+'</option>').join('')
-    items=items.filter(r=>r.jump.fx===showFX&&r.jump.bank===bank)
+    if(pageMode){
+     find('hkBank').innerHTML=(showFX?soundBankNames():Object.keys(S.banks)).map(name=>'<option'+(name===bank?' selected':'')+'>'+esc(name)+'</option>').join('')
+     items=items.filter(r=>r.jump.fx===showFX&&r.jump.bank===bank)
+    }
     for(const btn of host.querySelectorAll('[data-deck]'))btn.setAttribute('aria-pressed',String((btn.dataset.deck==='f')===showFX))
    }
    const groupInfo={main:'切回 Candy Live 分頁即可使用。輸入文字、設定按鍵時不會觸發播放。',music:'音樂鍵 · '+S.bank,fx:'音效鍵 · '+S.fxBank,lists:'常用歌單 · 按一次開始，再按可暫停。切換歌單前先結束輪播。'}
-   find('hkContext').textContent=query?'全部類別 · '+items.length+' 筆':pageMode?'選按鍵組，再為各頁指定快捷鍵。可跨組跳頁，播放會繼續。':groupInfo[group]+(['fx','music'].includes(group)?'　自訂鍵跟著按鍵，可跨頁使用。預設鍵跟著當頁位置。':'')
+   find('hkContext').textContent=bankMode?'建議用 Shift ＋ 數字切組，字母留給音效。切組會開啟第 1 頁，要跳到其他頁請點「選頁」。':query?'全部類別 · '+items.length+' 筆':pageMode?'每頁都能設定快捷鍵。第 1 頁與切組共用快捷鍵。':groupInfo[group]+(['fx','music'].includes(group)?'　自訂鍵跟著按鍵，可跨頁使用。預設鍵跟著當頁位置。':'')
   }
   const oldScroll=box.scrollTop
   box.replaceChildren()
   for(const row of items){
    const div=document.createElement('div')
    div.className='hkRow';div.dataset.action=row.id;div.title=row.name+(row.hint?' · '+row.hint:'')
-   const label=single?'快捷鍵':row.name
-   const text=single?'':row.hint||''
+   const label=single?'快捷鍵':bankMode?row.jump.bank:row.name
+   const text=single?'':bankMode?'共 '+row.jump.pages+' 頁':row.hint||''
    div.innerHTML='<div class="hkLabel"><strong>'+esc(label)+'</strong>'+(text?'<small>'+esc(text)+'</small>':'')+'</div><div class="hkKeys"></div>'
    const buttons=div.lastElementChild
+   if(row.jump){
+    const dest=document.createElement('button')
+    dest.type='button';dest.className='hkGoto';dest.disabled=row.active
+    dest.textContent=row.active?'目前':bankMode?'切換':'前往'
+    dest.setAttribute('aria-label',(row.active?'目前在':'切換至')+row.name)
+    dest.onclick=()=>goTo(row)
+    div.prepend(dest)
+    if(bankMode&&row.jump.pages>1){
+     const pages=document.createElement('button')
+     pages.type='button';pages.className='hkChoosePage'
+     pages.textContent='選頁 · '+row.jump.pages+' 頁 ›'
+     pages.setAttribute('aria-label','為「'+row.jump.bank+'」選頁')
+     pages.onclick=()=>{
+      targetBank[+showFX]=row.jump.bank
+      host.querySelector('[data-section="pages"]').click()
+     }
+     div.querySelector('.hkLabel small').replaceWith(pages)
+    }
+   }
    for(const value of row.keys){
     const chip=document.createElement('div'),name=shortcutText(value)
     chip.className='hkChip'
@@ -5753,7 +5887,8 @@ function shortcutEditor(host,edit,jumpFX){
   }
  }
  paint()
- return ()=>{
+ return applyDraft
+ function applyDraft(){
   cancel()
   if(reset){
    for(const bank of [...Object.values(S.banks),...Object.values(S.fxBanks)])for(const p of bank)if(p)delete p.shortcuts
@@ -5764,7 +5899,7 @@ function shortcutEditor(host,edit,jumpFX){
   prefs.enabled=enabled
   for(const row of changed){
    if(!row.track){
-    if(row.jump){
+    if(isBankKey(row)){
      if(!row.assigned.length){delete prefs.commands[row.id];continue}
      for(const pads of [...Object.values(S.banks),...Object.values(S.fxBanks)])for(const p of pads){
       if(p?.shortcuts?.some(k=>row.assigned.includes(k)))p.shortcuts=p.shortcuts.filter(k=>!row.assigned.includes(k))
@@ -5777,14 +5912,14 @@ function shortcutEditor(host,edit,jumpFX){
   }
  }
 }
-function openShortcuts(jumpFX){
+function openShortcuts(jumpFX,showBanks=false){
  let commit
  modal('鍵盤快捷鍵','<section id="hkEditor" class="hkEditor"></section>','儲存快捷鍵',()=>{
   commit();closeBox();drawPads()
   if(save())note(S.shortcuts?.enabled===false?'快捷鍵已停用':'快捷鍵已儲存',1500)
  })
- commit=shortcutEditor($('hkEditor'),null,jumpFX)
- if(typeof jumpFX==='boolean')$('hkRows').querySelector('[data-action="'+CSS.escape(jumpID(jumpFX,jumpFX?S.fxBank:S.bank,jumpFX?S.fxPage:page))+'"]')?.scrollIntoView({block:'nearest'})
+ commit=shortcutEditor($('hkEditor'),null,jumpFX,showBanks)
+ if(!showBanks&&typeof jumpFX==='boolean')$('hkRows').querySelector('[data-action="'+CSS.escape(jumpID(jumpFX,jumpFX?S.fxBank:S.bank,jumpFX?S.fxPage:page))+'"]')?.scrollIntoView({block:'nearest'})
 }
 
 let busy=false,listenPlayer=new Audio(),listenId='',listenButton=null,listenSeq=0
@@ -8347,6 +8482,12 @@ function lessons(){
    ['#newname','輸入這場直播的名稱。','input','週末直播'],['#confirm','儲存新的按鍵組。'],
    ['#keys .empty','在新組別選一格。'],['#pick [data-a=choose]','選第一首歌。'],['#confirm','完成設定。'],
    ['#bank','切回原有的直播常用組。','change','直播常用'],
+   ['#bankJump','點組名旁的「切組」，所有按鍵組都列在這裡。'],
+   ['[data-action="page:m:1:週末直播"] .hkAdd','點「週末直播」旁的「＋ 設定」。'],
+   ['#hkPrompt','按 Shift + 1 設定切組鍵，單按字母仍能放音效。','key','Shift+Digit1'],
+   ['#confirm','儲存快捷鍵。'],
+   ['#bankJump','按 Shift + 1 直接切到週末直播，音樂不會被切掉。','key','Shift+Digit1'],
+   ['#bankbox','打開按鍵組選單，就能看到設定好的快捷鍵。','show'],
    ['#fxBank','音效也能新增獨立的按鍵組。','change','＋ 新增按鍵組'],
    ['#newname','為這組音效取名。','input','遊戲音效'],['#confirm','建立並進入音效編輯。'],['#fxEdit','完成後鎖定新按鍵組。']]],
   ['設定與轉移','#settings',[
@@ -8632,8 +8773,9 @@ function startGuide(){
    if(!reduced)pointer.animate([{transform:'scale(1)'},{transform:'scale(.55)'},{transform:'scale(1)'}],{duration:285})
    const emit=type=>el.dispatchEvent(new w.Event(type,{bubbles:true}))
    if(kind==='key'){
-    const key=value==='Space'?' ':value.startsWith('Key')?value.slice(3).toLowerCase():value
-    for(const type of ['keydown','keyup'])el.dispatchEvent(new w.KeyboardEvent(type,{key,code:value,bubbles:true,cancelable:true}))
+    const shiftKey=value.startsWith('Shift+'),code=value.replace(/^Shift\+/,'')
+    const key=code==='Space'?' ':code.startsWith('Key')?code.slice(3).toLowerCase():code
+    for(const type of ['keydown','keyup'])el.dispatchEvent(new w.KeyboardEvent(type,{key,code,shiftKey,bubbles:true,cancelable:true}))
    }else if(kind==='slide'&&el.closest('#timeline')){
     const start=+el.value
     const seek=(type,time)=>{
